@@ -16,6 +16,13 @@ then
   dotnet format analyzers Benchmarks.slnx --verify-no-changes
 
   dotnet jb inspectcode Benchmarks.slnx --format=Text --output=-
+elif [[ "$1" = "aot" ]]
+then
+  INFO Build C# Benchmarks with AOT
+  dotnet publish Benchmarks.slnx -c Release \
+  -p:DebugType=none -p:PublishAot=true \
+  -p:AssemblyName=BenchmarksAOT \
+  -o bin/publish-aot
 else
   INFO Build C# Benchmarks
   dotnet build Benchmarks.slnx -c Release -p:DebugType=none
