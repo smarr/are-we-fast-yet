@@ -226,12 +226,26 @@ internal abstract class BinaryConstraint(Variable var1, Variable var2, Strength.
 
   public override void InputsDo(Action<Variable> fn)
   {
-    fn.Invoke(CurrentDirection == Direction.Forward ? V1! : V2!);
+    if (CurrentDirection == Direction.Forward)
+    {
+      fn.Invoke(V1!);
+    }
+    else
+    {
+      fn.Invoke(V2!);
+    }
   }
 
   public override bool InputsHasOne(Predicate<Variable> fn)
   {
-    return fn.Invoke(CurrentDirection == Direction.Forward ? V1! : V2!);
+    if (CurrentDirection == Direction.Forward)
+    {
+      return fn.Invoke(V1!);
+    }
+    else
+    {
+      return fn.Invoke(V2!);
+    }
   }
 
   // Record the fact that I am unsatisfied.
@@ -724,10 +738,18 @@ internal sealed class ScaleConstraint : BinaryConstraint
 
   public override void InputsDo(Action<Variable> fn)
   {
-    fn.Invoke(CurrentDirection == Direction.Forward ? V1! : V2!);
-
-    fn.Invoke(_scale!);
-    fn.Invoke(_offset!);
+    if (CurrentDirection == Direction.Forward)
+    {
+      fn.Invoke(V1!);
+      fn.Invoke(_scale!);
+      fn.Invoke(_offset!);
+    }
+    else
+    {
+      fn.Invoke(V2!);
+      fn.Invoke(_scale!);
+      fn.Invoke(_offset!);
+    }
   }
 
   // Calculate the walkabout strength, the stay flag, and, if it is
@@ -891,7 +913,7 @@ internal abstract class UnaryConstraint : AbstractConstraint
   // Remove myself from the constraint graph.
   public override void RemoveFromGraph()
   {
-    Output!.RemoveConstraint(this);
+    Output?.RemoveConstraint(this);
     Satisfied = false;
   }
 
