@@ -501,6 +501,7 @@ class Planner {
     delete unsatisfied;
   }
 
+ private:
   Plan* extractPlanFromConstraints(Vector<AbstractConstraint*>* constraints) {
     Vector<AbstractConstraint*> sources = Vector<AbstractConstraint*>();
     constraints->forEach([&](AbstractConstraint* c) -> void {
@@ -541,6 +542,7 @@ class Planner {
         });
   }
 
+ public:
   bool addPropagate(AbstractConstraint* c, int32_t mark) {
     Vector<AbstractConstraint*>* todo = Vector<AbstractConstraint*>::with(c);
 
@@ -592,6 +594,7 @@ class Planner {
     return _currentMark;
   }
 
+ private:
   Vector<AbstractConstraint*>* removePropagateFrom(Variable* out) {
     auto* unsatisfied = new Vector<AbstractConstraint*>();
 
@@ -626,6 +629,7 @@ class Planner {
     return unsatisfied;
   }
 
+ public:
   static void chainTest(int32_t n) {
     Strength::initializeConstants();
     Planner planner = Planner();

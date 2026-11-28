@@ -27,7 +27,7 @@ import som.Vector;
 public final class CD extends Benchmark {
 
   private int benchmark(final int numAircrafts) {
-    int numFrames = 200;
+    final int numFrames = 200;
 
     Simulator simulator = new Simulator(numAircrafts);
     CollisionDetector detector = new CollisionDetector();
