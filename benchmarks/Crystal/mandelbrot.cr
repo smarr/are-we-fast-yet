@@ -48,12 +48,23 @@ class Mandelbrot < Benchmark
   end
 
   def verify_result(result, inner_iterations)
-    return result == 191 if inner_iterations == 500
-    return result == 50  if inner_iterations == 750
-    return result == 128 if inner_iterations ==   1
+    return result == 128      if inner_iterations ==    1
+    return result == 13243    if inner_iterations ==   30
+    return result == 37233    if inner_iterations ==   50
+    return result == 84972    if inner_iterations ==   80
+    return result == 232154   if inner_iterations ==  130
+    return result == 639352   if inner_iterations ==  220
+    return result == 1785368  if inner_iterations ==  370
+    return result == 3233055  if inner_iterations ==  500
+    return result == 4605659  if inner_iterations ==  600
+    return result == 7201862  if inner_iterations ==  750
+    return result == 12761391 if inner_iterations == 1000
+    return result == 36933170 if inner_iterations == 1700
+    return result == 99817673 if inner_iterations == 2800
 
     puts ("No verification result for " + inner_iterations.to_s + " found")
     puts ("Result is: " + result.to_s)
+    false
   end
 
   def mandelbrot(size)
@@ -67,7 +78,7 @@ class Mandelbrot < Benchmark
       x  = 0
 
       while x < size
-        zrzr = zr = 0.0
+        zrzr = 0.0
         zizi = zi = 0.0
         cr   = (2.0 * x / size) - 1.5
 
@@ -94,12 +105,12 @@ class Mandelbrot < Benchmark
         # Code is very similar for these cases, but using separate blocks
         # ensures we skip the shifting when it's unnecessary, which is most cases.
         if bit_num == 8
-          sum ^= byte_acc
+          sum += byte_acc
           byte_acc = 0
           bit_num  = 0
         elsif x == size - 1
           byte_acc <<= (8 - bit_num)
-          sum ^= byte_acc
+          sum += byte_acc
           byte_acc = 0
           bit_num  = 0
         end

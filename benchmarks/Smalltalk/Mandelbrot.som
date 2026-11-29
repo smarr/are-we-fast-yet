@@ -54,9 +54,19 @@ Mandelbrot = Benchmark (
   )
 
   verify: result inner: innerIterations = (
-    innerIterations = 500 ifTrue: [ ^ result = 191 ].
-    innerIterations = 750 ifTrue: [ ^ result = 50  ].
-    innerIterations = 1   ifTrue: [ ^ result = 128 ].
+    innerIterations = 1    ifTrue: [ ^ result = 128      ].
+    innerIterations = 30   ifTrue: [ ^ result = 13243    ].
+    innerIterations = 50   ifTrue: [ ^ result = 37233    ].
+    innerIterations = 80   ifTrue: [ ^ result = 84972    ].
+    innerIterations = 130  ifTrue: [ ^ result = 232154   ].
+    innerIterations = 220  ifTrue: [ ^ result = 639352   ].
+    innerIterations = 370  ifTrue: [ ^ result = 1785368  ].
+    innerIterations = 500  ifTrue: [ ^ result = 3233055  ].
+    innerIterations = 600  ifTrue: [ ^ result = 4605659  ].
+    innerIterations = 750  ifTrue: [ ^ result = 7201862  ].
+    innerIterations = 1000 ifTrue: [ ^ result = 12761391 ].
+    innerIterations = 1700 ifTrue: [ ^ result = 36933170 ].
+    innerIterations = 2800 ifTrue: [ ^ result = 99817673 ].
 
     ScriptConsole println: ('No verification result for ', innerIterations asString, ' found').
     ScriptConsole println: ('Result is: ', result asString).
@@ -109,13 +119,13 @@ Mandelbrot = Benchmark (
                 which is most cases. "
               bitNum = 8
                   ifTrue: [
-                    sum := sum bitXor: byteAcc.
+                    sum := sum + byteAcc.
                     byteAcc := 0.
                     bitNum  := 0. ]
                   ifFalse: [
                     (x = (size - 1)) ifTrue: [
                         byteAcc := byteAcc << (8 - bitNum).
-                        sum := sum bitXor: byteAcc.
+                        sum := sum + byteAcc.
                         byteAcc := 0.
                         bitNum  := 0. ]].
               x := x + 1.
