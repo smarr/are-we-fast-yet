@@ -2,6 +2,28 @@
 
 ## [Unreleased]
 
+## [v.1.2] - 2026-11-29
+
+This is a maintainance release of changes that accumulated over the last 10 years.
+These notes give just a brief overview, since there are some 420-ish commits,
+not all of which make a difference now.
+
+### Added Languages
+ - C++
+ - C#
+ - Lua
+ - Python
+
+
+### Changes
+
+- JavaScript was updated to use ECMAScript classes
+- various fixes in the different languages for bugs and make them more similar
+- updated linters and associated fixes
+- moved CI to GitHub actions
+- remove git submodules with implementations
+- added GitLab CI setup for benchmarking/performance tracking
+
 ## [v1.1] - 2016-08-17
 
  - Published paper:
@@ -24,7 +46,8 @@ First release of Are We Fast Yet. Documented with [README.md] and [docs]. The
 release contains all changes since the [initial][v1.0] addition of benchmarks
 to the repository.
 
-[Unreleased]: https://github.com/smarr/are-we-fast-yet/compare/v1.1...HEAD
+[Unreleased]: https://github.com/smarr/are-we-fast-yet/compare/v1.2...HEAD
+[v1.2]:       https://github.com/smarr/are-we-fast-yet/compare/v1.1...v1.2
 [v1.1]:       https://github.com/smarr/are-we-fast-yet/compare/v1.0...v1.1
 [v1.0]:       https://github.com/smarr/are-we-fast-yet/compare/3dfee54...v1.0
 [README.md]:  https://github.com/smarr/are-we-fast-yet#readme
