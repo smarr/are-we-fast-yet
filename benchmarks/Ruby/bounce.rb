@@ -63,7 +63,7 @@ class Ball
 
     if @x > x_limit
       @x = x_limit
-      @x_vel = 0 - @x_vel.abs
+      @x_vel = -@x_vel.abs
       bounced = true
     end
 
@@ -75,7 +75,7 @@ class Ball
 
     if @y > y_limit
       @y = y_limit
-      @y_vel = 0 - @y_vel.abs
+      @y_vel = -@y_vel.abs
       bounced = true
     end
 

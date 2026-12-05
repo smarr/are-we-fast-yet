@@ -20,7 +20,7 @@ internal sealed class Bounce : Benchmark
       if (_x > XLimit)
       {
         _x = XLimit;
-        _xVel = 0 - Math.Abs(_xVel);
+        _xVel = -Math.Abs(_xVel);
         bounced = true;
       }
 
@@ -34,7 +34,7 @@ internal sealed class Bounce : Benchmark
       if (_y > YLimit)
       {
         _y = YLimit;
-        _yVel = 0 - Math.Abs(_yVel);
+        _yVel = -Math.Abs(_yVel);
         bounced = true;
       }
 
