@@ -40,7 +40,7 @@ class Ball {
     this.y += this.yVel;
 
     if (this.x > xLimit) {
-      this.x = xLimit; this.xVel = 0 - Math.abs(this.xVel); bounced = true;
+      this.x = xLimit; this.xVel = -Math.abs(this.xVel); bounced = true;
     }
 
     if (this.x < 0) {
@@ -48,7 +48,7 @@ class Ball {
     }
 
     if (this.y > yLimit) {
-      this.y = yLimit; this.yVel = 0 - Math.abs(this.yVel); bounced = true;
+      this.y = yLimit; this.yVel = -Math.abs(this.yVel); bounced = true;
     }
 
     if (this.y < 0) {
@@ -65,13 +65,12 @@ class Bounce extends Benchmark {
     const ballCount = 100;
     let bounces = 0;
     const balls = new Array(ballCount);
-    let i = 0;
 
-    for (i = 0; i < ballCount; i += 1) {
+    for (let i = 0; i < ballCount; i += 1) {
       balls[i] = new Ball(random);
     }
 
-    for (i = 0; i < 50; i += 1) {
+    for (let i = 0; i < 50; i += 1) {
       for (const ball of balls) {
         if (ball.bounce()) {
           bounces += 1;
