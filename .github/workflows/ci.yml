@@ -5,6 +5,7 @@ on: [push, pull_request]
 jobs:
   test_awfy:
     runs-on: ${{ matrix.ubuntu == '' && 'ubuntu-24.04' || matrix.ubuntu }}
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
     strategy:
       fail-fast: false
       matrix:
@@ -75,10 +76,10 @@ jobs:
       - name: Install Squeak
         if: matrix.id == 'squeak'
         run: |
-          ~/.asdf/bin/asdf install awfy squeak-6.0-22148
-          cp ~/.asdf/installs/awfy/squeak-6.0-22148/shared/SqueakV60.sources benchmarks/Smalltalk/
-          cp ~/.asdf/installs/awfy/squeak-6.0-22148/shared/Squeak*.image benchmarks/Smalltalk/Squeak.image
-          cp ~/.asdf/installs/awfy/squeak-6.0-22148/shared/Squeak*.changes benchmarks/Smalltalk/Squeak.changes
+          ~/.asdf/bin/asdf install awfy squeak-6.1-23976
+          cp ~/.asdf/installs/awfy/squeak-6.1-23976/shared/SqueakV60.sources benchmarks/Smalltalk/
+          cp ~/.asdf/installs/awfy/squeak-6.1-23976/shared/Squeak*.image benchmarks/Smalltalk/Squeak.image
+          cp ~/.asdf/installs/awfy/squeak-6.1-23976/shared/Squeak*.changes benchmarks/Smalltalk/Squeak.changes
 
       - name: Install Ruby
         if: matrix.id == 'ruby'
