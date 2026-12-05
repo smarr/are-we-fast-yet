@@ -53,3 +53,7 @@ __pycache__
 /benchmarks/Java/*.xml
 .Rproj.user
 .vs/
+/.luajit/
+/.luajit.*/
+/.pypy/
+/.pypy.*/
