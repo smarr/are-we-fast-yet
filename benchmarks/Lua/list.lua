@@ -21,10 +21,11 @@
 -- THE SOFTWARE.
 
 local Element = {_CLASS = 'Element'} do
+local Element_mt = {__index = Element}
 
 function Element.new (v)
     local obj = {val = v, next = nil}
-    return setmetatable(obj, {__index = Element})
+    return setmetatable(obj, Element_mt)
 end
 
 function Element:length ()

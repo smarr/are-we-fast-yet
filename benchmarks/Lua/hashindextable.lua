@@ -1,4 +1,5 @@
 local HashIndexTable = {_CLASS = 'HashIndexTable'} do
+local HashIndexTable_mt = {__index = HashIndexTable}
 
 local bit = bit32 or require'bit'
 local band = bit.band
@@ -11,7 +12,7 @@ function HashIndexTable.new ()
                       0, 0, 0, 0, 0, 0, 0, 0,
                       0, 0, 0, 0, 0, 0, 0, 0},
     }
-    return setmetatable(obj, {__index = HashIndexTable})
+    return setmetatable(obj, HashIndexTable_mt)
 end
 
 function HashIndexTable:add (name, index)

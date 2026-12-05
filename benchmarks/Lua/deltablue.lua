@@ -24,10 +24,11 @@ local IdentityDictionary = require'som'.IdentityDictionary
 local Vector = require'som'.Vector
 
 local Sym = {_CLASS = 'Sym'} do
+local Sym_mt = {__index = Sym}
 
 function Sym.new (hash)
     local obj = {hash = hash}
-    return setmetatable(obj, {__index = Sym})
+    return setmetatable(obj, Sym_mt)
 end
 
 function Sym:custom_hash ()
@@ -46,6 +47,7 @@ local WEAK_DEFAULT       = Sym.new(6)
 local ABSOLUTE_WEAKEST   = Sym.new(7)
 
 local Strength = {_CLASS = 'Strength'} do
+local Strength_mt = {__index = Strength}
 
 local function create_strength_table ()
     local dict = IdentityDictionary.new()
@@ -67,7 +69,7 @@ function Strength.new (strength_sym)
         symbolic_value   = strength_sym,
         arithmetic_value = STRENGTH_TABLE:at(strength_sym),
     }
-    return setmetatable(obj, {__index = Strength})
+    return setmetatable(obj, Strength_mt)
 end
 
 local function create_strength_constants ()
@@ -348,10 +350,11 @@ end
 end -- abstract class UnaryConstraint
 
 local EditConstraint = {_CLASS = 'EditConstraint'} do
+local EditConstraint_mt = {__index = EditConstraint}
 setmetatable(EditConstraint, {__index = UnaryConstraint})
 
 function EditConstraint.new (v, strength, planner)
-    local obj = setmetatable({}, {__index = EditConstraint})
+    local obj = setmetatable({}, EditConstraint_mt)
     UnaryConstraint.build(obj, v, strength, planner)
     return obj
 end
@@ -367,10 +370,11 @@ end
 end -- class EditConstraint
 
 local EqualityConstraint = {_CLASS = 'EqualityConstraint'} do
+local EqualityConstraint_mt = {__index = EqualityConstraint}
 setmetatable(EqualityConstraint, {__index = BinaryConstraint})
 
 function EqualityConstraint.new (var1, var2, strength, planner)
-    local obj = setmetatable({}, {__index = EqualityConstraint})
+    local obj = setmetatable({}, EqualityConstraint_mt)
     BinaryConstraint.build(obj, var1, var2, strength)
     obj:add_constraint(planner)
     return obj
@@ -387,6 +391,7 @@ end
 end -- class EqualityConstraint
 
 local ScaleConstraint = {_CLASS = 'ScaleConstraint'} do
+local ScaleConstraint_mt = {__index = ScaleConstraint}
 setmetatable(ScaleConstraint, {__index = BinaryConstraint})
 
 function ScaleConstraint.new (src, scale, offset, dest, strength, planner)
@@ -394,7 +399,7 @@ function ScaleConstraint.new (src, scale, offset, dest, strength, planner)
         scale = scale,
         offset = offset,
     }
-    setmetatable(obj, {__index = ScaleConstraint})
+    setmetatable(obj, ScaleConstraint_mt)
     BinaryConstraint.build(obj, src, dest, strength)
     obj:add_constraint(planner)
     return obj
@@ -463,10 +468,11 @@ end
 end -- class ScaleConstraint
 
 local StayConstraint = {_CLASS = 'StayConstraint'} do
+local StayConstraint_mt = {__index = StayConstraint}
 setmetatable(StayConstraint, {__index = UnaryConstraint})
 
 function StayConstraint.new (v, strength, planner)
-    local obj = setmetatable({}, {__index = StayConstraint})
+    local obj = setmetatable({}, StayConstraint_mt)
     UnaryConstraint.build(obj, v, strength, planner)
     return obj
 end
@@ -478,6 +484,7 @@ end
 end -- class StayConstraint
 
 local Variable = {_CLASS = 'Variable'} do
+local Variable_mt = {__index = Variable}
 
 function Variable.new (initial_value)
     local obj = {
@@ -488,7 +495,7 @@ function Variable.new (initial_value)
         stay          = true,
         mark          = 0,
     }
-    return setmetatable(obj, {__index = Variable})
+    return setmetatable(obj, Variable_mt)
 end
 
 function Variable:add_constraint (constraint)
@@ -505,11 +512,12 @@ end
 end -- class Variable
 
 local Plan = {_CLASS = 'Plan'} do
+local Plan_mt = {__index = Plan}
 setmetatable(Plan, {__index = Vector})
 
 function Plan.new ()
     local obj = Vector.new(15)
-    return setmetatable(obj, {__index = Plan})
+    return setmetatable(obj, Plan_mt)
 end
 
 function Plan:execute ()
@@ -521,10 +529,11 @@ end
 end -- class Plan
 
 local Planner = {_CLASS = 'Planner'} do
+local Planner_mt = {__index = Planner}
 
 function Planner.new ()
     local obj = {current_mark = 1}
-    return setmetatable(obj, {__index = Planner})
+    return setmetatable(obj, Planner_mt)
 end
 
 function Planner:incremental_add (constraint)

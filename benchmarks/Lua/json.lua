@@ -69,11 +69,12 @@ end
 end -- abstract JsonValue
 
 local JsonArray = {_CLASS = 'JsonArray'} do
+local JsonArray_mt = {__index = JsonArray}
 setmetatable(JsonArray, {__index = JsonValue})
 
 function JsonArray.new ()
     local obj = {values = Vector.new()}
-    return setmetatable(obj, {__index = JsonArray})
+    return setmetatable(obj, JsonArray_mt)
 end
 
 function JsonArray:add (value)
@@ -101,6 +102,7 @@ end
 end -- class JsonArray
 
 local JsonLiteral = {_CLASS = 'JsonLiteral'} do
+local JsonLiteral_mt = {__index = JsonLiteral}
 setmetatable(JsonLiteral, {__index = JsonValue})
 
 function JsonLiteral.new (value)
@@ -110,7 +112,7 @@ function JsonLiteral.new (value)
         is_true  = 'true'  == value,
         is_false = 'false' == value,
     }
-    return setmetatable(obj, {__index = JsonLiteral})
+    return setmetatable(obj, JsonLiteral_mt)
 end
 
 function JsonLiteral:as_string ()
@@ -128,12 +130,13 @@ JsonLiteral.FALSE = JsonLiteral.new('false')
 end -- class JsonLiteral
 
 local JsonNumber = {_CLASS = 'JsonNumber'} do
+local JsonNumber_mt = {__index = JsonNumber}
 setmetatable(JsonNumber, {__index = JsonValue})
 
 function JsonNumber.new (string)
     assert(string, 'string is null')
     local obj = {string = string}
-    return setmetatable(obj, {__index = JsonNumber})
+    return setmetatable(obj, JsonNumber_mt)
 end
 
 function JsonNumber:as_string ()
@@ -147,12 +150,13 @@ end
 end -- class JsonNumber
 
 local JsonString = {_CLASS = 'JsonString'} do
+local JsonString_mt = {__index = JsonString}
 setmetatable(JsonString, {__index = JsonValue})
 
 function JsonString.new (string)
     assert(string, 'string is null')
     local obj = {string = string}
-    return setmetatable(obj, {__index = JsonString})
+    return setmetatable(obj, JsonString_mt)
 end
 
 function JsonString:is_string ()
@@ -173,6 +177,7 @@ else
 end
 
 local JsonObject = {_CLASS = 'JsonObject'} do
+local JsonObject_mt = {__index = JsonObject}
 setmetatable(JsonObject, {__index = JsonValue})
 
 function JsonObject.new ()
@@ -181,7 +186,7 @@ function JsonObject.new ()
         values = Vector.new(),
         table = HashIndexTable.new(),
     }
-    return setmetatable(obj, {__index = JsonObject})
+    return setmetatable(obj, JsonObject_mt)
 end
 
 function JsonObject:add (name, value)
@@ -231,6 +236,7 @@ end
 end -- class JsonObject
 
 local Parser = {_CLASS = 'Parser'} do
+local Parser_mt = {__index = Parser}
 
 local function ParseException (message, offset, line, column)
     return ('JSON:%d:%d (%d): %s'):format(line, column, offset, message)
@@ -246,7 +252,7 @@ function Parser.new (str)
         current = nil,
         capture_buffer = '',
     }
-    return setmetatable(obj, {__index = Parser})
+    return setmetatable(obj, Parser_mt)
 end
 
 function Parser:parse ()

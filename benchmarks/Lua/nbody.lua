@@ -7,6 +7,7 @@
 -- Based on nbody.java ported to SOM, and then Lua by Francois Perrad.
 
 local Body = {_CLASS = 'Body'} do
+local Body_mt = {__index = Body}
 
 local PI            = 3.141592653589793
 local SOLAR_MASS    = 4.0 * PI * PI
@@ -22,7 +23,7 @@ function Body.new (x, y, z, vx, vy, vz, mass)
         vz = vz * DAYS_PER_YEAR,
         mass = mass * SOLAR_MASS,
     }
-    return setmetatable(obj, {__index = Body})
+    return setmetatable(obj, Body_mt)
 end
 
 function Body:offset_momentum (px, py, pz)
@@ -78,6 +79,7 @@ end
 end -- class Body
 
 local NBodySystem = {_CLASS = 'NBodySystem'} do
+local NBodySystem_mt = {__index = NBodySystem}
 
 local sqrt = math.sqrt
 
@@ -100,7 +102,7 @@ end
 
 function NBodySystem.new ()
     local obj = {bodies = create_bodies()}
-    return setmetatable(obj, {__index = NBodySystem})
+    return setmetatable(obj, NBodySystem_mt)
 end
 
 function NBodySystem:advance (dt)
