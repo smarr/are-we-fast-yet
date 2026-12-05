@@ -1,6 +1,6 @@
 FileStream startUp: true.
 
-[| parentDir runner loader starting |
+[| parentDir runner loader |
 Utilities setAuthorInitials: 'SomLoader'.
 
 FileStream stdout class compile: 'println: aString
@@ -13,6 +13,8 @@ parentDir := (FileDirectory default fileNamed: Smalltalk documentPath)
 
 #('Scripting.st' 'SomLoader-Compiler.st' 'SomLoader-Tests.st') do: [:ea |
 	(parentDir fileNamed: ea) fileIn].
+
+ScriptConsole println: 'Loaded All'.
 
 ByteString compile: 'asFileReference
     ^ FileDirectory default on: self' classified: '*SomLoader'.
@@ -32,20 +34,24 @@ SmallInteger methodDict at: #'&' put: (SmallInteger >> #bitAnd:).
 SmallInteger methodDict at: #'%' put: (SmallInteger >> #\\).
 
 Smalltalk class compile: 'exit: code
-    ^ Smalltalk quitPrimitive' classified: '*SomLoader'.
+    ^ Smalltalk quitPrimitive: code' classified: '*SomLoader'.
 
+(Smalltalk associationOrUndeclaredAt: #DiskStore) beReadWriteBinding.
 Smalltalk at: #DiskStore put: FileDirectory.
 
 "We don't need it, but we'd like the Json name for the benchmark."
-Json rename: 'SqueakJson'.
-JsonObject rename: 'SqueakJsonObject'.
+(Smalltalk hasClassNamed: #Json) ifTrue: [
+    (Smalltalk classNamed: #Json) rename: 'SqueakJson'.
+    (Smalltalk classNamed: #JsonObject) rename: 'SqueakJsonObject'].
 
 FileDirectory class methodDict at: #delimiter put: (FileDirectory class >> #slash).
-
 FileStream stdout println: '== Run Tests'.
 runner := (Smalltalk classNamed: 'SomLoaderTests') suite run.
 
 FileStream stdout println: '== Load Code'.
+FileStream stdout println: 'load: '.
+FileStream stdout println: parentDir fullName.
+
 loader := (Smalltalk classNamed: 'SomLoader') load: parentDir fullName.
 loader createClasses.
 loader createMethods.
@@ -53,10 +59,20 @@ loader createMethods.
 (runner hasPassed)
 	ifFalse: [FileStream stderr println: '==== Test errors ===='; println: runner printString.].
 
-FileStream stdout println: '== Save and Exit'.
+"Override error to get a clean exit."
+Object compile: 'error: aString
+    FileStream stderr
+        nextPutAll: ''Error: ''; nextPutAll: aString; cr;
+        nextPutAll: thisContext sender shortStack; flush.
+    Smalltalk exit: 1' classified: '*SomLoader-override'.
 
+FileStream stdout println: '== Close all Morphs'.
+
+ObjectlandStarterMorph allInstances do: #closeBoxHit.
 PreferenceWizardMorph allInstances do: #delete.
 SystemWindow allSubInstances do: #delete.
+
+FileStream stdout println: '== Save and Exit'.
 
 Smalltalk saveAs: 'AWFY_Squeak'.
 

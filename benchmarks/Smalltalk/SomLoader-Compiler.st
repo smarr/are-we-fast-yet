@@ -1335,9 +1335,9 @@ initialize
 	SingleOpSyms := #(                     not and or star div mod plus equal more less comma at per none).
 	BinaryOpSyms := #(or comma minus equal not and or star div mod plus equal more less comma at per none).
 	KeywordSelectorSyms := #(keyword keywordSequence).
-	TextStreamCls := (Smalltalk classNamed: #TextStream)
+	TextStreamCls := (Smalltalk classNamed: #RWBinaryOrTextStream)
 		ifNotNil: [:cls | cls]
-		ifNil: [Smalltalk classNamed: #RWBinaryOrTextStream].
+		ifNil: [Smalltalk classNamed: #TextStream].
 	! !
 
 SomParser initialize!
