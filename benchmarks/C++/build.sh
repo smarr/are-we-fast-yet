@@ -24,6 +24,10 @@ if [ -z "$CXX" ]; then
 
   # trying to avoid bugs, CXX should be used at this point
   unset CMD
+else
+  CXX_NAME="${CXX##*/}"
+  CMD_VERSION="-${CXX_NAME#*-}"
+  echo "Using CXX=$CXX, CMD_VERSION=$CMD_VERSION"
 fi
 
 if [[ $CXX == *"clang"* ]]; then
