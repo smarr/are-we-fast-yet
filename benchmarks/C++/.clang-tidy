@@ -36,10 +36,10 @@ Checks:          '*,
                   -hicpp-special-member-functions,
                   -cppcoreguidelines-pro-bounds-pointer-arithmetic,
                   -cppcoreguidelines-owning-memory,
+                  -portability-avoid-pragma-once,
                   '
 WarningsAsErrors: ''
 HeaderFilterRegex: ''
-AnalyzeTemporaryDtors: false
 FormatStyle:     none
 User:            smarr
 CheckOptions:
