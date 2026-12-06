@@ -6,7 +6,7 @@
 #include <any>
 #include <array>
 
-class Ball {
+class Ball final {
  private:
   int32_t x;
   int32_t y;
@@ -37,7 +37,7 @@ class Ball {
     y += y_vel;
     if (x > x_limit) {
       x = x_limit;
-      x_vel = 0 - abs(x_vel);
+      x_vel = -abs(x_vel);
       bounced = true;
     }
     if (x < 0) {
@@ -47,7 +47,7 @@ class Ball {
     }
     if (y > y_limit) {
       y = y_limit;
-      y_vel = 0 - abs(y_vel);
+      y_vel = -abs(y_vel);
       bounced = true;
     }
     if (y < 0) {
@@ -59,7 +59,7 @@ class Ball {
   }
 };
 
-class Bounce : public Benchmark {
+class Bounce final : public Benchmark {
  public:
   std::any benchmark() override {
     Random random;
