@@ -24,11 +24,16 @@ require "./benchmark"
 
 class List < Benchmark
 
+  def initialize
+    @tak_count = 0
+  end
+
   def benchmark
-    result = tail(make_list(15),
-                  make_list(10),
-                  make_list(6))
-    result.length
+    @tak_count = 0
+    result = tak(make_list(15),
+                 make_list(10),
+                 make_list(6))
+    result.length + result.sum
   end
 
   def make_list(length)
@@ -55,38 +60,46 @@ class List < Benchmark
     false
   end
 
-  def tail(x, y, z)
+  def tak(x, y, z)
+    @tak_count += 1
     if is_shorter_than(y, x)
-      tail(tail(x.not_nil!.next, y, z),
-           tail(y.not_nil!.next, z, x),
-           tail(z.not_nil!.next, x, y))
+      tak(tak(x.not_nil!.next, y, z),
+          tak(y.not_nil!.next, z, x),
+          tak(z.not_nil!.next, x, y))
     else
       z.not_nil!
     end
   end
 
   def verify_result(result)
-    10 == result
+    65 == result && 2809 == @tak_count
   end
 end
 
 class Element
-  property :val, :next
+  property :next
   
-  @val  : Int32?
+  @val  : Int32
   @next : Element?
 
-  def initialize(v : Int32?)
+  def initialize(v : Int32)
     @val  = v
     @next = nil
   end
 
+  def sum
+    unless @next
+      @val
+    else
+      @val + @next.not_nil!.sum
+    end
+  end
+
   def length
-    n = @next
-    unless n
+    unless @next
       1
     else
-      1 + n.length
+      1 + @next.not_nil!.length
     end
   end
 end

@@ -21,18 +21,21 @@ THE SOFTWARE.
 class ListSuite usingPlatform: platform andHarness: harness = (
 | private Benchmark = harness Benchmark. |
 ) (
-  class List = Benchmark ()(
+  class List = Benchmark (
+  | private takCount ::= 0. |
+  )(
 
     benchmark = ( | result |
+      takCount:: 0.
       result:: self
-                  tailWithX: (self makeList: 15)
-                  withY:     (self makeList: 10)
-                  withZ:     (self makeList: 6).
-      ^ result length
+                  takX: (self makeList: 15)
+                  y:    (self makeList: 10)
+                  z:    (self makeList: 6).
+      ^ result length + result sum
     )
 
     verifyResult: result = (
-      ^ 10 = result
+      ^ 65 = result and: [ 2809 = takCount ]
     )
 
     private makeList: length = (
@@ -58,22 +61,24 @@ class ListSuite usingPlatform: platform andHarness: harness = (
       ^ false
     )
 
-    private tailWithX: x withY: y withZ: z = (
+    private takX: x y: y z: z = (
+      takCount:: takCount + 1.
       (self isShorter: y than: x)
         ifTrue: [
           ^ (self
-              tailWithX: (self tailWithX: x next withY: y withZ: z)
-              withY: (self tailWithX: y next withY: z withZ: x)
-              withZ: (self tailWithX: z next withY: x withZ: y)) ]
+              takX: (self takX: x next y: y z: z)
+              y: (self takX: y next y: z z: x)
+              z: (self takX: z next y: x z: y)) ]
         ifFalse: [ ^ z ].
     )
   )
 
   class ListElement new: n = (
-    | public val  ::= n.
+    | private val = n.
       public next ::= nil.
     |
   ) (
+    public sum = ( next ifNil: [ ^ val ] ifNotNil: [ ^ (val + next sum) ] )
     public length = ( next ifNil: [ ^ 1 ] ifNotNil: [ ^ (1 + next length) ] )
   )
 
