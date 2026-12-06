@@ -51,12 +51,12 @@ local function mandelbrot (size)
             -- ensures we skip the shifting when it's unnecessary,
             -- which is most cases.
             if bit_num == 8 then
-                sum = sum ~ byte_acc
+                sum = sum + byte_acc
                 byte_acc = 0
                 bit_num  = 0
             elseif x == size - 1 then
                 byte_acc = byte_acc << (8 - bit_num)
-                sum = sum ~ byte_acc
+                sum = sum + byte_acc
                 byte_acc = 0
                 bit_num  = 0
             end

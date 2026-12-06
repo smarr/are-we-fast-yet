@@ -12,7 +12,6 @@
 --]]
 
 local bit    = bit32 or require'bit'
-local bxor   = bit.bxor
 local lshift = bit.lshift
 
 local function mandelbrot (size)
@@ -47,19 +46,19 @@ local function mandelbrot (size)
                 z = z + 1
             end
 
-            byte_acc = (byte_acc * 2) + escape
+            byte_acc = lshift(byte_acc, 1) + escape
             bit_num = bit_num + 1
 
             -- Code is very similar for these cases, but using separate blocks
             -- ensures we skip the shifting when it's unnecessary,
             -- which is most cases.
             if bit_num == 8 then
-                sum = bxor(sum, byte_acc)
+                sum = sum + byte_acc
                 byte_acc = 0
                 bit_num  = 0
             elseif x == size - 1 then
                 byte_acc = lshift(byte_acc, (8 - bit_num))
-                sum = bxor(sum,byte_acc)
+                sum = sum + byte_acc
                 byte_acc = 0
                 bit_num  = 0
             end

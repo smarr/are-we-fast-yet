@@ -10,19 +10,57 @@ internal sealed class Mandelbrot : Benchmark
 
   private bool VerifyResult(int result, int innerIterations)
   {
-    if (innerIterations == 500)
-    {
-      return result == 191;
-    }
-
-    if (innerIterations == 750)
-    {
-      return result == 50;
-    }
-
     if (innerIterations == 1)
     {
       return result == 128;
+    }
+    if (innerIterations == 30)
+    {
+      return result == 13243;
+    }
+    if (innerIterations == 50)
+    {
+      return result == 37233;
+    }
+    if (innerIterations == 80)
+    {
+      return result == 84972;
+    }
+    if (innerIterations == 130)
+    {
+      return result == 232154;
+    }
+    if (innerIterations == 220)
+    {
+      return result == 639352;
+    }
+    if (innerIterations == 370)
+    {
+      return result == 1785368;
+    }
+    if (innerIterations == 500)
+    {
+      return result == 3233055;
+    }
+    if (innerIterations == 600)
+    {
+      return result == 4605659;
+    }
+    if (innerIterations == 750)
+    {
+      return result == 7201862;
+    }
+    if (innerIterations == 1000)
+    {
+      return result == 12761391;
+    }
+    if (innerIterations == 1700)
+    {
+      return result == 36933170;
+    }
+    if (innerIterations == 2800)
+    {
+      return result == 99817673;
     }
 
     Console.WriteLine($"No verification result for {innerIterations} found");
@@ -78,14 +116,14 @@ internal sealed class Mandelbrot : Benchmark
         // ensures we skip the shifting when it's unnecessary, which is most cases.
         if (bitNum == 8)
         {
-          sum ^= byteAcc;
+          sum += byteAcc;
           byteAcc = 0;
           bitNum = 0;
         }
         else if (x == size - 1)
         {
           byteAcc <<= 8 - bitNum;
-          sum ^= byteAcc;
+          sum += byteAcc;
           byteAcc = 0;
           bitNum = 0;
         }

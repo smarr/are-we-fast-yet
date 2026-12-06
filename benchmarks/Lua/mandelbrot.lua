@@ -57,17 +57,48 @@ function mandelbrot:inner_benchmark_loop (inner_iterations)
 end
 
 function mandelbrot:verify_result (result, inner_iterations)
-    if     inner_iterations == 500 then
-        return result == 191
-    elseif inner_iterations == 750 then
-        return result == 50
-    elseif inner_iterations ==   1 then
+    if inner_iterations ==    1 then
         return result == 128
-    else
-        print(('No verification result for %d found'):format(inner_iterations))
-        print(('Result is: %d'):format(result))
-        return false
     end
+    if inner_iterations ==   30 then
+        return result == 13243
+    end
+    if inner_iterations ==   50 then
+        return result == 37233
+    end
+    if inner_iterations ==   80 then
+        return result == 84972
+    end
+    if inner_iterations ==  130 then
+        return result == 232154
+    end
+    if inner_iterations ==  220 then
+        return result == 639352
+    end
+    if inner_iterations ==  370 then
+        return result == 1785368
+    end
+    if inner_iterations ==  500 then
+        return result == 3233055
+    end
+    if inner_iterations ==  600 then
+        return result == 4605659
+    end
+    if inner_iterations ==  750 then
+        return result == 7201862
+    end
+    if inner_iterations == 1000 then
+        return result == 12761391
+    end
+    if inner_iterations == 1700 then
+        return result == 36933170
+    end
+    if inner_iterations == 2800 then
+        return result == 99817673
+    end
+    print(('No verification result for %d found'):format(inner_iterations))
+    print(('Result is: %d'):format(result))
+    return false
 end
 
 end -- object mandelbrot
