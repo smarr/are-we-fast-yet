@@ -23,8 +23,8 @@
 local Element = {_CLASS = 'Element'} do
 local Element_mt = {__index = Element}
 
-function Element.new (v)
-    local obj = {val = v, next = nil}
+function Element.new (v, n)
+    local obj = {val = v, next = n}
     return setmetatable(obj, Element_mt)
 end
 
@@ -61,9 +61,7 @@ function list:make_list (length)
     if length == 0 then
         return nil
     else
-        local e = Element.new(length)
-        e.next = self:make_list(length - 1)
-        return e
+        return Element.new(length, self:make_list(length - 1))
     end
 end
 

@@ -2,11 +2,19 @@ namespace Benchmarks;
 
 internal sealed class List : Benchmark
 {
-  private sealed class Element(object v)
+  private sealed class Element(int v, Element? n)
   {
-    public object Val { get; set; } = v;
+    public Element? Next { get; } = n;
 
-    public Element? Next { get; set; }
+    public int Sum()
+    {
+      if (Next == null)
+      {
+        return v;
+      }
+
+      return v + Next.Sum();
+    }
 
     public int Length()
     {
@@ -19,10 +27,13 @@ internal sealed class List : Benchmark
     }
   }
 
+  private int _takCount;
+
   public override object Execute()
   {
-    Element? result = Tail(MakeList(15), MakeList(10), MakeList(6));
-    return result!.Length();
+    _takCount = 0;
+    Element? result = Tak(MakeList(15), MakeList(10), MakeList(6));
+    return result!.Length() + result!.Sum();
   }
 
   private Element? MakeList(int length)
@@ -32,8 +43,7 @@ internal sealed class List : Benchmark
       return null;
     }
 
-    Element e = new(length) { Next = MakeList(length - 1) };
-    return e;
+    return new(length, MakeList(length - 1));
   }
 
   private bool IsShorterThan(Element? x, Element? y)
@@ -55,15 +65,16 @@ internal sealed class List : Benchmark
     return false;
   }
 
-  private Element? Tail(Element? x, Element? y, Element? z)
+  private Element? Tak(Element? x, Element? y, Element? z)
   {
+    _takCount += 1;
     if (IsShorterThan(y, x))
     {
-      return Tail(Tail(x?.Next, y, z), Tail(y?.Next, z, x), Tail(z?.Next, x, y));
+      return Tak(Tak(x!.Next, y, z), Tak(y!.Next, z, x), Tak(z!.Next, x, y));
     }
 
     return z;
   }
 
-  public override bool VerifyResult(object result) => 10 == (int)result;
+  public override bool VerifyResult(object result) => 65 == (int)result && 2809 == _takCount;
 }

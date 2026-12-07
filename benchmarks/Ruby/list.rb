@@ -41,9 +41,7 @@ class List < Benchmark
     if length == 0
       nil
     else
-      e = Element.new(length)
-      e.next = make_list(length - 1)
-      e
+      Element.new(length, make_list(length - 1))
     end
   end
 
@@ -77,11 +75,11 @@ class List < Benchmark
 end
 
 class Element
-  attr_accessor :next
+  attr_reader :next
 
-  def initialize(v)
+  def initialize(v, n)
     @val  = v
-    @next = nil
+    @next = n
   end
 
   def sum

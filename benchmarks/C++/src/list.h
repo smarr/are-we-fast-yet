@@ -6,11 +6,11 @@
 
 class Element final {
  private:
-  int32_t val;
-  Element* next{nullptr};
+  const int32_t val;
+  Element* const next;
 
  public:
-  explicit Element(int32_t v) : val(v) {}
+  explicit Element(int32_t v, Element* n) : val(v), next(n) {}
 
   ~Element() {
     if (next != nullptr) {
@@ -33,7 +33,6 @@ class Element final {
   }
 
   [[nodiscard]] Element* getNext() const { return next; }
-  void setNext(Element* e) { next = e; }
 };
 
 class List final : public Benchmark {
@@ -58,9 +57,7 @@ class List final : public Benchmark {
     if (length == 0) {
       return nullptr;
     }
-    auto* e = new Element(length);
-    e->setNext(makeList(length - 1));
-    return e;
+    return new Element(length, makeList(length - 1));
   }
 
   [[nodiscard]] bool isShorterThan(Element* x, Element* y) const {

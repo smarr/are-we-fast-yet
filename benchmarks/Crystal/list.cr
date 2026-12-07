@@ -40,9 +40,7 @@ class List < Benchmark
     if length == 0
       nil
     else
-      e = Element.new(length)
-      e.next = make_list(length - 1)
-      e
+      Element.new(length, make_list(length - 1))
     end
   end
   
@@ -77,14 +75,14 @@ class List < Benchmark
 end
 
 class Element
-  property :next
+  getter :next
   
   @val  : Int32
   @next : Element?
 
-  def initialize(v : Int32)
+  def initialize(v : Int32, n : Element?)
     @val  = v
-    @next = nil
+    @next = n
   end
 
   def sum

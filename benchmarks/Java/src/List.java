@@ -27,10 +27,11 @@ final class List extends Benchmark {
 
   private static final class Element {
     private final int val;
-    private Element next;
+    private final Element next;
 
-    Element(final int v) {
+    Element(final int v, Element n) {
       val = v;
+      next = n;
     }
 
     public int sum() {
@@ -49,8 +50,7 @@ final class List extends Benchmark {
       }
     }
 
-    public Element getNext()                { return next; }
-    public void    setNext(final Element e) { next = e; }
+    public Element getNext() { return next; }
   }
 
   @Override
@@ -61,10 +61,10 @@ final class List extends Benchmark {
   }
 
   private Element makeList(final int length) {
-    if (length == 0) { return null; } else {
-      Element e = new Element(length);
-      e.setNext(makeList(length - 1));
-      return e;
+    if (length == 0) {
+      return null;
+    } else {
+      return new Element(length, makeList(length - 1));
     }
   }
 

@@ -39,13 +39,10 @@ class ListSuite usingPlatform: platform andHarness: harness = (
     )
 
     private makeList: length = (
-      (length = 0)
+      length = 0
         ifTrue: [ ^ nil ]
         ifFalse: [
-          | e |
-          e:: ListElement new: length.
-          e next: (self makeList: (length - 1)).
-          ^ e ]
+          ^ ListElement new: length with: (self makeList: length - 1) ]
     )
 
     private isShorter: x than: y = (
@@ -73,9 +70,9 @@ class ListSuite usingPlatform: platform andHarness: harness = (
     )
   )
 
-  class ListElement new: n = (
-    | private val = n.
-      public next ::= nil.
+  class ListElement new: v with: n = (
+    | private val = v.
+      public next = n.
     |
   ) (
     public sum = ( next ifNil: [ ^ val ] ifNotNil: [ ^ (val + next sum) ] )

@@ -22,21 +22,17 @@ THE SOFTWARE.
 ListElement = (
   | val next |
 
-  length = ( next ifNil: [ ^ 1 ] ifNotNil: [ ^ (1 + next length) ] )
-
-  val    = ( ^ val )
-  val: n = ( val := n )
-  
-  next          = ( ^ next )
-  next: element = ( next := element )
-  
-  initialize: n = (
-    val  := n.
-    next := nil.
+  initialize: v with: n = (
+    val  := v.
+    next := n.
   )
+
+  sum    = ( next ifNil: [ ^ val ] ifNotNil: [ ^ (val + next sum) ] )
+  length = ( next ifNil: [ ^ 1   ] ifNotNil: [ ^ (1 + next length) ] )
+  next   = ( ^ next )
   
   ------------------
   
-  new: n = ( ^ self new initialize: n )
+  new: v with: n = ( ^ self new initialize: v with: n )
 )
 
