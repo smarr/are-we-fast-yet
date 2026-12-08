@@ -115,7 +115,8 @@ class NBodySystem
 end
 
 class Body
-  attr_accessor :x, :y, :z, :vx, :vy, :vz, :mass
+  attr_accessor :x, :y, :z, :vx, :vy, :vz
+  attr_reader :mass
 
   def initialize(x, y, z, vx, vy, vz, mass)
     @x = x
@@ -128,9 +129,9 @@ class Body
   end
 
   def offset_momentum(px, py, pz)
-    @vx = 0.0 - (px / SOLAR_MASS)
-    @vy = 0.0 - (py / SOLAR_MASS)
-    @vz = 0.0 - (pz / SOLAR_MASS)
+    @vx = -(px / SOLAR_MASS)
+    @vy = -(py / SOLAR_MASS)
+    @vz = -(pz / SOLAR_MASS)
   end
 
   def self.jupiter

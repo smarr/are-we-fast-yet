@@ -91,9 +91,9 @@ internal sealed class Body(double x, double y, double z, double vx, double vy, d
 
   internal void OffsetMomentum(double px, double py, double pz)
   {
-    Vx = 0.0 - px / SolarMass;
-    Vy = 0.0 - py / SolarMass;
-    Vz = 0.0 - pz / SolarMass;
+    Vx = -px / SolarMass;
+    Vy = -py / SolarMass;
+    Vz = -pz / SolarMass;
   }
 }
 

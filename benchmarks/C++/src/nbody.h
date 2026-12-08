@@ -7,7 +7,7 @@
 
 using std::cout;
 
-class Body {
+class Body final {
  private:
   constexpr static double PI = 3.141592653589793;
   constexpr static double SOLAR_MASS = 4 * PI * PI;
@@ -41,9 +41,9 @@ class Body {
   void setVZ(double vz) { _vz = vz; }
 
   void offsetMomentum(double px, double py, double pz) {
-    _vx = 0.0 - (px / SOLAR_MASS);
-    _vy = 0.0 - (py / SOLAR_MASS);
-    _vz = 0.0 - (pz / SOLAR_MASS);
+    _vx = -(px / SOLAR_MASS);
+    _vy = -(py / SOLAR_MASS);
+    _vz = -(pz / SOLAR_MASS);
   }
 
   Body(Body& other) noexcept = default;
@@ -91,7 +91,7 @@ class Body {
   static Body sun() { return {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0}; }
 };
 
-class NBodySystem {
+class NBodySystem final {
  private:
   int32_t _bodiesSize{5};
   std::array<Body, 5> _bodies;
@@ -171,7 +171,7 @@ class NBodySystem {
   }
 };
 
-class NBody : public Benchmark {
+class NBody final : public Benchmark {
  private:
   bool verify_result(double result, int32_t innerIterations) {
     if (innerIterations == 250000) {

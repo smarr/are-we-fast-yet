@@ -25,9 +25,9 @@ class Body {
   }
 
   offsetMomentum(px, py, pz) {
-    this.vx = 0.0 - (px / SOLAR_MASS);
-    this.vy = 0.0 - (py / SOLAR_MASS);
-    this.vz = 0.0 - (pz / SOLAR_MASS);
+    this.vx = -(px / SOLAR_MASS);
+    this.vy = -(py / SOLAR_MASS);
+    this.vz = -(pz / SOLAR_MASS);
   }
 
   static jupiter() {

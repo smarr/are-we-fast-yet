@@ -5,14 +5,14 @@
  */
 package nbody;
 
-public class NBodySystem {
+public final class NBodySystem {
   private final Body[] bodies;
 
   public NBodySystem() {
     bodies = createBodies();
   }
 
-  public Body[] createBodies() {
+  private Body[] createBodies() {
     Body[] bodies = new Body[] {Body.sun(),
                                 Body.jupiter(),
                                 Body.saturn(),

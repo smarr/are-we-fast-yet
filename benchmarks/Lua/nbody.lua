@@ -27,9 +27,9 @@ function Body.new (x, y, z, vx, vy, vz, mass)
 end
 
 function Body:offset_momentum (px, py, pz)
-    self.vx = 0.0 - (px / SOLAR_MASS)
-    self.vy = 0.0 - (py / SOLAR_MASS)
-    self.vz = 0.0 - (pz / SOLAR_MASS)
+    self.vx = -(px / SOLAR_MASS)
+    self.vy = -(py / SOLAR_MASS)
+    self.vz = -(pz / SOLAR_MASS)
 end
 
 function Body.jupiter ()

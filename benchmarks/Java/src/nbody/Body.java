@@ -37,9 +37,9 @@ final class Body {
   public void setVZ(final double vz) { this.vz = vz; }
 
   void offsetMomentum(final double px, final double py, final double pz) {
-    vx = 0.0 - (px / SOLAR_MASS);
-    vy = 0.0 - (py / SOLAR_MASS);
-    vz = 0.0 - (pz / SOLAR_MASS);
+    vx = -(px / SOLAR_MASS);
+    vy = -(py / SOLAR_MASS);
+    vz = -(pz / SOLAR_MASS);
   }
 
   Body(final double x, final double y, final double z,
