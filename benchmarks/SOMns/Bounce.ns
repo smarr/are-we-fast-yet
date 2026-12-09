@@ -47,10 +47,10 @@ class BounceSuite usingPlatform: platform andHarness: harness = (
   )
 
   class Ball new: random = (
-    | x    ::= random next % 500.
-      y    ::= random next % 500.
-      xVel ::= (random next % 300) - 150.
-      yVel ::= (random next % 300) - 150.
+    | private x    ::= random next % 500.
+      private y    ::= random next % 500.
+      private xVel ::= (random next % 300) - 150.
+      private yVel ::= (random next % 300) - 150.
     |
   ) (
     public bounce = (

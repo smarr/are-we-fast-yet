@@ -25,9 +25,9 @@ import java.util.Arrays;
 import som.Random;
 
 
-public final class Bounce extends Benchmark {
+final class Bounce extends Benchmark {
 
-  private static class Ball {
+  private static final class Ball {
     private int x;
     private int y;
     private int xVel;
@@ -47,21 +47,21 @@ public final class Bounce extends Benchmark {
 
       x += xVel;
       y += yVel;
-      if (x > xLimit) { x = xLimit; xVel = 0 - Math.abs(xVel); bounced = true; }
-      if (x < 0)      { x = 0;      xVel = Math.abs(xVel);     bounced = true; }
-      if (y > yLimit) { y = yLimit; yVel = 0 - Math.abs(yVel); bounced = true; }
-      if (y < 0)      { y = 0;      yVel = Math.abs(yVel);     bounced = true; }
+      if (x > xLimit) { x = xLimit; xVel = -Math.abs(xVel); bounced = true; }
+      if (x < 0)      { x = 0;      xVel = Math.abs(xVel);  bounced = true; }
+      if (y > yLimit) { y = yLimit; yVel = -Math.abs(yVel); bounced = true; }
+      if (y < 0)      { y = 0;      yVel = Math.abs(yVel);  bounced = true; }
       return bounced;
     }
   }
 
   @Override
   public Object benchmark() {
-    Random random = new Random();
+    final Random random = new Random();
 
     final int ballCount = 100;
     int bounces   = 0;
-    Ball[] balls  = new Ball[ballCount];
+    final Ball[] balls  = new Ball[ballCount];
 
     Arrays.setAll(balls, v -> new Ball(random));
 
