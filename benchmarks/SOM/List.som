@@ -20,27 +20,30 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 "
 List = Benchmark (
+  | takCount |
+
+  initialize = (
+    takCount := 0.
+  )
 
   benchmark = ( | result |
+    takCount := 0.
     result := self
-        tailWithX: (self makeList: 15)
-        withY:     (self makeList: 10)
-        withZ:     (self makeList: 6).
-    ^ result length
+        takX: (self makeList: 15)
+        y:    (self makeList: 10)
+        z:    (self makeList: 6).
+    ^ result length + result sum
   )
   
   verifyResult: result = (
-    ^ 10 = result
+    ^ 65 = result and: [ takCount = 2809 ]
   )
   
   makeList: length = (
-    (length = 0)
+    length = 0
       ifTrue: [ ^ nil ]
       ifFalse: [
-        | e |
-        e := ListElement new: length.
-        e next: (self makeList: (length - 1)).
-        ^ e ]
+        ^ ListElement new: length with: (self makeList: length - 1) ]
   )
   
   isShorter: x than: y = (
@@ -56,13 +59,14 @@ List = Benchmark (
     ^ false
   )
   
-  tailWithX: x withY: y withZ: z = (
+  takX: x y: y z: z = (
+    takCount := takCount + 1.
     (self isShorter: y than: x)
       ifTrue: [
         ^ (self
-            tailWithX: (self tailWithX: x next withY: y withZ: z)
-            withY: (self tailWithX: y next withY: z withZ: x)
-            withZ: (self tailWithX: z next withY: x withZ: y)) ]
+            takX: (self takX: x next y: y z: z)
+            y: (self takX: y next y: z z: x)
+            z: (self takX: z next y: x z: y)) ]
       ifFalse: [ ^ z ].
   ) 
 )

@@ -4,18 +4,25 @@
 
 #include "benchmark.h"
 
-class Element {
+class Element final {
  private:
-  std::any val;
-  Element* next{nullptr};
+  const int32_t val;
+  Element* const next;
 
  public:
-  explicit Element(std::any v) : val(std::move(v)) {}
+  explicit Element(int32_t v, Element* n) : val(v), next(n) {}
 
   ~Element() {
     if (next != nullptr) {
       delete next;
     }
+  }
+
+  [[nodiscard]] int32_t sum() {
+    if (next == nullptr) {
+      return val;
+    }
+    return val + next->sum();
   }
 
   [[nodiscard]] int32_t length() {
@@ -25,21 +32,19 @@ class Element {
     return 1 + next->length();
   }
 
-  [[nodiscard]] std::any getVal() const { return val; }
-  void setVal(std::any v) { val = std::move(v); }
   [[nodiscard]] Element* getNext() const { return next; }
-  void setNext(Element* e) { next = e; }
 };
 
-class List : public Benchmark {
+class List final : public Benchmark {
  public:
   std::any benchmark() override {
+    takCount = 0;
     Element* x = makeList(15);
     Element* y = makeList(10);
     Element* z = makeList(6);
 
-    Element* result = tail(x, y, z);
-    const int32_t l = result->length();
+    Element* result = tak(x, y, z);
+    const int32_t l = result->length() + result->sum();
 
     delete x;
     delete y;
@@ -52,9 +57,7 @@ class List : public Benchmark {
     if (length == 0) {
       return nullptr;
     }
-    auto* e = new Element(length);
-    e->setNext(makeList(length - 1));
-    return e;
+    return new Element(length, makeList(length - 1));
   }
 
   [[nodiscard]] bool isShorterThan(Element* x, Element* y) const {
@@ -71,15 +74,18 @@ class List : public Benchmark {
     return false;
   }
 
-  Element* tail(Element* x, Element* y, Element* z) {
+  Element* tak(Element* x, Element* y, Element* z) {
+    takCount += 1;
     if (isShorterThan(y, x)) {
-      return tail(tail(x->getNext(), y, z), tail(y->getNext(), z, x),
-                  tail(z->getNext(), x, y));
+      return tak(tak(x->getNext(), y, z), tak(y->getNext(), z, x),
+                 tak(z->getNext(), x, y));
     }
     return z;
   }
 
   bool verify_result(std::any result) override {
-    return 10 == std::any_cast<int32_t>(result);
+    return 65 == std::any_cast<int32_t>(result) && 2809 == takCount;
   }
+
+  int32_t takCount{0};
 };

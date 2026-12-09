@@ -20,14 +20,26 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-public final class List extends Benchmark {
+final class List extends Benchmark {
+  // this is a list-based version of tak
+  // https://en.wikipedia.org/wiki/Tak_(function)
+  private int takCount;
 
-  private static class Element {
-    private Object val;
-    private Element next;
+  private static final class Element {
+    private final int val;
+    private final Element next;
 
-    Element(final Object v) {
+    Element(final int v, Element n) {
       val = v;
+      next = n;
+    }
+
+    public int sum() {
+      if (next == null) {
+        return val;
+      } else {
+        return val + next.sum();
+      }
     }
 
     public int length() {
@@ -38,23 +50,21 @@ public final class List extends Benchmark {
       }
     }
 
-    public Object  getVal()                 { return val; }
-    public void    setVal(final Object v)   { val = v; }
-    public Element getNext()                { return next; }
-    public void    setNext(final Element e) { next = e; }
+    public Element getNext() { return next; }
   }
 
   @Override
   public Object benchmark() {
-    Element result = tail(makeList(15), makeList(10), makeList(6));
-    return result.length();
+    takCount = 0;
+    Element result = tak(makeList(15), makeList(10), makeList(6));
+    return result.length() + result.sum();
   }
 
   private Element makeList(final int length) {
-    if (length == 0) { return null; } else {
-      Element e = new Element(length);
-      e.setNext(makeList(length - 1));
-      return e;
+    if (length == 0) {
+      return null;
+    } else {
+      return new Element(length, makeList(length - 1));
     }
   }
 
@@ -70,11 +80,12 @@ public final class List extends Benchmark {
     return false;
   }
 
-  private Element tail(final Element x, final Element y, final Element z) {
+  private Element tak(final Element x, final Element y, final Element z) {
+    takCount += 1;
     if (isShorterThan(y, x)) {
-      return tail(tail(x.getNext(), y, z),
-             tail(y.getNext(), z, x),
-             tail(z.getNext(), x, y));
+      return tak(tak(x.getNext(), y, z),
+             tak(y.getNext(), z, x),
+             tak(z.getNext(), x, y));
     } else {
       return z;
     }
@@ -82,6 +93,6 @@ public final class List extends Benchmark {
 
   @Override
   public boolean verifyResult(final Object result) {
-    return 10 == (int) result;
+    return 65 == (int) result && 2809 == takCount;
   }
 }

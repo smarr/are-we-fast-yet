@@ -24,9 +24,16 @@
 const { Benchmark } = require('./benchmark');
 
 class Element {
-  constructor(v) {
+  constructor(v, n) {
     this.val = v;
-    this.next = null;
+    this.next = n;
+  }
+
+  sum() {
+    if (this.next === null) {
+      return this.val;
+    }
+    return this.val + this.next.sum();
   }
 
   length() {
@@ -36,23 +43,28 @@ class Element {
     return 1 + this.next.length();
   }
 }
+
 class List extends Benchmark {
+  constructor() {
+    super();
+    this.takCount = 0;
+  }
+
   benchmark() {
-    const result = this.tail(
+    this.takCount = 0;
+    const result = this.tak(
       this.makeList(15),
       this.makeList(10),
       this.makeList(6)
     );
-    return result.length();
+    return result.length() + result.sum();
   }
 
   makeList(length) {
     if (length === 0) {
       return null;
     }
-    const e = new Element(length);
-    e.next = this.makeList(length - 1);
-    return e;
+    return new Element(length, this.makeList(length - 1));
   }
 
   isShorterThan(x, y) {
@@ -67,19 +79,20 @@ class List extends Benchmark {
     return false;
   }
 
-  tail(x, y, z) {
+  tak(x, y, z) {
+    this.takCount += 1;
     if (this.isShorterThan(y, x)) {
-      return this.tail(
-        this.tail(x.next, y, z),
-        this.tail(y.next, z, x),
-        this.tail(z.next, x, y)
+      return this.tak(
+        this.tak(x.next, y, z),
+        this.tak(y.next, z, x),
+        this.tak(z.next, x, y)
       );
     }
     return z;
   }
 
   verifyResult(result) {
-    return 10 === result;
+    return 65 === result && 2809 === this.takCount;
   }
 }
 

@@ -23,9 +23,17 @@
 local Element = {_CLASS = 'Element'} do
 local Element_mt = {__index = Element}
 
-function Element.new (v)
-    local obj = {val = v, next = nil}
+function Element.new (v, n)
+    local obj = {val = v, next = n}
     return setmetatable(obj, Element_mt)
+end
+
+function Element:sum ()
+    if not self.next then
+        return self.val
+    else
+        return self.val + self.next:sum()
+    end
 end
 
 function Element:length ()
@@ -38,23 +46,22 @@ end
 
 end -- class Element
 
-local list = {} do
+local list = {takCount = 0} do
 setmetatable(list, {__index = require'benchmark'})
 
 function list:benchmark ()
-    local result = self:tail(self:make_list(15),
+    self.takCount = 0
+    local result = self:tak(self:make_list(15),
                              self:make_list(10),
                              self:make_list(6))
-    return result:length()
+    return result:length() + result:sum()
 end
 
 function list:make_list (length)
     if length == 0 then
         return nil
     else
-        local e = Element.new(length)
-        e.next = self:make_list(length - 1)
-        return e
+        return Element.new(length, self:make_list(length - 1))
     end
 end
 
@@ -70,18 +77,19 @@ function list:is_shorter_than (x, y)
     return false
 end
 
-function list:tail (x, y, z)
+function list:tak (x, y, z)
+    self.takCount = self.takCount + 1
     if self:is_shorter_than(y, x) then
-        return self:tail(self:tail(x.next, y, z),
-                         self:tail(y.next, z, x),
-                         self:tail(z.next, x, y))
+        return self:tak(self:tak(x.next, y, z),
+                         self:tak(y.next, z, x),
+                         self:tak(z.next, x, y))
     else
         return z
     end
 end
 
 function list:verify_result (result)
-    return 10 == result
+    return 65 == result and 2809 == self.takCount
 end
 
 end -- object list

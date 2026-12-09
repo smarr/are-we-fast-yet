@@ -23,9 +23,14 @@ from benchmark import Benchmark
 
 
 class Element:
-    def __init__(self, v):
+    def __init__(self, v, n):
         self._val = v
-        self.next = None
+        self.next = n
+
+    def sum(self):
+        if self.next is None:
+            return self._val
+        return self._val + self.next.sum()
 
     def length(self):
         if self.next is None:
@@ -34,17 +39,20 @@ class Element:
 
 
 class List(Benchmark):
+    def __init__(self):
+        super().__init__()
+        self.tak_count = 0
+
     def benchmark(self):
-        result = self.tail(self.make_list(15), self.make_list(10), self.make_list(6))
-        return result.length()
+        self.tak_count = 0
+        result = self.tak(self.make_list(15), self.make_list(10), self.make_list(6))
+        return result.length() + result.sum()
 
     def make_list(self, length):
         if length == 0:
             return None
 
-        e = Element(length)
-        e.next = self.make_list(length - 1)
-        return e
+        return Element(length, self.make_list(length - 1))
 
     @staticmethod
     def is_shorter_than(x, y):
@@ -60,14 +68,15 @@ class List(Benchmark):
 
         return False
 
-    def tail(self, x, y, z):
+    def tak(self, x, y, z):
+        self.tak_count += 1
         if self.is_shorter_than(y, x):  # pylint: disable=arguments-out-of-order
-            return self.tail(
-                self.tail(x.next, y, z),
-                self.tail(y.next, z, x),
-                self.tail(z.next, x, y),
+            return self.tak(
+                self.tak(x.next, y, z),
+                self.tak(y.next, z, x),
+                self.tak(z.next, x, y),
             )
         return z
 
     def verify_result(self, result):
-        return result == 10
+        return result == 65 and self.tak_count == 2809
