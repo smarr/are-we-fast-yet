@@ -23,6 +23,7 @@
 local Random = require'som'.Random
 
 local Ball = {_CLASS = 'Ball'} do
+local Ball_mt = {__index = Ball}
 
 local abs = math.abs
 
@@ -33,7 +34,7 @@ function Ball.new (random)
         x_vel = (random:next() % 300) - 150,
         y_vel = (random:next() % 300) - 150,
     }
-    return setmetatable(obj, {__index = Ball})
+    return setmetatable(obj, Ball_mt)
 end
 
 function Ball:bounce ()

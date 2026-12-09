@@ -31,10 +31,11 @@ local PROXIMITY_RADIUS = 1.0
 local GOOD_VOXEL_SIZE  = PROXIMITY_RADIUS * 2.0
 
 local Vector2D = {_CLASS = 'Vector2D'} do
+local Vector2D_mt = {__index = Vector2D}
 
 function Vector2D.new (x, y)
     local obj = {x = x, y = y}
-    return setmetatable(obj, {__index = Vector2D})
+    return setmetatable(obj, Vector2D_mt)
 end
 
 function Vector2D:plus (other)
@@ -72,12 +73,13 @@ end
 end -- class Vector2D
 
 local Vector3D = {_CLASS = 'Vector3D'} do
+local Vector3D_mt = {__index = Vector3D}
 
 local sqrt = math.sqrt
 
 function Vector3D.new (x, y, z)
     local obj = {x = x, y = y, z = z}
-    return setmetatable(obj, {__index = Vector3D})
+    return setmetatable(obj, Vector3D_mt)
 end
 
 function Vector3D:plus (other)
@@ -115,6 +117,7 @@ local function tree_minimum (x)
 end
 
 local Node = {_CLASS = 'Node'} do
+local Node_mt = {__index = Node}
 
 function Node.new (key, value)
     local obj = {
@@ -125,7 +128,7 @@ function Node.new (key, value)
         parent = nil,
         color  = 'red',
     }
-    return setmetatable(obj, {__index = Node})
+    return setmetatable(obj, Node_mt)
 end
 
 function Node:successor ()
@@ -145,18 +148,20 @@ end
 end -- class Node
 
 local RbtEntry = {_CLASS = 'RbtEntry'} do
+local RbtEntry_mt = {__index = RbtEntry}
 
 function RbtEntry.new(key, value)
     local obj = {
         key   = key,
         value = value
     }
-    return setmetatable(obj, {__index = RbtEntry})
+    return setmetatable(obj, RbtEntry_mt)
 end
 
 end -- class RbtEntry
 
 local InsertResult = {_CLASS = 'InsertResult'} do
+local InsertResult_mt = {__index = InsertResult}
 
 function InsertResult.new(is_new_entry, new_node, old_value)
     local obj = {
@@ -164,16 +169,17 @@ function InsertResult.new(is_new_entry, new_node, old_value)
         new_node     = new_node,
         old_value    = old_value,
     }
-    return setmetatable(obj, {__index = InsertResult})
+    return setmetatable(obj, InsertResult_mt)
 end
 
 end -- class InsertResult
 
 local RedBlackTree = {_CLASS = 'RedBlackTree'} do
+local RedBlackTree_mt = {__index = RedBlackTree}
 
 function RedBlackTree.new ()
     local obj = {root = nil}
-    return setmetatable(obj, {__index = RedBlackTree})
+    return setmetatable(obj, RedBlackTree_mt)
 end
 
 function RedBlackTree:put (key, value)
@@ -511,10 +517,11 @@ end
 end -- class RedBlackTree
 
 local CallSign = {_CLASS = 'CallSign'} do
+local CallSign_mt = {__index = CallSign}
 
 function CallSign.new (value)
     local obj = {value  = value}
-    return setmetatable(obj, {__index = CallSign})
+    return setmetatable(obj, CallSign_mt)
 end
 
 function CallSign:compare_to (other)
@@ -524,6 +531,7 @@ end
 end -- class CallSign
 
 local Collision = {_CLASS = 'Collision'} do
+local Collision_mt = {__index = Collision}
 
 function Collision.new (aircraft_a, aircraft_b, position)
     local obj = {
@@ -531,12 +539,13 @@ function Collision.new (aircraft_a, aircraft_b, position)
         aircraft_b = aircraft_b,
         position   = position
     }
-    return setmetatable(obj, {__index = Collision})
+    return setmetatable(obj, Collision_mt)
 end
 
 end -- class Collision
 
 local Motion = {_CLASS = 'Motion'} do
+local Motion_mt = {__index = Motion}
 
 local sqrt = math.sqrt
 
@@ -546,7 +555,7 @@ function Motion.new (callsign, pos_one, pos_two)
         pos_one = pos_one,
         pos_two = pos_two,
     }
-    return setmetatable(obj, {__index = Motion})
+    return setmetatable(obj, Motion_mt)
 end
 
 function Motion:delta ()
@@ -663,6 +672,7 @@ end
 end -- class Motion
 
 local CollisionDetector = {_CLASS = 'CollisionDetector'} do
+local CollisionDetector_mt = {__index = CollisionDetector}
 
 local floor = math.floor
 local HORIZONTAL = Vector2D.new(GOOD_VOXEL_SIZE, 0.0)
@@ -670,7 +680,7 @@ local VERTICAL   = Vector2D.new(0.0, GOOD_VOXEL_SIZE)
 
 function CollisionDetector.new ()
     local obj = {state = RedBlackTree.new()}
-    return setmetatable(obj, {__index = CollisionDetector})
+    return setmetatable(obj, CollisionDetector_mt)
 end
 
 function CollisionDetector:handle_new_frame (frame)
@@ -843,18 +853,20 @@ end
 end -- class CollisionDetector
 
 local Aircraft = {_CLASS = 'Aircraft'} do
+local Aircraft_mt = {__index = Aircraft}
 
 function Aircraft.new (callsign, position)
     local obj = {
         callsign = callsign,
         position = position
     }
-    return setmetatable(obj, {__index = Aircraft})
+    return setmetatable(obj, Aircraft_mt)
 end
 
 end -- class Collision
 
 local Simulator = {_CLASS = 'Simulator'} do
+local Simulator_mt = {__index = Simulator}
 
 local cos = math.cos
 local sin = math.sin
@@ -865,7 +877,7 @@ function Simulator.new (num_aircrafts)
         aircraft:append(CallSign.new(i))
     end
     local obj = {aircraft = aircraft}
-    return setmetatable(obj, {__index = Simulator})
+    return setmetatable(obj, Simulator_mt)
 end
 
 function Simulator:simulate (time)

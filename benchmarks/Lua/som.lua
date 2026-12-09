@@ -61,6 +61,7 @@ else
 end
 
 local Vector = {_CLASS = 'Vector'} do
+local Vector_mt = {__index = Vector}
 
 local floor = math.floor
 local max = math.max
@@ -73,7 +74,7 @@ function Vector.new (size)
         first_idx = 1,
         last_idx  = 1,
     }
-    return setmetatable(obj, {__index = Vector})
+    return setmetatable(obj, Vector_mt)
 end
 
 function Vector.with (elem)
@@ -301,6 +302,7 @@ end
 end -- class Vector
 
 local Set = {_CLASS = 'Set'} do
+local Set_mt = {__index = Set}
 
 local INITIAL_SIZE = 10
 
@@ -308,7 +310,7 @@ function Set.new (size)
     local obj = {
         items = Vector.new(size or INITIAL_SIZE)
     }
-    return setmetatable(obj, {__index = Set})
+    return setmetatable(obj, Set_mt)
 end
 
 function Set:size ()
@@ -352,11 +354,12 @@ end
 end -- class Set
 
 local IdentitySet = {_CLASS = 'IdentitySet'} do
+local IdentitySet_mt = {__index = IdentitySet}
 setmetatable(IdentitySet, {__index = Set})
 
 function IdentitySet.new (size)
     local obj = Set.new(size)
-    return setmetatable(obj, {__index = IdentitySet})
+    return setmetatable(obj, IdentitySet_mt)
 end
 
 function IdentitySet:contains (obj)
@@ -366,6 +369,7 @@ end
 end -- class IdentitySet
 
 local Entry = {_CLASS = 'Entry'} do
+local Entry_mt = {__index = Entry}
 
 function Entry.new (hash, key, value, next)
     local obj = {
@@ -374,7 +378,7 @@ function Entry.new (hash, key, value, next)
         value = value,
         next  = next,
     }
-    return setmetatable(obj, {__index = Entry})
+    return setmetatable(obj, Entry_mt)
 end
 
 function Entry:match (hash, key)
@@ -383,7 +387,8 @@ end
 
 end -- class Entry
 
-local Dictionary = {_CLASS = 'Dictionary'} do
+local Dictionary = {_CLASS = 'Dictionary'}
+local Dictionary_mt = {__index = Dictionary} do
 
 local INITIAL_CAPACITY = 16
 
@@ -392,7 +397,7 @@ function Dictionary.new (size)
         buckets = alloc_array(size or INITIAL_CAPACITY),
         size    = 0,
     }
-    return setmetatable(obj, {__index = Dictionary})
+    return setmetatable(obj, Dictionary_mt)
 end
 
 function Dictionary:hash (key)
@@ -570,11 +575,12 @@ end
 end -- class Dictionary
 
 local IdEntry = {_CLASS = 'IdEntry'} do
+local IdEntry_mt = {__index = IdEntry}
 setmetatable(IdEntry, {__index = Entry})
 
 function IdEntry.new (hash, key, value, next)
     local obj = Entry.new (hash, key, value, next)
-    return setmetatable(obj, {__index = IdEntry})
+    return setmetatable(obj, IdEntry_mt)
 end
 
 function IdEntry:match (hash, key)
@@ -588,7 +594,7 @@ setmetatable(IdentityDictionary, {__index = Dictionary})
 
 function IdentityDictionary.new (size)
     local obj = Dictionary.new (size)
-    return setmetatable(obj, {__index = Dictionary})
+    return setmetatable(obj, Dictionary_mt)
 end
 
 function IdentityDictionary:new_entry (key, value, hash)
@@ -598,10 +604,11 @@ end
 end -- class IdentityDictionary
 
 local Random = {_CLASS = 'Random'} do
+local Random_mt = {__index = Random}
 
 function Random.new ()
     local obj = {seed = 74755}
-    return setmetatable(obj, {__index = Random})
+    return setmetatable(obj, Random_mt)
 end
 
 function Random:next ()

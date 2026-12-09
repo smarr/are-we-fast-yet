@@ -21,6 +21,7 @@ local IdentitySet = require'som'.IdentitySet
 local IdentityDictionary = require'som'.IdentityDictionary
 
 local BasicBlock = {_CLASS = 'BasicBlock'} do
+local BasicBlock_mt = {__index = BasicBlock}
 
 function BasicBlock.new (name)
     local obj = {
@@ -28,7 +29,7 @@ function BasicBlock.new (name)
         in_edges  = Vector.new(2),
         out_edges = Vector.new(2),
     }
-    return setmetatable(obj, {__index = BasicBlock})
+    return setmetatable(obj, BasicBlock_mt)
 end
 
 function BasicBlock:num_pred ()
@@ -50,6 +51,7 @@ end
 end -- class BasicBlock
 
 local BasicBlockEdge = {_CLASS = 'BasicBlockEdge'} do
+local BasicBlockEdge_mt = {__index = BasicBlockEdge}
 
 function BasicBlockEdge.new (cfg, from_name, to_name)
     local from = cfg:create_node(from_name)
@@ -61,7 +63,7 @@ function BasicBlockEdge.new (cfg, from_name, to_name)
         from = from,
         to   = to,
     }
-    setmetatable(obj, {__index = BasicBlockEdge})
+    setmetatable(obj, BasicBlockEdge_mt)
 
     cfg:add_edge(obj)
     return obj
@@ -70,6 +72,7 @@ end
 end -- class BasicBlockEdge
 
 local ControlFlowGraph = {_CLASS = 'ControlFlowGraph'} do
+local ControlFlowGraph_mt = {__index = ControlFlowGraph}
 
 function ControlFlowGraph.new ()
     local obj = {
@@ -77,7 +80,7 @@ function ControlFlowGraph.new ()
         basic_block_map = Vector.new(),
         edge_list = Vector.new(),
     }
-    return setmetatable(obj, {__index = ControlFlowGraph})
+    return setmetatable(obj, ControlFlowGraph_mt)
 end
 
 function ControlFlowGraph:create_node (name)
@@ -113,6 +116,7 @@ end
 end -- class ControlFlowGraph
 
 local SimpleLoop = {_CLASS = 'SimpleLoop'} do
+local SimpleLoop_mt = {__index = SimpleLoop}
 
 function SimpleLoop.new (bb, is_reducible)
     local obj = {
@@ -129,7 +133,7 @@ function SimpleLoop.new (bb, is_reducible)
     if bb then
         obj.basic_blocks:add(bb)
     end
-    return setmetatable(obj, {__index = SimpleLoop})
+    return setmetatable(obj, SimpleLoop_mt)
 end
 
 function SimpleLoop:add_node (bb)
@@ -159,6 +163,7 @@ end
 end -- class SimpleLoop
 
 local LoopStructureGraph = {_CLASS = 'LoopStructureGraph'} do
+local LoopStructureGraph_mt = {__index = LoopStructureGraph}
 
 function LoopStructureGraph.new ()
     local loops = Vector.new()
@@ -172,7 +177,7 @@ function LoopStructureGraph.new ()
     root.counter = obj.loop_counter
     obj.loop_counter = obj.loop_counter + 1
     loops:append(root)
-    return setmetatable(obj, {__index = LoopStructureGraph})
+    return setmetatable(obj, LoopStructureGraph_mt)
 end
 
 function LoopStructureGraph:create_new_loop (bb, is_reducible)
@@ -211,6 +216,7 @@ end
 end -- class LoopStructureGraph
 
 local UnionFindNode = {_CLASS = 'UnionFindNode'} do
+local UnionFindNode_mt = {__index = UnionFindNode}
 
 function UnionFindNode.new ()
     local obj = {
@@ -219,7 +225,7 @@ function UnionFindNode.new ()
         bb     = nil,
         loop   = nil,
     }
-    return setmetatable(obj, {__index = UnionFindNode})
+    return setmetatable(obj, UnionFindNode_mt)
 end
 
 function UnionFindNode:init_node (bb, dfs_number)
@@ -254,6 +260,7 @@ end
 end -- class UnionFindNode
 
 local HavlakLoopFinder = {_CLASS = 'HavlakLoopFinder'} do
+local HavlakLoopFinder_mt = {__index = HavlakLoopFinder}
 
 local UNVISITED = 2147483647            -- Marker for uninitialized nodes.
 local MAXNONBACKPREDS = 32 * 1024       -- Safeguard against pathological algorithm behavior.
@@ -271,7 +278,7 @@ function HavlakLoopFinder.new (cfg, lsg)
         last   = nil,
         nodes  = nil,
     }
-    return setmetatable(obj, {__index = HavlakLoopFinder})
+    return setmetatable(obj, HavlakLoopFinder_mt)
 end
 
 -- As described in the paper, determine whether a node 'w' is a
@@ -507,6 +514,7 @@ end
 end -- class HavlakLoopFinder
 
 local LoopTesterApp = {_CLASS = 'LoopTesterApp'} do
+local LoopTesterApp_mt = {__index = LoopTesterApp}
 
 function LoopTesterApp.new ()
     local cfg = ControlFlowGraph.new()
@@ -516,7 +524,7 @@ function LoopTesterApp.new ()
         lsg = lsg,
     }
     cfg:create_node(1)
-    return setmetatable(obj, {__index = LoopTesterApp})
+    return setmetatable(obj, LoopTesterApp_mt)
 end
 
 -- Create 4 basic blocks, corresponding to and if/then/else clause

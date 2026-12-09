@@ -69,18 +69,20 @@ end
 end -- abstract RBObject
 
 local DeviceTaskDataRecord = {_CLASS = 'DeviceTaskDataRecord'} do
+local DeviceTaskDataRecord_mt = {__index = DeviceTaskDataRecord}
 setmetatable(DeviceTaskDataRecord, {__index = RBObject})
 
 function DeviceTaskDataRecord.new ()
     local obj = {
         pending = NO_WORK,
     }
-    return setmetatable(obj, {__index = DeviceTaskDataRecord})
+    return setmetatable(obj, DeviceTaskDataRecord_mt)
 end
 
 end -- class DeviceTaskDataRecord
 
 local HandlerTaskDataRecord = {_CLASS = 'HandlerTaskDataRecord'} do
+local HandlerTaskDataRecord_mt = {__index = HandlerTaskDataRecord}
 setmetatable(HandlerTaskDataRecord, {__index = RBObject})
 
 function HandlerTaskDataRecord.new ()
@@ -88,7 +90,7 @@ function HandlerTaskDataRecord.new ()
         work_in   = NO_WORK,
         device_in = NO_WORK,
     }
-    return setmetatable(obj, {__index = HandlerTaskDataRecord})
+    return setmetatable(obj, HandlerTaskDataRecord_mt)
 end
 
 function HandlerTaskDataRecord:device_in_add (packet)
@@ -102,6 +104,7 @@ end
 end -- class HandlerTaskDataRecord
 
 local IdleTaskDataRecord = {_CLASS = 'IdleTaskDataRecord'} do
+local IdleTaskDataRecord_mt = {__index = IdleTaskDataRecord}
 setmetatable(IdleTaskDataRecord, {__index = RBObject})
 
 function IdleTaskDataRecord.new ()
@@ -109,12 +112,13 @@ function IdleTaskDataRecord.new ()
         control = 1,
         count   = 10000,
     }
-    return setmetatable(obj, {__index = IdleTaskDataRecord})
+    return setmetatable(obj, IdleTaskDataRecord_mt)
 end
 
 end -- class IdleTaskDataRecord
 
 local WorkerTaskDataRecord = {_CLASS = 'WorkerTaskDataRecord'} do
+local WorkerTaskDataRecord_mt = {__index = WorkerTaskDataRecord}
 setmetatable(WorkerTaskDataRecord, {__index = RBObject})
 
 function WorkerTaskDataRecord.new ()
@@ -122,12 +126,13 @@ function WorkerTaskDataRecord.new ()
         destination = HANDLER_A,
         count = 0,
     }
-    return setmetatable(obj, {__index = WorkerTaskDataRecord})
+    return setmetatable(obj, WorkerTaskDataRecord_mt)
 end
 
 end -- class WorkerTaskDataRecord
 
 local Packet = {_CLASS = 'Packet'} do
+local Packet_mt = {__index = Packet}
 setmetatable(Packet, {__index = RBObject})
 
 function Packet.new (link, identity, kind)
@@ -138,12 +143,13 @@ function Packet.new (link, identity, kind)
         datum    = 1,
         data     = {0, 0, 0, 0},
     }
-    return setmetatable(obj, {__index = Packet})
+    return setmetatable(obj, Packet_mt)
 end
 
 end -- class Packet
 
 local TaskState = {_CLASS = 'TaskState'} do
+local TaskState_mt = {__index = TaskState}
 setmetatable(TaskState, {__index = RBObject})
 
 function TaskState.new ()
@@ -152,7 +158,7 @@ function TaskState.new ()
         task_waiting  = false,
         packt_pending = false,
     }
-    return setmetatable(obj, {__index = TaskState})
+    return setmetatable(obj, TaskState_mt)
 end
 
 function TaskState:is_packet_pending ()
@@ -218,6 +224,7 @@ end
 end -- class TaskState
 
 local TaskControlBlock = {_CLASS = 'TaskControlBlock'} do
+local TaskControlBlock_mt = {__index = TaskControlBlock}
 setmetatable(TaskControlBlock, {__index = TaskState})
 
 function TaskControlBlock.new (link, identity, priority, initial_work_queue,
@@ -235,7 +242,7 @@ function TaskControlBlock.new (link, identity, priority, initial_work_queue,
 
         fn = fn,
     }
-    return setmetatable(obj, {__index = TaskControlBlock})
+    return setmetatable(obj, TaskControlBlock_mt)
 end
 
 function TaskControlBlock:add_input_and_check_priority (packet, old_task)
@@ -270,6 +277,7 @@ end
 end -- class TaskControlBlock
 
 local Scheduler = {_CLASS = 'Scheduler'} do
+local Scheduler_mt = {__index = Scheduler}
 setmetatable(Scheduler, {__index = RBObject})
 
 local DEVICE_PACKET_KIND = 0
@@ -291,7 +299,7 @@ function Scheduler.new ()
         queue_count = 0,
         hold_count  = 0,
     }
-    return setmetatable(obj, {__index = Scheduler})
+    return setmetatable(obj, Scheduler_mt)
 end
 
 function Scheduler:create_device (identity, priority, work, state)
