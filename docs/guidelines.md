@@ -152,6 +152,7 @@ languages.
  - We use single object when a class is not required.
  - Bitwise operators with various Lua versions is a nightmare.
  - We use luacheck as a linter.
+ - We share metatables between related objects, like prototypes, or classes in other languages.
 
 ### Python
 
