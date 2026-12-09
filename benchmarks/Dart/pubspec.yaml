@@ -1,0 +1,6 @@
+name: are_we_fast_yet
+description: Are We Fast Yet? benchmarks ported to Dart.
+publish_to: none
+
+environment:
+  sdk: '>=3.7.0 <4.0.0'

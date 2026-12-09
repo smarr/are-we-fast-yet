@@ -50,9 +50,10 @@ here. However, by focusing on this one aspect, we know exactly what is compared.
 
 ## Current Status
 
-Currently, we have 14 benchmarks ported to ten different languages, including
-C++, C#, [Crystal], Java, JavaScript, Lua, Python, Ruby, [SOM Smalltalk][SOM],
-[SOMns][1] (a [Newspeak implementation][2]), and Smalltalk (Squeak/Pharo).
+Currently, we have 14 benchmarks ported to twelve different languages,
+including C++, C#, [Crystal], Dart, Java, JavaScript, Lua, Python, Ruby,
+[SOM Smalltalk][SOM], [SOMns][1] (a [Newspeak implementation][2]), and
+Smalltalk (Squeak/Pharo).
 
 The graph below shows some older results for
 different implementations after warmup, to ensure peak performance is reported:
@@ -124,7 +125,7 @@ language](docs/core-language.md) to ensure that we can compare results.
 A list of languages we would definitely be interested in is on the [issues
 tracker](https://github.com/smarr/are-we-fast-yet/issues?q=is%3Aissue+is%3Aopen+label%3A%22contribution+request%22).
 
-This includes languages like Dart, Scala, and Go. Other interesting
+This includes languages like Scala and Go. Other interesting
 ports could be for Racket, Clojure, or CLOS, but might require more carefully
 thought-out rules for porting. Similarly, a port to Rust need additional
 care to account for the absence of a garbage collector and should be guided by our C++ port.

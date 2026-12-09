@@ -117,6 +117,45 @@ languages.
   - Fields use readonly and classes use sealed to provide immutability hints to the compiler.
   - We use Roslyn analyzers and ReSharper rules via .editorconfig as a linter.
 
+### Dart
+
+  - We use Dart function types such as `void Function(E)` instead of Java's
+    `ForEachInterface`, `TestInterface`, and `CollectInterface`. Closures
+    assign variables in their lexical scope directly, without array wrappers.
+  - Arrays are fixed-length lists created with `List.filled()` or
+    `List.generate(..., growable: false)`, never growable list literals.
+    Empty placeholders use `List.empty()` rather than `const []`, so that
+    fields keep a single list implementation. Sieve uses `List<bool>`, like
+    Java's `boolean[]`.
+  - `int` is 64-bit. Integer division uses `~/`, and where Java relies on
+    32-bit `int` semantics (`hash >>> 16` in `Dictionary`), we mask explicitly.
+  - DeltaBlue's `Strength` constants are lazily initialized `static final`
+    fields, so that they are shared and compared by identity as in Java.
+  - Generic classes keep Java's type parameters on mutable fields (e.g.,
+    `value` in `RedBlackTree` and `Dictionary` entries), even though Dart may
+    check covariant assignments to them at run time.
+  - `IdentitySet`, `IdentityDictionary`, and `Vector.remove()` use
+    `identical()`. Otherwise, `==` replaces Java's `equals()` and `==`, since
+    no benchmark class overrides `==`.
+  - Fields and variables are non-nullable unless Java uses `null` as a value.
+    `null` replaces constants such as Richards' `NO_WORK`, and `!` is used
+    where Java would throw a `NullPointerException`. Java null checks on values
+    that cannot be `null` in Dart are omitted.
+  - Leaf classes are `final class`, fields are `final` where possible, and
+    trivial getters and setters are plain public fields.
+  - Smalltalk/Ruby symbols are realized with enums or constants. Absent
+    features throw `UnimplementedError`.
+  - Names that are reserved in Dart are renamed, e.g., DeltaBlue's `DEFAULT`
+    strength is `Sym.normal`, as in the original DeltaBlue.
+  - The `List` benchmark hides `dart:core`'s `List`, and `run.dart` imports it
+    with a prefix.
+  - There are no package dependencies. `analysis_options.yaml` lists the
+    rules of `package:lints/recommended.yaml` and a few stricter ones
+    explicitly, so that `dart analyze` and `dart format` work without
+    `dart pub get`.
+  - `Dart-jit` runs a kernel file built with `dart compile kernel`, and
+    `Dart-aot` a native executable built with `dart compile exe`.
+
 ### Java
 
  - To realize closures which assign variables in their lexical scope, we use

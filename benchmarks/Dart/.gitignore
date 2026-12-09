@@ -1,0 +1,8 @@
+# build outputs
+/harness
+/harness.dill
+build/
+
+# tool state, not needed since there are no dependencies
+.dart_tool/
+pubspec.lock
