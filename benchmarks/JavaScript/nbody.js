@@ -11,16 +11,16 @@ const { Benchmark } = require('./benchmark');
 
 const PI = 3.141592653589793;
 const SOLAR_MASS = 4 * PI * PI;
-const DAYS_PER_YER = 365.24;
+const DAYS_PER_YEAR = 365.24;
 
 class Body {
   constructor(x, y, z, vx, vy, vz, mass) {
     this.x = x;
     this.y = y;
     this.z = z;
-    this.vx = vx * DAYS_PER_YER;
-    this.vy = vy * DAYS_PER_YER;
-    this.vz = vz * DAYS_PER_YER;
+    this.vx = vx * DAYS_PER_YEAR;
+    this.vy = vy * DAYS_PER_YEAR;
+    this.vz = vz * DAYS_PER_YEAR;
     this.mass = mass * SOLAR_MASS;
   }
 

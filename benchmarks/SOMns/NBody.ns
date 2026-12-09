@@ -39,7 +39,7 @@ class NBodySuite usingPlatform: platform andHarness: harness = (
   class NBodySystem = (
   | private bodies = self createBodies. |
   )(
-    public createBodies = (
+    private createBodies = (
       | px py pz bodies |
 
       bodies:: Array new: 5.
@@ -140,18 +140,6 @@ class NBodySuite usingPlatform: platform andHarness: harness = (
       vx:: 0.0 - (px // SolarMass).
       vy:: 0.0 - (py // SolarMass).
       vz:: 0.0 - (pz // SolarMass).
-    )
-
-    public print = (
-      'x:  ' print. x println.
-      'y:  ' print. y println.
-      'z:  ' print. z println.
-
-      'vx: ' print. vx println.
-      'vy: ' print. vy println.
-      'vz: ' print. vz println.
-
-      'mass: ' print. mass println.
     )
   ) : (
     public jupiter = (

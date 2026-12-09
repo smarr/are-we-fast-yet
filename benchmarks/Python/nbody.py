@@ -8,7 +8,7 @@ from benchmark import Benchmark
 
 PI = 3.141592653589793
 SOLAR_MASS = 4 * PI * PI
-DAYS_PER_YER = 365.24
+DAYS_PER_YEAR = 365.24
 
 
 class _Body:
@@ -16,9 +16,9 @@ class _Body:
         self.x = x
         self.y = y
         self.z = z
-        self.vx = vx * DAYS_PER_YER
-        self.vy = vy * DAYS_PER_YER
-        self.vz = vz * DAYS_PER_YER
+        self.vx = vx * DAYS_PER_YEAR
+        self.vy = vy * DAYS_PER_YEAR
+        self.vz = vz * DAYS_PER_YEAR
         self.mass = mass * SOLAR_MASS
 
     def offset_momentum(self, px, py, pz):

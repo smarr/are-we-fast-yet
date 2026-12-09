@@ -41,14 +41,14 @@ internal sealed class Body(double x, double y, double z, double vx, double vy, d
 {
   private const double Pi = 3.141592653589793;
   private const double SolarMass = 4 * Pi * Pi;
-  private const double DaysPerYer = 365.24;
+  private const double DaysPerYear = 365.24;
 
   public double X { get; set; } = x;
   public double Y { get; set; } = y;
   public double Z { get; set; } = z;
-  public double Vx { get; set; } = vx * DaysPerYer;
-  public double Vy { get; set; } = vy * DaysPerYer;
-  public double Vz { get; set; } = vz * DaysPerYer;
+  public double Vx { get; set; } = vx * DaysPerYear;
+  public double Vy { get; set; } = vy * DaysPerYear;
+  public double Vz { get; set; } = vz * DaysPerYear;
   public double Mass { get; } = mass * SolarMass;
 
   public static Body Jupiter => new(
@@ -106,7 +106,7 @@ internal sealed class NBodySystem
     _bodies = CreateBodies();
   }
 
-  public Body[] CreateBodies()
+  private Body[] CreateBodies()
   {
     Body[] bodies = [Body.Sun, Body.Jupiter, Body.Saturn, Body.Uranus, Body.Neptune];
 

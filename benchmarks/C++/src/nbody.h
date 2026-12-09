@@ -11,7 +11,7 @@ class Body final {
  private:
   constexpr static double PI = 3.141592653589793;
   constexpr static double SOLAR_MASS = 4 * PI * PI;
-  constexpr static double DAYS_PER_YER = 365.24;
+  constexpr static double DAYS_PER_YEAR = 365.24;
 
   double _x;
   double _y;
@@ -58,9 +58,9 @@ class Body final {
       : _x(x),
         _y(y),
         _z(z),
-        _vx(vx * DAYS_PER_YER),
-        _vy(vy * DAYS_PER_YER),
-        _vz(vz * DAYS_PER_YER),
+        _vx(vx * DAYS_PER_YEAR),
+        _vy(vy * DAYS_PER_YEAR),
+        _vz(vz * DAYS_PER_YEAR),
         _mass(mass * SOLAR_MASS) {}
 
   static Body jupiter() {
@@ -96,9 +96,6 @@ class NBodySystem final {
   int32_t _bodiesSize{5};
   std::array<Body, 5> _bodies;
 
- public:
-  NBodySystem() : _bodies(createBodies()) {}
-
   [[nodiscard]] std::array<Body, 5> createBodies() const {
     std::array<Body, 5> bodies = {Body::sun(), Body::jupiter(), Body::saturn(),
                                   Body::uranus(), Body::neptune()};
@@ -117,6 +114,10 @@ class NBodySystem final {
 
     return bodies;
   }
+
+ public:
+  NBodySystem() : _bodies(createBodies()) {}
+
   void advance(double dt) {
     for (int32_t i = 0; i < _bodiesSize; i += 1) {
       Body& iBody = _bodies.at(i);
