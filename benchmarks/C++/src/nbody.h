@@ -175,11 +175,44 @@ class NBodySystem final {
 class NBody final : public Benchmark {
  private:
   bool verify_result(double result, int32_t innerIterations) {
+    if (innerIterations == 1) {
+      return result == -0.16907495402506745;
+    }
+    if (innerIterations == 1000) {
+      return result == -0.169087605234606;
+    }
+    if (innerIterations == 2500) {
+      return result == -0.16904494640912998;
+    }
+    if (innerIterations == 6000) {
+      return result == -0.16906451438666262;
+    }
+    if (innerIterations == 15000) {
+      return result == -0.169057006678299;
+    }
+    if (innerIterations == 40000) {
+      return result == -0.16905240492390325;
+    }
+    if (innerIterations == 100000) {
+      return result == -0.16907985939165887;
+    }
     if (innerIterations == 250000) {
       return result == -0.1690859889909308;
     }
-    if (innerIterations == 1) {
-      return result == -0.16907495402506745;
+    if (innerIterations == 600000) {
+      return result == -0.16909732952327347;
+    }
+    if (innerIterations == 1500000) {
+      return result == -0.1690571525383204;
+    }
+    if (innerIterations == 4000000) {
+      return result == -0.1690492626284344;
+    }
+    if (innerIterations == 10000000) {
+      return result == -0.1690778416543499;
+    }
+    if (innerIterations == 16000000) {
+      return result == -0.1690175726653723;
     }
 
     cout << "No verification result for " << innerIterations << " found\n";

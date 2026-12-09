@@ -163,11 +163,32 @@ class NBody(Benchmark):
 
     @staticmethod
     def _verify_result(result, inner_iterations):
-        if inner_iterations == 250000:
-            return result == -0.1690859889909308
-
         if inner_iterations == 1:
             return result == -0.16907495402506745
+        if inner_iterations == 1000:
+            return result == -0.169087605234606
+        if inner_iterations == 2500:
+            return result == -0.16904494640912998
+        if inner_iterations == 6000:
+            return result == -0.16906451438666262
+        if inner_iterations == 15000:
+            return result == -0.169057006678299
+        if inner_iterations == 40000:
+            return result == -0.16905240492390325
+        if inner_iterations == 100000:
+            return result == -0.16907985939165887
+        if inner_iterations == 250000:
+            return result == -0.1690859889909308
+        if inner_iterations == 600000:
+            return result == -0.16909732952327347
+        if inner_iterations == 1500000:
+            return result == -0.1690571525383204
+        if inner_iterations == 4000000:
+            return result == -0.1690492626284344
+        if inner_iterations == 10000000:
+            return result == -0.1690778416543499
+        if inner_iterations == 16000000:
+            return result == -0.1690175726653723
 
         print("No verification result for " + str(inner_iterations) + " found")
         print("Result is: " + str(result))

@@ -24,8 +24,19 @@ class NBody < Benchmark
   end
 
   def verify_result(result, inner_iterations)
-    return result == -0.1690859889909308  if inner_iterations == 250_000
-    return result == -0.16907495402506745 if inner_iterations ==       1
+    return result == -0.16907495402506745 if inner_iterations ==          1
+    return result == -0.169087605234606   if inner_iterations ==       1000
+    return result == -0.16904494640912998 if inner_iterations ==       2500
+    return result == -0.16906451438666262 if inner_iterations ==       6000
+    return result == -0.169057006678299   if inner_iterations ==     15_000
+    return result == -0.16905240492390325 if inner_iterations ==     40_000
+    return result == -0.16907985939165887 if inner_iterations ==    100_000
+    return result == -0.1690859889909308  if inner_iterations ==    250_000
+    return result == -0.16909732952327347 if inner_iterations ==    600_000
+    return result == -0.1690571525383204  if inner_iterations ==  1_500_000
+    return result == -0.1690492626284344  if inner_iterations ==  4_000_000
+    return result == -0.1690778416543499  if inner_iterations == 10_000_000
+    return result == -0.1690175726653723  if inner_iterations == 16_000_000
 
     puts('No verification result for ' + inner_iterations.to_s + ' found')
     puts('Result is: ' + result.to_s)

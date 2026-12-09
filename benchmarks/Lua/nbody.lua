@@ -175,10 +175,32 @@ function nbody:inner_benchmark_loop (inner_iterations)
 end
 
 function nbody:verify_result (result, inner_iterations)
-    if     inner_iterations == 250000 then
-        return result == -0.1690859889909308
-    elseif inner_iterations ==   1 then
+    if     inner_iterations ==        1 then
         return result == -0.16907495402506745
+    elseif inner_iterations ==     1000 then
+        return result == -0.169087605234606
+    elseif inner_iterations ==     2500 then
+        return result == -0.16904494640912998
+    elseif inner_iterations ==     6000 then
+        return result == -0.16906451438666262
+    elseif inner_iterations ==    15000 then
+        return result == -0.169057006678299
+    elseif inner_iterations ==    40000 then
+        return result == -0.16905240492390325
+    elseif inner_iterations ==   100000 then
+        return result == -0.16907985939165887
+    elseif inner_iterations ==   250000 then
+        return result == -0.1690859889909308
+    elseif inner_iterations ==   600000 then
+        return result == -0.16909732952327347
+    elseif inner_iterations ==  1500000 then
+        return result == -0.1690571525383204
+    elseif inner_iterations ==  4000000 then
+        return result == -0.1690492626284344
+    elseif inner_iterations == 10000000 then
+        return result == -0.1690778416543499
+    elseif inner_iterations == 16000000 then
+        return result == -0.1690175726653723
     else
         print(('No verification result for %d found'):format(inner_iterations))
         print(('Result is: %.14g'):format(result))

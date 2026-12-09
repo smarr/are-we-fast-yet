@@ -15,16 +15,70 @@ internal sealed class NBody : Benchmark
 
   private bool VerifyResult(double result, int innerIterations)
   {
+    if (innerIterations == 1)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.16907495402506745;
+    }
+    if (innerIterations == 1000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.169087605234606;
+    }
+    if (innerIterations == 2500)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.16904494640912998;
+    }
+    if (innerIterations == 6000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.16906451438666262;
+    }
+    if (innerIterations == 15000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.169057006678299;
+    }
+    if (innerIterations == 40000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.16905240492390325;
+    }
+    if (innerIterations == 100000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.16907985939165887;
+    }
     if (innerIterations == 250000)
     {
       // ReSharper disable once CompareOfFloatsByEqualityOperator
       return result == -0.1690859889909308;
     }
-
-    if (innerIterations == 1)
+    if (innerIterations == 600000)
     {
       // ReSharper disable once CompareOfFloatsByEqualityOperator
-      return result == -0.16907495402506745;
+      return result == -0.16909732952327347;
+    }
+    if (innerIterations == 1500000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.1690571525383204;
+    }
+    if (innerIterations == 4000000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.1690492626284344;
+    }
+    if (innerIterations == 10000000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.1690778416543499;
+    }
+    if (innerIterations == 16000000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.1690175726653723;
     }
 
     Console.WriteLine($"No verification result for {innerIterations} found");
