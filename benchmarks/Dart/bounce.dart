@@ -36,7 +36,7 @@ final class _Ball {
       _xVel = (random.next() % 300) - 150,
       _yVel = (random.next() % 300) - 150;
 
-  bool bounce() {
+  bool _bounce() {
     const xLimit = 500;
     const yLimit = 500;
     var bounced = false;
@@ -82,7 +82,7 @@ final class Bounce extends Benchmark {
 
     for (var i = 0; i < 50; i++) {
       for (final ball in balls) {
-        if (ball.bounce()) {
+        if (ball._bounce()) {
           bounces += 1;
         }
       }
