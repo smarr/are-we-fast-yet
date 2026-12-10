@@ -28,26 +28,24 @@ import 'dart:core' hide List;
 import 'benchmark.dart';
 
 final class _Element {
-  final int val;
-  final _Element? next;
+  final int _val;
+  final _Element? _next;
 
-  const _Element(this.val, this.next);
+  const _Element(this._val, this._next);
 
-  int sum() {
-    final next = this.next;
-    if (next == null) {
-      return val;
+  int _sum() {
+    if (_next == null) {
+      return _val;
     } else {
-      return val + next.sum();
+      return _val + _next._sum();
     }
   }
 
-  int length() {
-    final next = this.next;
-    if (next == null) {
+  int _length() {
+    if (_next == null) {
       return 1;
     } else {
-      return 1 + next.length();
+      return 1 + _next._length();
     }
   }
 }
@@ -61,7 +59,7 @@ final class List extends Benchmark {
   Object benchmark() {
     _takCount = 0;
     final result = _tak(_makeList(15), _makeList(10), _makeList(6));
-    return result!.length() + result.sum();
+    return result!._length() + result._sum();
   }
 
   _Element? _makeList(int length) {
@@ -80,8 +78,8 @@ final class List extends Benchmark {
       if (xTail == null) {
         return true;
       }
-      xTail = xTail.next;
-      yTail = yTail.next;
+      xTail = xTail._next;
+      yTail = yTail._next;
     }
     return false;
   }
@@ -90,9 +88,9 @@ final class List extends Benchmark {
     _takCount += 1;
     if (_isShorterThan(y, x)) {
       return _tak(
-        _tak(x!.next, y, z),
-        _tak(y!.next, z, x),
-        _tak(z!.next, x, y),
+        _tak(x!._next, y, z),
+        _tak(y!._next, z, x),
+        _tak(z!._next, x, y),
       );
     } else {
       return z;
