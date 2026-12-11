@@ -155,7 +155,7 @@ jobs:
 
       - name: ReBench Test Run
         run: |
-          rebench test.conf test-${{ matrix.id }}
+          rebench -D test.conf test-${{ matrix.id }}
 
       - name: Style Check
         run: |
