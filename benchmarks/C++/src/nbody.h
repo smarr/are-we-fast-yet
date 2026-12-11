@@ -21,7 +21,24 @@ class Body final {
   double _vz;
   double _mass;
 
+  Body(double x,
+       double y,
+       double z,
+       double vx,
+       double vy,
+       double vz,
+       double mass)
+      : _x(x),
+        _y(y),
+        _z(z),
+        _vx(vx * DAYS_PER_YEAR),
+        _vy(vy * DAYS_PER_YEAR),
+        _vz(vz * DAYS_PER_YEAR),
+        _mass(mass * SOLAR_MASS) {}
+
  public:
+  Body(const Body& other) noexcept = default;
+
   [[nodiscard]] double getX() const { return _x; }
   [[nodiscard]] double getY() const { return _y; }
   [[nodiscard]] double getZ() const { return _z; }
@@ -45,23 +62,6 @@ class Body final {
     _vy = -(py / SOLAR_MASS);
     _vz = -(pz / SOLAR_MASS);
   }
-
-  Body(Body& other) noexcept = default;
-
-  Body(double x,
-       double y,
-       double z,
-       double vx,
-       double vy,
-       double vz,
-       double mass)
-      : _x(x),
-        _y(y),
-        _z(z),
-        _vx(vx * DAYS_PER_YEAR),
-        _vy(vy * DAYS_PER_YEAR),
-        _vz(vz * DAYS_PER_YEAR),
-        _mass(mass * SOLAR_MASS) {}
 
   static Body jupiter() {
     return {4.84143144246472090e+00,  -1.16032004402742839e+00,
