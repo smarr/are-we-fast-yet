@@ -8,7 +8,7 @@ from benchmark import Benchmark
 
 PI = 3.141592653589793
 SOLAR_MASS = 4 * PI * PI
-DAYS_PER_YER = 365.24
+DAYS_PER_YEAR = 365.24
 
 
 class _Body:
@@ -16,9 +16,9 @@ class _Body:
         self.x = x
         self.y = y
         self.z = z
-        self.vx = vx * DAYS_PER_YER
-        self.vy = vy * DAYS_PER_YER
-        self.vz = vz * DAYS_PER_YER
+        self.vx = vx * DAYS_PER_YEAR
+        self.vy = vy * DAYS_PER_YEAR
+        self.vz = vz * DAYS_PER_YEAR
         self.mass = mass * SOLAR_MASS
 
     def offset_momentum(self, px, py, pz):
@@ -163,11 +163,32 @@ class NBody(Benchmark):
 
     @staticmethod
     def _verify_result(result, inner_iterations):
-        if inner_iterations == 250000:
-            return result == -0.1690859889909308
-
         if inner_iterations == 1:
             return result == -0.16907495402506745
+        if inner_iterations == 1000:
+            return result == -0.169087605234606
+        if inner_iterations == 2500:
+            return result == -0.16904494640912998
+        if inner_iterations == 6000:
+            return result == -0.16906451438666262
+        if inner_iterations == 15000:
+            return result == -0.169057006678299
+        if inner_iterations == 40000:
+            return result == -0.16905240492390325
+        if inner_iterations == 100000:
+            return result == -0.16907985939165887
+        if inner_iterations == 250000:
+            return result == -0.1690859889909308
+        if inner_iterations == 600000:
+            return result == -0.16909732952327347
+        if inner_iterations == 1500000:
+            return result == -0.1690571525383204
+        if inner_iterations == 4000000:
+            return result == -0.1690492626284344
+        if inner_iterations == 10000000:
+            return result == -0.1690778416543499
+        if inner_iterations == 16000000:
+            return result == -0.1690175726653723
 
         print("No verification result for " + str(inner_iterations) + " found")
         print("Result is: " + str(result))

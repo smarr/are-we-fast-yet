@@ -11,23 +11,23 @@ const { Benchmark } = require('./benchmark');
 
 const PI = 3.141592653589793;
 const SOLAR_MASS = 4 * PI * PI;
-const DAYS_PER_YER = 365.24;
+const DAYS_PER_YEAR = 365.24;
 
 class Body {
   constructor(x, y, z, vx, vy, vz, mass) {
     this.x = x;
     this.y = y;
     this.z = z;
-    this.vx = vx * DAYS_PER_YER;
-    this.vy = vy * DAYS_PER_YER;
-    this.vz = vz * DAYS_PER_YER;
+    this.vx = vx * DAYS_PER_YEAR;
+    this.vy = vy * DAYS_PER_YEAR;
+    this.vz = vz * DAYS_PER_YEAR;
     this.mass = mass * SOLAR_MASS;
   }
 
   offsetMomentum(px, py, pz) {
-    this.vx = 0.0 - (px / SOLAR_MASS);
-    this.vy = 0.0 - (py / SOLAR_MASS);
-    this.vz = 0.0 - (pz / SOLAR_MASS);
+    this.vx = -(px / SOLAR_MASS);
+    this.vy = -(py / SOLAR_MASS);
+    this.vz = -(pz / SOLAR_MASS);
   }
 
   static jupiter() {
@@ -167,8 +167,19 @@ class NBodySystem {
 
 class NBody extends Benchmark {
   verifyResult(result, innerIterations) {
-    if (innerIterations === 250000) { return result === -0.1690859889909308; }
     if (innerIterations === 1) { return result === -0.16907495402506745; }
+    if (innerIterations === 1000) { return result === -0.169087605234606; }
+    if (innerIterations === 2500) { return result === -0.16904494640912998; }
+    if (innerIterations === 6000) { return result === -0.16906451438666262; }
+    if (innerIterations === 15000) { return result === -0.169057006678299; }
+    if (innerIterations === 40000) { return result === -0.16905240492390325; }
+    if (innerIterations === 100000) { return result === -0.16907985939165887; }
+    if (innerIterations === 250000) { return result === -0.1690859889909308; }
+    if (innerIterations === 600000) { return result === -0.16909732952327347; }
+    if (innerIterations === 1500000) { return result === -0.1690571525383204; }
+    if (innerIterations === 4000000) { return result === -0.1690492626284344; }
+    if (innerIterations === 10000000) { return result === -0.1690778416543499; }
+    if (innerIterations === 16000000) { return result === -0.1690175726653723; }
 
     process.stdout.write(`No verification result for ${innerIterations} found\n`);
     process.stdout.write(`Result is: ${result}\n`);

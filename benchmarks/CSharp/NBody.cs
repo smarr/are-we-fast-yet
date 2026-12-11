@@ -15,16 +15,70 @@ internal sealed class NBody : Benchmark
 
   private bool VerifyResult(double result, int innerIterations)
   {
+    if (innerIterations == 1)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.16907495402506745;
+    }
+    if (innerIterations == 1000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.169087605234606;
+    }
+    if (innerIterations == 2500)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.16904494640912998;
+    }
+    if (innerIterations == 6000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.16906451438666262;
+    }
+    if (innerIterations == 15000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.169057006678299;
+    }
+    if (innerIterations == 40000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.16905240492390325;
+    }
+    if (innerIterations == 100000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.16907985939165887;
+    }
     if (innerIterations == 250000)
     {
       // ReSharper disable once CompareOfFloatsByEqualityOperator
       return result == -0.1690859889909308;
     }
-
-    if (innerIterations == 1)
+    if (innerIterations == 600000)
     {
       // ReSharper disable once CompareOfFloatsByEqualityOperator
-      return result == -0.16907495402506745;
+      return result == -0.16909732952327347;
+    }
+    if (innerIterations == 1500000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.1690571525383204;
+    }
+    if (innerIterations == 4000000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.1690492626284344;
+    }
+    if (innerIterations == 10000000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.1690778416543499;
+    }
+    if (innerIterations == 16000000)
+    {
+      // ReSharper disable once CompareOfFloatsByEqualityOperator
+      return result == -0.1690175726653723;
     }
 
     Console.WriteLine($"No verification result for {innerIterations} found");
@@ -41,14 +95,14 @@ internal sealed class Body(double x, double y, double z, double vx, double vy, d
 {
   private const double Pi = 3.141592653589793;
   private const double SolarMass = 4 * Pi * Pi;
-  private const double DaysPerYer = 365.24;
+  private const double DaysPerYear = 365.24;
 
   public double X { get; set; } = x;
   public double Y { get; set; } = y;
   public double Z { get; set; } = z;
-  public double Vx { get; set; } = vx * DaysPerYer;
-  public double Vy { get; set; } = vy * DaysPerYer;
-  public double Vz { get; set; } = vz * DaysPerYer;
+  public double Vx { get; set; } = vx * DaysPerYear;
+  public double Vy { get; set; } = vy * DaysPerYear;
+  public double Vz { get; set; } = vz * DaysPerYear;
   public double Mass { get; } = mass * SolarMass;
 
   public static Body Jupiter => new(
@@ -91,9 +145,9 @@ internal sealed class Body(double x, double y, double z, double vx, double vy, d
 
   internal void OffsetMomentum(double px, double py, double pz)
   {
-    Vx = 0.0 - px / SolarMass;
-    Vy = 0.0 - py / SolarMass;
-    Vz = 0.0 - pz / SolarMass;
+    Vx = -px / SolarMass;
+    Vy = -py / SolarMass;
+    Vz = -pz / SolarMass;
   }
 }
 
@@ -106,7 +160,7 @@ internal sealed class NBodySystem
     _bodies = CreateBodies();
   }
 
-  public Body[] CreateBodies()
+  private Body[] CreateBodies()
   {
     Body[] bodies = [Body.Sun, Body.Jupiter, Body.Saturn, Body.Uranus, Body.Neptune];
 

@@ -27,8 +27,19 @@ class NBodySuite usingPlatform: platform andHarness: harness = (
     )
 
     private verify: result for: innerIterations = (
-      innerIterations = 250000 ifTrue: [ ^ result = -0.1690859889909308  ].
-      innerIterations =      1 ifTrue: [ ^ result = -0.16907495402506745 ].
+      innerIterations = 1        ifTrue: [ ^ result = -0.16907495402506745 ].
+      innerIterations = 1000     ifTrue: [ ^ result = -0.169087605234606   ].
+      innerIterations = 2500     ifTrue: [ ^ result = -0.16904494640912998 ].
+      innerIterations = 6000     ifTrue: [ ^ result = -0.16906451438666262 ].
+      innerIterations = 15000    ifTrue: [ ^ result = -0.169057006678299   ].
+      innerIterations = 40000    ifTrue: [ ^ result = -0.16905240492390325 ].
+      innerIterations = 100000   ifTrue: [ ^ result = -0.16907985939165887 ].
+      innerIterations = 250000   ifTrue: [ ^ result = -0.1690859889909308  ].
+      innerIterations = 600000   ifTrue: [ ^ result = -0.16909732952327347 ].
+      innerIterations = 1500000  ifTrue: [ ^ result = -0.1690571525383204  ].
+      innerIterations = 4000000  ifTrue: [ ^ result = -0.1690492626284344  ].
+      innerIterations = 10000000 ifTrue: [ ^ result = -0.1690778416543499  ].
+      innerIterations = 16000000 ifTrue: [ ^ result = -0.1690175726653723  ].
 
       ('No verification result for ' + innerIterations asString + ' found') println.
       ('Result is: ' + result asString) println.
@@ -39,7 +50,7 @@ class NBodySuite usingPlatform: platform andHarness: harness = (
   class NBodySystem = (
   | private bodies = self createBodies. |
   )(
-    public createBodies = (
+    private createBodies = (
       | px py pz bodies |
 
       bodies:: Array new: 5.
@@ -140,18 +151,6 @@ class NBodySuite usingPlatform: platform andHarness: harness = (
       vx:: 0.0 - (px // SolarMass).
       vy:: 0.0 - (py // SolarMass).
       vz:: 0.0 - (pz // SolarMass).
-    )
-
-    public print = (
-      'x:  ' print. x println.
-      'y:  ' print. y println.
-      'z:  ' print. z println.
-
-      'vx: ' print. vx println.
-      'vy: ' print. vy println.
-      'vz: ' print. vz println.
-
-      'mass: ' print. mass println.
     )
   ) : (
     public jupiter = (
