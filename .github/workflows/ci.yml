@@ -67,6 +67,11 @@ jobs:
           distribution: temurin
           java-version: '25'
 
+      - name: Make `java` available
+        if: matrix.id == 'java'
+        run: |
+          sudo ln -sf "$(command -v java)" /usr/local/bin/java
+
       - name: Install JS
         if: matrix.id == 'js'
         run: |
