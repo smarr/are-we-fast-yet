@@ -10,11 +10,9 @@
 -->
 <module name="Checker">
   <property name="severity" value="error"/>
+  <property name="tabWidth" value="4"/>
   <module name="TreeWalker">
-    <property name="tabWidth" value="4"/>
-    <module name="JavadocStyle">
-      <property name="checkHtml" value="false"/>
-    </module>
+    <module name="SummaryJavadoc"/>
     <module name="LocalFinalVariableName"/>
     <module name="LocalVariableName">
       <property name="format" value="^[a-z_][a-zA-Z0-9_]*$"/>
@@ -32,10 +30,9 @@
     <module name="TypeName">
       <property name="format" value="^[A-Z][_a-zA-Z0-9]*$"/>
     </module>
+    <module name="AvoidStarImport"/>
     <module name="RedundantImport"/>
-    <module name="LineLength">
-      <property name="max" value="450"/>
-    </module>
+    <module name="UnusedImports"/>
     <module name="MethodParamPad"/>
     <module name="NoWhitespaceAfter">
       <property name="tokens" value="ARRAY_INIT,BNOT,DEC,DOT,INC,LNOT,UNARY_MINUS,UNARY_PLUS"/>
@@ -59,6 +56,7 @@
       <property name="option" value="text"/>
       <property name="tokens" value="LITERAL_DO,LITERAL_ELSE,LITERAL_FINALLY,LITERAL_IF,LITERAL_TRY,LITERAL_WHILE,STATIC_INIT"/>
     </module>
+    <module name="EmptyCatchBlock"/>
     <module name="LeftCurly">
       <property name="severity" value="ignore"/>
       <metadata name="net.sf.eclipsecs.core.lastEnabledSeverity" value="inherit"/>
@@ -81,12 +79,14 @@
     </module>
     <module name="ArrayTypeStyle"/>
     <module name="UpperEll"/>
+    <module name="EqualsHashCode"/>
     <module name="FallThrough"/>
     <module name="FinalLocalVariable">
       <property name="severity" value="ignore"/>
       <metadata name="net.sf.eclipsecs.core.lastEnabledSeverity" value="inherit"/>
     </module>
     <module name="MultipleVariableDeclarations"/>
+    <module name="NoFinalizer"/>
     <module name="StringLiteralEquality">
       <property name="severity" value="error"/>
     </module>
@@ -106,11 +106,8 @@
     <module name="EmptyForIteratorPad"/>
     <module name="ModifierOrder"/>
     <module name="DefaultComesLast"/>
+    <module name="MissingSwitchDefault"/>
     <module name="InnerAssignment">
-      <property name="severity" value="ignore"/>
-      <metadata name="net.sf.eclipsecs.core.lastEnabledSeverity" value="inherit"/>
-    </module>
-    <module name="JUnitTestCase">
       <property name="severity" value="ignore"/>
       <metadata name="net.sf.eclipsecs.core.lastEnabledSeverity" value="inherit"/>
     </module>
@@ -153,6 +150,14 @@
       <property name="onCommentFormat" value="Checkstyle: resume"/>
       <metadata name="com.atlassw.tools.eclipse.checkstyle.comment" value="Disable all checks"/>
     </module>
+  </module>
+  <module name="LineLength">
+    <property name="max" value="450"/>
+  </module>
+  <module name="SuppressWithPlainTextCommentFilter">
+    <property name="checkFormat" value="LineLength"/>
+    <property name="offCommentFormat" value="// Checkstyle: stop"/>
+    <property name="onCommentFormat" value="// Checkstyle: resume"/>
   </module>
   <module name="FileTabCharacter">
     <property name="severity" value="error"/>

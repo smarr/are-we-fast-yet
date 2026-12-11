@@ -268,7 +268,7 @@ public final class RedBlackTree<K extends Comparable<K>, V> {
       }
     }
     return new InsertResult<>(true, z, null);
-  };
+  }
 
   private Node<K, V> leftRotate(final Node<K, V> x) {
     Node<K, V> y = x.right;

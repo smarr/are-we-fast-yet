@@ -53,7 +53,7 @@ public final class JsonPureStringParser {
   }
 
   private JsonValue readValue() {
-    switch(current) {
+    switch (current) {
     case "n":
       return readNull();
     case "t":
@@ -187,7 +187,7 @@ public final class JsonPureStringParser {
 
   private void readEscape() {
     read();
-    switch(current) {
+    switch (current) {
     case "\"":
     case "/":
     case "\\":

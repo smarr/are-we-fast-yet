@@ -1,18 +1,18 @@
 <project name="Java-benchmarks" basedir="." default="compile">
-    <property name="checkstyle.version" value="8.18" />
+    <property name="checkstyle.version" value="14.5.0" />
 
     <property name="src.dir"   value="src" />
     <property name="build.dir" value="build" />
-    
+
     <target name="clean">
         <delete dir="${build.dir}" />
     </target>
-    
+
     <target name="compile">
         <mkdir dir="${build.dir}" />
         <javac includeantruntime="false" srcdir="${src.dir}" destdir="${build.dir}" />
     </target>
-    
+
     <target name="jar" depends="compile">
         <jar destfile="benchmarks.jar" basedir="${build.dir}" />
     </target>
