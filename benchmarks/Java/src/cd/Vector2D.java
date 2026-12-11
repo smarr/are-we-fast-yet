@@ -1,6 +1,5 @@
 package cd;
 
-
 public final class Vector2D implements Comparable<Vector2D> {
   public final double x;
   public final double y;
@@ -11,13 +10,11 @@ public final class Vector2D implements Comparable<Vector2D> {
   }
 
   public Vector2D plus(final Vector2D other) {
-    return new Vector2D(x + other.x,
-                        y + other.y);
+    return new Vector2D(x + other.x, y + other.y);
   }
 
   public Vector2D minus(final Vector2D other) {
-    return new Vector2D(x - other.x,
-                        y - other.y);
+    return new Vector2D(x - other.x, y - other.y);
   }
 
   @Override

@@ -21,9 +21,7 @@
  * THE SOFTWARE.
  */
 import java.util.Arrays;
-
 import som.Random;
-
 
 final class Bounce extends Benchmark {
 
@@ -47,10 +45,26 @@ final class Bounce extends Benchmark {
 
       x += xVel;
       y += yVel;
-      if (x > xLimit) { x = xLimit; xVel = -Math.abs(xVel); bounced = true; }
-      if (x < 0)      { x = 0;      xVel = Math.abs(xVel);  bounced = true; }
-      if (y > yLimit) { y = yLimit; yVel = -Math.abs(yVel); bounced = true; }
-      if (y < 0)      { y = 0;      yVel = Math.abs(yVel);  bounced = true; }
+      if (x > xLimit) {
+        x = xLimit;
+        xVel = -Math.abs(xVel);
+        bounced = true;
+      }
+      if (x < 0) {
+        x = 0;
+        xVel = Math.abs(xVel);
+        bounced = true;
+      }
+      if (y > yLimit) {
+        y = yLimit;
+        yVel = -Math.abs(yVel);
+        bounced = true;
+      }
+      if (y < 0) {
+        y = 0;
+        yVel = Math.abs(yVel);
+        bounced = true;
+      }
       return bounced;
     }
   }
@@ -60,8 +74,8 @@ final class Bounce extends Benchmark {
     final Random random = new Random();
 
     final int ballCount = 100;
-    int bounces   = 0;
-    final Ball[] balls  = new Ball[ballCount];
+    int bounces = 0;
+    final Ball[] balls = new Ball[ballCount];
 
     Arrays.setAll(balls, v -> new Ball(random));
 

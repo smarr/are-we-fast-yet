@@ -32,26 +32,40 @@ public final class Run {
   public Run(final String name) {
     this.name = name;
     this.benchmarkSuite = getSuiteFromName(name);
-    numIterations   = 1;
+    numIterations = 1;
     innerIterations = 1;
   }
 
   private static Supplier<Benchmark> getSuiteFromName(final String name) {
     switch (name) {
-      case "Bounce":      return () -> new Bounce();
-      case "CD":          return () -> new CD();
-      case "DeltaBlue":   return () -> new DeltaBlue();
-      case "Havlak":      return () -> new Havlak();
-      case "Json":        return () -> new Json();
-      case "List":        return () -> new List();
-      case "Mandelbrot":  return () -> new Mandelbrot();
-      case "NBody":       return () -> new NBody();
-      case "Permute":     return () -> new Permute();
-      case "Queens":      return () -> new Queens();
-      case "Richards":    return () -> new Richards();
-      case "Sieve":       return () -> new Sieve();
-      case "Storage":     return () -> new Storage();
-      case "Towers":      return () -> new Towers();
+      case "Bounce":
+        return () -> new Bounce();
+      case "CD":
+        return () -> new CD();
+      case "DeltaBlue":
+        return () -> new DeltaBlue();
+      case "Havlak":
+        return () -> new Havlak();
+      case "Json":
+        return () -> new Json();
+      case "List":
+        return () -> new List();
+      case "Mandelbrot":
+        return () -> new Mandelbrot();
+      case "NBody":
+        return () -> new NBody();
+      case "Permute":
+        return () -> new Permute();
+      case "Queens":
+        return () -> new Queens();
+      case "Richards":
+        return () -> new Richards();
+      case "Sieve":
+        return () -> new Sieve();
+      case "Storage":
+        return () -> new Storage();
+      case "Towers":
+        return () -> new Towers();
       default:
         throw new RuntimeException("No benchmark found with the name: " + name);
     }
@@ -91,8 +105,15 @@ public final class Run {
 
   private void reportBenchmark() {
     // Checkstyle: stop
-    System.out.println(name + ": iterations=" + numIterations +
-        " average: " + (total / numIterations) + "us total: " + total + "us\n");
+    System.out.println(
+        name
+            + ": iterations="
+            + numIterations
+            + " average: "
+            + (total / numIterations)
+            + "us total: "
+            + total
+            + "us\n");
     // Checkstyle: resume
   }
 

@@ -49,13 +49,27 @@ public final class CD extends Benchmark {
   }
 
   public boolean verifyResult(final int actualCollisions, final int numAircrafts) {
-    if (numAircrafts == 1000) { return actualCollisions == 14484; }
-    if (numAircrafts ==  500) { return actualCollisions == 14484; }
-    if (numAircrafts ==  250) { return actualCollisions == 10830; }
-    if (numAircrafts ==  200) { return actualCollisions ==  8655; }
-    if (numAircrafts ==  100) { return actualCollisions ==  4305; }
-    if (numAircrafts ==   10) { return actualCollisions ==   390; }
-    if (numAircrafts ==    2) { return actualCollisions ==    42; }
+    if (numAircrafts == 1000) {
+      return actualCollisions == 14484;
+    }
+    if (numAircrafts == 500) {
+      return actualCollisions == 14484;
+    }
+    if (numAircrafts == 250) {
+      return actualCollisions == 10830;
+    }
+    if (numAircrafts == 200) {
+      return actualCollisions == 8655;
+    }
+    if (numAircrafts == 100) {
+      return actualCollisions == 4305;
+    }
+    if (numAircrafts == 10) {
+      return actualCollisions == 390;
+    }
+    if (numAircrafts == 2) {
+      return actualCollisions == 42;
+    }
 
     // Checkstyle: stop
     System.out.println("No verification result for " + numAircrafts + " found");

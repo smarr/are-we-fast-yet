@@ -21,7 +21,6 @@
  ******************************************************************************/
 package json;
 
-
 final class JsonNumber extends JsonValue {
 
   private final String string;

@@ -1,5 +1,6 @@
 <project name="Java-benchmarks" basedir="." default="compile">
     <property name="checkstyle.version" value="14.5.0" />
+    <property name="google-java-format.version" value="2.0.0" />
 
     <property name="src.dir"   value="src" />
     <property name="build.dir" value="build" />
@@ -14,7 +15,8 @@
     </target>
 
     <target name="jar" depends="compile">
-        <jar destfile="benchmarks.jar" basedir="${build.dir}" />
+        <jar destfile="benchmarks.jar" basedir="${build.dir}"
+            excludes="google-java-format-*-all-deps.jar" />
     </target>
 
     <target name="checkstyle-jar">
@@ -32,4 +34,36 @@
           <formatter type="plain"/>
         </checkstyle>
     </target>
+
+    <target name="google-java-format-jar">
+        <mkdir dir="${build.dir}" />
+        <get src="https://github.com/google/google-java-format/releases/download/v${google-java-format.version}/google-java-format-${google-java-format.version}-all-deps.jar"
+            usetimestamp="true"
+            dest="${build.dir}/google-java-format-${google-java-format.version}-all-deps.jar" />
+    </target>
+
+    <target name="format" depends="google-java-format-jar" description="Format Java source files in place">
+        <apply executable="${java.home}/bin/java" parallel="true" failonerror="true">
+            <arg value="-jar" />
+            <arg file="${build.dir}/google-java-format-${google-java-format.version}-all-deps.jar" />
+            <arg value="--skip-reflowing-long-strings" />
+            <arg value="--skip-javadoc-formatting" />
+            <arg value="--replace" />
+            <fileset dir="${src.dir}" includes="**/*.java" />
+        </apply>
+    </target>
+
+    <target name="format-check" depends="google-java-format-jar" description="Check Java formatting without changing files">
+        <apply executable="${java.home}/bin/java" parallel="true" failonerror="true">
+            <arg value="-jar" />
+            <arg file="${build.dir}/google-java-format-${google-java-format.version}-all-deps.jar" />
+            <arg value="--skip-reflowing-long-strings" />
+            <arg value="--skip-javadoc-formatting" />
+            <arg value="--dry-run" />
+            <arg value="--set-exit-if-changed" />
+            <fileset dir="${src.dir}" includes="**/*.java" />
+        </apply>
+    </target>
+
+    <target name="dep-jars" depends="checkstyle-jar,google-java-format-jar" description="Download dependency jars" />
 </project>

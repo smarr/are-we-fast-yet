@@ -54,32 +54,32 @@ public final class JsonPureStringParser {
 
   private JsonValue readValue() {
     switch (current) {
-    case "n":
-      return readNull();
-    case "t":
-      return readTrue();
-    case "f":
-      return readFalse();
-    case "\"":
-      return readString();
-    case "[":
-      return readArray();
-    case "{":
-      return readObject();
-    case "-":
-    case "0":
-    case "1":
-    case "2":
-    case "3":
-    case "4":
-    case "5":
-    case "6":
-    case "7":
-    case "8":
-    case "9":
-      return readNumber();
-    default:
-      throw expected("value");
+      case "n":
+        return readNull();
+      case "t":
+        return readTrue();
+      case "f":
+        return readFalse();
+      case "\"":
+        return readString();
+      case "[":
+        return readArray();
+      case "{":
+        return readObject();
+      case "-":
+      case "0":
+      case "1":
+      case "2":
+      case "3":
+      case "4":
+      case "5":
+      case "6":
+      case "7":
+      case "8":
+      case "9":
+        return readNumber();
+      default:
+        throw expected("value");
     }
   }
 
@@ -188,28 +188,28 @@ public final class JsonPureStringParser {
   private void readEscape() {
     read();
     switch (current) {
-    case "\"":
-    case "/":
-    case "\\":
-      captureBuffer += current;
-      break;
-    case "b":
-      captureBuffer += "\b";
-      break;
-    case "f":
-      captureBuffer += "\f";
-      break;
-    case "n":
-      captureBuffer += "\n";
-      break;
-    case "r":
-      captureBuffer += "\r";
-      break;
-    case "t":
-      captureBuffer += "\t";
-      break;
-    default:
-      throw expected("valid escape sequence");
+      case "\"":
+      case "/":
+      case "\\":
+        captureBuffer += current;
+        break;
+      case "b":
+        captureBuffer += "\b";
+        break;
+      case "f":
+        captureBuffer += "\f";
+        break;
+      case "n":
+        captureBuffer += "\n";
+        break;
+      case "r":
+        captureBuffer += "\r";
+        break;
+      case "t":
+        captureBuffer += "\t";
+        break;
+      default:
+        throw expected("valid escape sequence");
     }
     read();
   }
@@ -223,8 +223,8 @@ public final class JsonPureStringParser {
     }
     if (!firstDigit.equals("0")) {
       // Checkstyle: stop
-      while (readDigit()) { }
-     // Checkstyle: resume
+      while (readDigit()) {}
+      // Checkstyle: resume
     }
     readFraction();
     readExponent();
@@ -239,7 +239,7 @@ public final class JsonPureStringParser {
       throw expected("digit");
     }
     // Checkstyle: stop
-    while (readDigit()) { }
+    while (readDigit()) {}
     // Checkstyle: resume
     return true;
   }
@@ -256,7 +256,7 @@ public final class JsonPureStringParser {
     }
 
     // Checkstyle: stop
-    while (readDigit()) { }
+    while (readDigit()) {}
     // Checkstyle: resume
     return true;
   }
@@ -332,20 +332,23 @@ public final class JsonPureStringParser {
   }
 
   private boolean isWhiteSpace() {
-    return " ".equals(current) || "\t".equals(current) || "\n".equals(current) || "\r".equals(current);
+    return " ".equals(current)
+        || "\t".equals(current)
+        || "\n".equals(current)
+        || "\r".equals(current);
   }
 
   private boolean isDigit() {
-    return "0".equals(current) ||
-        "1".equals(current) ||
-        "2".equals(current) ||
-        "3".equals(current) ||
-        "4".equals(current) ||
-        "5".equals(current) ||
-        "6".equals(current) ||
-        "7".equals(current) ||
-        "8".equals(current) ||
-        "9".equals(current);
+    return "0".equals(current)
+        || "1".equals(current)
+        || "2".equals(current)
+        || "3".equals(current)
+        || "4".equals(current)
+        || "5".equals(current)
+        || "6".equals(current)
+        || "7".equals(current)
+        || "8".equals(current)
+        || "9".equals(current);
   }
 
   private boolean isEndOfText() {

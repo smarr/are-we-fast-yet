@@ -34,17 +34,18 @@ public final class Strength {
   }
 
   public static final Sym ABSOLUTE_STRONGEST = new Sym(0);
-  public static final Sym REQUIRED           = new Sym(1);
-  public static final Sym STRONG_PREFERRED   = new Sym(2);
-  public static final Sym PREFERRED          = new Sym(3);
-  public static final Sym STRONG_DEFAULT     = new Sym(4);
-  public static final Sym DEFAULT            = new Sym(5);
-  public static final Sym WEAK_DEFAULT       = new Sym(6);
-  public static final Sym ABSOLUTE_WEAKEST   = new Sym(7);
+  public static final Sym REQUIRED = new Sym(1);
+  public static final Sym STRONG_PREFERRED = new Sym(2);
+  public static final Sym PREFERRED = new Sym(3);
+  public static final Sym STRONG_DEFAULT = new Sym(4);
+  public static final Sym DEFAULT = new Sym(5);
+  public static final Sym WEAK_DEFAULT = new Sym(6);
+  public static final Sym ABSOLUTE_WEAKEST = new Sym(7);
 
   private final int arithmeticValue;
+
   @SuppressWarnings("unused")
-  private final Sym   symbolicValue;
+  private final Sym symbolicValue;
 
   private Strength(final Sym symbolicValue) {
     this.symbolicValue = symbolicValue;
@@ -82,32 +83,29 @@ public final class Strength {
   private static IdentityDictionary<Sym, Integer> createStrengthTable() {
     IdentityDictionary<Sym, Integer> strengthTable = new IdentityDictionary<>();
     strengthTable.atPut(ABSOLUTE_STRONGEST, -10000);
-    strengthTable.atPut(REQUIRED,           -800);
-    strengthTable.atPut(STRONG_PREFERRED,   -600);
-    strengthTable.atPut(PREFERRED,          -400);
-    strengthTable.atPut(STRONG_DEFAULT,     -200);
-    strengthTable.atPut(DEFAULT,             0);
-    strengthTable.atPut(WEAK_DEFAULT,        500);
-    strengthTable.atPut(ABSOLUTE_WEAKEST,    10000);
+    strengthTable.atPut(REQUIRED, -800);
+    strengthTable.atPut(STRONG_PREFERRED, -600);
+    strengthTable.atPut(PREFERRED, -400);
+    strengthTable.atPut(STRONG_DEFAULT, -200);
+    strengthTable.atPut(DEFAULT, 0);
+    strengthTable.atPut(WEAK_DEFAULT, 500);
+    strengthTable.atPut(ABSOLUTE_WEAKEST, 10000);
     return strengthTable;
   }
 
   private static IdentityDictionary<Sym, Strength> createStrengthConstants() {
     IdentityDictionary<Sym, Strength> strengthConstant = new IdentityDictionary<>();
-    strengthTable.getKeys().forEach(key ->
-      strengthConstant.atPut(key, new Strength(key))
-    );
+    strengthTable.getKeys().forEach(key -> strengthConstant.atPut(key, new Strength(key)));
     return strengthConstant;
   }
 
   static {
-    strengthTable     = createStrengthTable();
-    strengthConstant  = createStrengthConstants();
+    strengthTable = createStrengthTable();
+    strengthConstant = createStrengthConstants();
 
-    absoluteWeakest   = of(ABSOLUTE_WEAKEST);
-    required          = of(REQUIRED);
+    absoluteWeakest = of(ABSOLUTE_WEAKEST);
+    required = of(REQUIRED);
   }
-
 
   public static Strength absoluteWeakest() {
     return absoluteWeakest;
@@ -120,6 +118,6 @@ public final class Strength {
   private static final Strength absoluteWeakest;
   private static final Strength required;
 
-  private static final IdentityDictionary<Sym, Integer>  strengthTable;
+  private static final IdentityDictionary<Sym, Integer> strengthTable;
   private static final IdentityDictionary<Sym, Strength> strengthConstant;
 }

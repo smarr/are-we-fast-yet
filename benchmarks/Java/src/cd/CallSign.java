@@ -1,6 +1,5 @@
 package cd;
 
-
 public class CallSign implements Comparable<CallSign> {
   private final int value;
 

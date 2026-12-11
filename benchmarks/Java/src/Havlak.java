@@ -25,16 +25,26 @@ public final class Havlak extends Benchmark {
 
   @Override
   public boolean innerBenchmarkLoop(final int innerIterations) {
-    return verifyResult((new LoopTesterApp()).main(
-        innerIterations, 50, 10 /* was 100 */, 10, 5), innerIterations);
+    return verifyResult(
+        (new LoopTesterApp()).main(innerIterations, 50, 10 /* was 100 */, 10, 5), innerIterations);
   }
 
   public boolean verifyResult(final int[] r, final int innerIterations) {
-    if (innerIterations == 15000) { return r[0] == 46602 && r[1] == 5213; }
-    if (innerIterations ==  1500) { return r[0] ==  6102 && r[1] == 5213; }
-    if (innerIterations ==   150) { return r[0] ==  2052 && r[1] == 5213; }
-    if (innerIterations ==    15) { return r[0] ==  1647 && r[1] == 5213; }
-    if (innerIterations ==     1) { return r[0] ==  1605 && r[1] == 5213; }
+    if (innerIterations == 15000) {
+      return r[0] == 46602 && r[1] == 5213;
+    }
+    if (innerIterations == 1500) {
+      return r[0] == 6102 && r[1] == 5213;
+    }
+    if (innerIterations == 150) {
+      return r[0] == 2052 && r[1] == 5213;
+    }
+    if (innerIterations == 15) {
+      return r[0] == 1647 && r[1] == 5213;
+    }
+    if (innerIterations == 1) {
+      return r[0] == 1605 && r[1] == 5213;
+    }
 
     // Checkstyle: stop
     System.out.println("No verification result for " + innerIterations + " found");

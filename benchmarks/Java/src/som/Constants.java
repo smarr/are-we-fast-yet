@@ -22,7 +22,6 @@
  */
 package som;
 
-
 public class Constants {
   public static final int INITIAL_SIZE = 10;
 }

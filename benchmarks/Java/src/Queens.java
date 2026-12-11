@@ -22,13 +22,12 @@
  */
 import java.util.Arrays;
 
-
 public class Queens extends Benchmark {
 
   private boolean[] freeMaxs;
   private boolean[] freeRows;
   private boolean[] freeMins;
-  private int[]     queenRows;
+  private int[] queenRows;
 
   @Override
   public Object benchmark() {
@@ -40,10 +39,14 @@ public class Queens extends Benchmark {
   }
 
   private boolean queens() {
-    freeRows  = new boolean[ 8]; Arrays.fill(freeRows, true);
-    freeMaxs  = new boolean[16]; Arrays.fill(freeMaxs, true);
-    freeMins  = new boolean[16]; Arrays.fill(freeMins, true);
-    queenRows = new     int[ 8]; Arrays.fill(queenRows, -1);
+    freeRows = new boolean[8];
+    Arrays.fill(freeRows, true);
+    freeMaxs = new boolean[16];
+    Arrays.fill(freeMaxs, true);
+    freeMins = new boolean[16];
+    Arrays.fill(freeMins, true);
+    queenRows = new int[8];
+    Arrays.fill(queenRows, -1);
 
     return placeQueen(0);
   }
@@ -72,8 +75,8 @@ public class Queens extends Benchmark {
   }
 
   private void setRowColumn(final int r, final int c, final boolean v) {
-    freeRows[r        ] = v;
-    freeMaxs[c + r    ] = v;
+    freeRows[r] = v;
+    freeMaxs[c + r] = v;
     freeMins[c - r + 7] = v;
   }
 

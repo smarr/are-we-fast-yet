@@ -17,11 +17,15 @@ import som.ForEachInterface;
 // read-only.
 final class ScaleConstraint extends BinaryConstraint {
 
-  private final Variable scale;  // scale factor input variable
+  private final Variable scale; // scale factor input variable
   private final Variable offset; // offset input variable
 
-  ScaleConstraint(final Variable src, final Variable scale,
-      final Variable offset, final Variable dest, final Sym strength,
+  ScaleConstraint(
+      final Variable src,
+      final Variable scale,
+      final Variable offset,
+      final Variable dest,
+      final Sym strength,
       final Planner planner) {
     super(src, dest, strength, planner);
     this.scale = scale;
@@ -42,10 +46,18 @@ final class ScaleConstraint extends BinaryConstraint {
   // Remove myself from the constraint graph.
   @Override
   public void removeFromGraph() {
-    if (v1 != null) { v1.removeConstraint(this); }
-    if (v2 != null) { v2.removeConstraint(this); }
-    if (scale  != null) { scale.removeConstraint(this); }
-    if (offset != null) { offset.removeConstraint(this); }
+    if (v1 != null) {
+      v1.removeConstraint(this);
+    }
+    if (v2 != null) {
+      v2.removeConstraint(this);
+    }
+    if (scale != null) {
+      scale.removeConstraint(this);
+    }
+    if (offset != null) {
+      offset.removeConstraint(this);
+    }
     direction = null;
   }
 
@@ -81,9 +93,11 @@ final class ScaleConstraint extends BinaryConstraint {
     Variable out;
 
     if (direction == Direction.FORWARD) {
-      in  = v1; out = v2;
+      in = v1;
+      out = v2;
     } else {
-      out = v1; in  = v2;
+      out = v1;
+      in = v2;
     }
 
     out.setWalkStrength(strength.weakest(in.getWalkStrength()));

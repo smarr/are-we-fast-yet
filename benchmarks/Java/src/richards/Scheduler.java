@@ -25,7 +25,7 @@ public class Scheduler extends RBObject {
 
   public Scheduler() {
     // init tracing
-    layout  = 0;
+    layout = 0;
 
     // init scheduler
     queuePacketCount = 0;
@@ -35,36 +35,44 @@ public class Scheduler extends RBObject {
     taskList = NO_TASK;
   }
 
-
-  void createDevice(final int identity, final int priority,
-      final Packet workPacket, final TaskState state) {
+  void createDevice(
+      final int identity, final int priority, final Packet workPacket, final TaskState state) {
     DeviceTaskDataRecord data = new DeviceTaskDataRecord();
 
-    createTask(identity, priority, workPacket, state,
-       (final Packet workArg, final RBObject wordArg) -> {
-         DeviceTaskDataRecord dataRecord = (DeviceTaskDataRecord) wordArg;
-         Packet functionWork = workArg;
-         if (NO_WORK == functionWork) {
-           if (NO_WORK == (functionWork = dataRecord.getPending())) {
-             return markWaiting();
-           } else {
-             dataRecord.setPending(NO_WORK);
-             return queuePacket(functionWork);
-           }
-         } else {
-           dataRecord.setPending(functionWork);
-           if (TRACING) {
-             trace(functionWork.getDatum());
-           }
-           return holdSelf();
-         }},
-      data);
+    createTask(
+        identity,
+        priority,
+        workPacket,
+        state,
+        (final Packet workArg, final RBObject wordArg) -> {
+          DeviceTaskDataRecord dataRecord = (DeviceTaskDataRecord) wordArg;
+          Packet functionWork = workArg;
+          if (NO_WORK == functionWork) {
+            if (NO_WORK == (functionWork = dataRecord.getPending())) {
+              return markWaiting();
+            } else {
+              dataRecord.setPending(NO_WORK);
+              return queuePacket(functionWork);
+            }
+          } else {
+            dataRecord.setPending(functionWork);
+            if (TRACING) {
+              trace(functionWork.getDatum());
+            }
+            return holdSelf();
+          }
+        },
+        data);
   }
 
-  void createHandler(final int identity, final int priority,
-      final Packet workPaket, final TaskState state) {
+  void createHandler(
+      final int identity, final int priority, final Packet workPaket, final TaskState state) {
     HandlerTaskDataRecord data = new HandlerTaskDataRecord();
-    createTask(identity, priority, workPaket, state,
+    createTask(
+        identity,
+        priority,
+        workPaket,
+        state,
         (final Packet work, final RBObject word) -> {
           HandlerTaskDataRecord dataRecord = (HandlerTaskDataRecord) word;
           if (NO_WORK != work) {
@@ -95,49 +103,62 @@ public class Scheduler extends RBObject {
               }
             }
           }
-      }, data);
+        },
+        data);
   }
 
-  void createIdler(final int identity, final int priority, final Packet work,
-      final TaskState state) {
-        IdleTaskDataRecord data = new IdleTaskDataRecord();
-        createTask(identity, priority, work, state,
-            (final Packet workArg, final RBObject wordArg) -> {
-              IdleTaskDataRecord dataRecord = (IdleTaskDataRecord) wordArg;
-              dataRecord.setCount(dataRecord.getCount() - 1);
-              if (0 == dataRecord.getCount()) {
-                return holdSelf();
-              } else {
-                if (0 == (dataRecord.getControl() & 1)) {
-                  dataRecord.setControl(dataRecord.getControl() / 2);
-                  return release(DEVICE_A);
-                } else {
-                  dataRecord.setControl((dataRecord.getControl() / 2) ^ 53256);
-                  return release(DEVICE_B);
-                }
-              }
-            }, data);
+  void createIdler(
+      final int identity, final int priority, final Packet work, final TaskState state) {
+    IdleTaskDataRecord data = new IdleTaskDataRecord();
+    createTask(
+        identity,
+        priority,
+        work,
+        state,
+        (final Packet workArg, final RBObject wordArg) -> {
+          IdleTaskDataRecord dataRecord = (IdleTaskDataRecord) wordArg;
+          dataRecord.setCount(dataRecord.getCount() - 1);
+          if (0 == dataRecord.getCount()) {
+            return holdSelf();
+          } else {
+            if (0 == (dataRecord.getControl() & 1)) {
+              dataRecord.setControl(dataRecord.getControl() / 2);
+              return release(DEVICE_A);
+            } else {
+              dataRecord.setControl((dataRecord.getControl() / 2) ^ 53256);
+              return release(DEVICE_B);
+            }
+          }
+        },
+        data);
   }
 
   Packet createPacket(final Packet link, final int identity, final int kind) {
     return new Packet(link, identity, kind);
   }
 
-  void createTask(final int identity, final int priority,
-      final Packet work, final TaskState state,
-      final ProcessFunction aBlock, final RBObject data) {
+  void createTask(
+      final int identity,
+      final int priority,
+      final Packet work,
+      final TaskState state,
+      final ProcessFunction aBlock,
+      final RBObject data) {
 
-    TaskControlBlock t = new TaskControlBlock(taskList, identity,
-        priority, work, state, aBlock, data);
+    TaskControlBlock t =
+        new TaskControlBlock(taskList, identity, priority, work, state, aBlock, data);
     taskList = t;
     taskTable[identity] = t;
   }
 
-  void createWorker(final int identity, final int priority,
-      final Packet workPaket, final TaskState state) {
+  void createWorker(
+      final int identity, final int priority, final Packet workPaket, final TaskState state) {
     WorkerTaskDataRecord dataRecord = new WorkerTaskDataRecord();
-    createTask(identity, priority, workPaket, state,
-
+    createTask(
+        identity,
+        priority,
+        workPaket,
+        state,
         (final Packet work, final RBObject word) -> {
           WorkerTaskDataRecord data = (WorkerTaskDataRecord) word;
           if (NO_WORK == work) {
@@ -148,12 +169,15 @@ public class Scheduler extends RBObject {
             work.setDatum(0);
             for (int i = 0; i < Packet.DATA_SIZE; i++) {
               data.setCount(data.getCount() + 1);
-              if (data.getCount() > 26) { data.setCount(1); }
+              if (data.getCount() > 26) {
+                data.setCount(1);
+              }
               work.getData()[i] = 65 + data.getCount() - 1;
             }
             return queuePacket(work);
           }
-        }, dataRecord);
+        },
+        dataRecord);
   }
 
   public boolean start() {
@@ -161,12 +185,12 @@ public class Scheduler extends RBObject {
 
     createIdler(IDLER, 0, NO_WORK, TaskState.createRunning());
     workQ = createPacket(NO_WORK, WORKER, WORK_PACKET_KIND);
-    workQ = createPacket(workQ,   WORKER, WORK_PACKET_KIND);
+    workQ = createPacket(workQ, WORKER, WORK_PACKET_KIND);
 
     createWorker(WORKER, 1000, workQ, TaskState.createWaitingWithPacket());
     workQ = createPacket(NO_WORK, DEVICE_A, DEVICE_PACKET_KIND);
-    workQ = createPacket(workQ,   DEVICE_A, DEVICE_PACKET_KIND);
-    workQ = createPacket(workQ,   DEVICE_A, DEVICE_PACKET_KIND);
+    workQ = createPacket(workQ, DEVICE_A, DEVICE_PACKET_KIND);
+    workQ = createPacket(workQ, DEVICE_A, DEVICE_PACKET_KIND);
 
     createHandler(HANDLER_A, 2000, workQ, TaskState.createWaitingWithPacket());
     workQ = createPacket(NO_WORK, DEVICE_B, DEVICE_PACKET_KIND);
@@ -184,7 +208,9 @@ public class Scheduler extends RBObject {
 
   TaskControlBlock findTask(final int identity) {
     TaskControlBlock t = taskTable[identity];
-    if (NO_TASK == t) { throw new RuntimeException("findTask failed"); }
+    if (NO_TASK == t) {
+      throw new RuntimeException("findTask failed");
+    }
     return t;
   }
 
@@ -196,7 +222,9 @@ public class Scheduler extends RBObject {
 
   TaskControlBlock queuePacket(final Packet packet) {
     TaskControlBlock t = findTask(packet.getIdentity());
-    if (NO_TASK == t) { return NO_TASK; }
+    if (NO_TASK == t) {
+      return NO_TASK;
+    }
 
     queuePacketCount = queuePacketCount + 1;
 
@@ -207,7 +235,9 @@ public class Scheduler extends RBObject {
 
   TaskControlBlock release(final int identity) {
     TaskControlBlock t = findTask(identity);
-    if (NO_TASK == t) { return NO_TASK; }
+    if (NO_TASK == t) {
+      return NO_TASK;
+    }
     t.setTaskHolding(false);
     if (t.getPriority() > currentTask.getPriority()) {
       return t;
@@ -241,7 +271,9 @@ public class Scheduler extends RBObject {
         currentTask = currentTask.getLink();
       } else {
         currentTaskIdentity = currentTask.getIdentity();
-        if (TRACING) { trace(currentTaskIdentity); }
+        if (TRACING) {
+          trace(currentTaskIdentity);
+        }
         currentTask = currentTask.runTask();
       }
     }

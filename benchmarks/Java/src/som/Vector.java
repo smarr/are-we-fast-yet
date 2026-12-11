@@ -45,7 +45,7 @@ public class Vector<E> {
     storage = size == 0 ? null : new Object[size];
   }
 
-  public Vector() { }
+  public Vector() {}
 
   @SuppressWarnings("unchecked")
   public E at(final int idx) {
@@ -138,8 +138,8 @@ public class Vector<E> {
     }
 
     Object[] newArray = new Object[capacity()];
-    int[] newLast     = new int[] {0};
-    boolean[] found   = new boolean[] {false};
+    int[] newLast = new int[] {0};
+    boolean[] found = new boolean[] {false};
 
     forEach(it -> {
       if (it == obj) {
@@ -147,10 +147,11 @@ public class Vector<E> {
       } else {
         newArray[newLast[0]] = it;
         newLast[0]++;
-    }});
+      }
+    });
 
-    storage  = newArray;
-    lastIdx  = newLast[0];
+    storage = newArray;
+    lastIdx = newLast[0];
     firstIdx = 0;
     return found[0];
   }

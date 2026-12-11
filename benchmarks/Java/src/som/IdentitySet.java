@@ -22,7 +22,6 @@
  */
 package som;
 
-
 public final class IdentitySet<E> extends Set<E> {
 
   public IdentitySet() {
@@ -35,6 +34,8 @@ public final class IdentitySet<E> extends Set<E> {
 
   @Override
   public boolean contains(final E obj) {
-    return hasSome(e -> { return e == obj; });
+    return hasSome(e -> {
+      return e == obj;
+    });
   }
 }

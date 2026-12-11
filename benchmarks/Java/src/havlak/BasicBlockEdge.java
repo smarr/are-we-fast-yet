@@ -26,7 +26,7 @@ final class BasicBlockEdge {
 
   BasicBlockEdge(final ControlFlowGraph cfg, final int fromName, final int toName) {
     from = cfg.createNode(fromName);
-    to   = cfg.createNode(toName);
+    to = cfg.createNode(toName);
 
     from.addOutEdge(to);
     to.addInEdge(from);

@@ -129,6 +129,7 @@ languages.
  - Smalltalk/Ruby symbols are realized with enums.
  - The code uses getters and setters instead of plain field accesses.
  - We use Checkstyle as a linter.
+ - We use google-java-format for code formatting.
 
 ### JavaScript
 

@@ -18,13 +18,13 @@ import som.Vector;
 // incremental constraint solver.
 final class Variable {
 
-  private int value;       // my value; changed by constraints
+  private int value; // my value; changed by constraints
   private final Vector<AbstractConstraint> constraints; // normal constraints that reference me
   private AbstractConstraint determinedBy; // the constraint that currently determines
   // my value (or null if there isn't one)
-  private int mark;        // used by the planner to mark constraints
+  private int mark; // used by the planner to mark constraints
   private Strength walkStrength; // my walkabout strength
-  private boolean  stay;        // true if I am a planning-time constant
+  private boolean stay; // true if I am a planning-time constant
 
   public static Variable value(final int aValue) {
     Variable v = new Variable();

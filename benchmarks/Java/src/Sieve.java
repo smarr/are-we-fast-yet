@@ -22,7 +22,6 @@
  */
 import java.util.Arrays;
 
-
 public class Sieve extends Benchmark {
 
   @Override

@@ -32,8 +32,8 @@ final class BasicBlock implements CustomHash {
 
   BasicBlock(final int name) {
     this.name = name;
-    inEdges   = new Vector<BasicBlock>(2);
-    outEdges  = new Vector<BasicBlock>(2);
+    inEdges = new Vector<BasicBlock>(2);
+    outEdges = new Vector<BasicBlock>(2);
   }
 
   public Vector<BasicBlock> getInEdges() {

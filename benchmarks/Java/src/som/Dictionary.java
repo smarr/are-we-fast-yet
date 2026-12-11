@@ -24,7 +24,6 @@ package som;
 
 import som.Dictionary.CustomHash;
 
-
 public class Dictionary<K extends CustomHash, V> {
 
   public interface CustomHash {
@@ -34,20 +33,20 @@ public class Dictionary<K extends CustomHash, V> {
   protected static final int INITIAL_CAPACITY = 16;
 
   private Entry<K, V>[] buckets;
-  private int          size;
+  private int size;
 
   static class Entry<K, V> {
 
-    final int   hash;
-    final K     key;
-    V           value;
+    final int hash;
+    final K key;
+    V value;
     Entry<K, V> next;
 
     Entry(final int hash, final K key, final V value, final Entry<K, V> next) {
-      this.hash  = hash;
-      this.key   = key;
+      this.hash = hash;
+      this.key = key;
       this.value = value;
-      this.next  = next;
+      this.next = next;
     }
 
     boolean match(final int hash, final K key) {
@@ -136,8 +135,8 @@ public class Dictionary<K extends CustomHash, V> {
     return new Entry<>(hash, key, value, null);
   }
 
-  private void insertBucketEntry(final K key,
-      final V value, final int hash, final Entry<K, V> head) {
+  private void insertBucketEntry(
+      final K key, final V value, final int hash, final Entry<K, V> head) {
     Entry<K, V> current = head;
 
     while (true) {
@@ -178,8 +177,7 @@ public class Dictionary<K extends CustomHash, V> {
     }
   }
 
-  private void splitBucket(final Entry<K, V>[] oldStorage, final int i,
-      final Entry<K, V> head) {
+  private void splitBucket(final Entry<K, V>[] oldStorage, final int i, final Entry<K, V> head) {
     Entry<K, V> loHead = null;
     Entry<K, V> loTail = null;
     Entry<K, V> hiHead = null;

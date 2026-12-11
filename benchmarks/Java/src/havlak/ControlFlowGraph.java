@@ -15,7 +15,6 @@ package havlak;
 
 import som.Vector;
 
-
 /**
  * A simple class simulating the concept of
  * a control flow graph.
@@ -27,8 +26,8 @@ import som.Vector;
  */
 final class ControlFlowGraph {
 
-  private final Vector<BasicBlock>  basicBlockMap;
-  private BasicBlock                startNode;
+  private final Vector<BasicBlock> basicBlockMap;
+  private BasicBlock startNode;
   private final Vector<BasicBlockEdge> edgeList;
 
   ControlFlowGraph() {

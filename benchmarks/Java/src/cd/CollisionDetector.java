@@ -55,18 +55,18 @@ public final class CollisionDetector {
   }
 
   private static boolean isInVoxel(final Vector2D voxel, final Motion motion) {
-    if (voxel.x > Constants.MAX_X ||
-        voxel.x < Constants.MIN_X ||
-        voxel.y > Constants.MAX_Y ||
-        voxel.y < Constants.MIN_Y) {
+    if (voxel.x > Constants.MAX_X
+        || voxel.x < Constants.MIN_X
+        || voxel.y > Constants.MAX_Y
+        || voxel.y < Constants.MIN_Y) {
       return false;
     }
 
     Vector3D init = motion.posOne;
-    Vector3D fin  = motion.posTwo;
+    Vector3D fin = motion.posTwo;
 
     double v_s = Constants.GOOD_VOXEL_SIZE;
-    double r   = Constants.PROXIMITY_RADIUS / 2.0;
+    double r = Constants.PROXIMITY_RADIUS / 2.0;
 
     double v_x = voxel.x;
     double x0 = init.x;
@@ -85,7 +85,7 @@ public final class CollisionDetector {
       high_x = tmp;
     }
 
-    double low_y  = (v_y - r - y0) / yv;
+    double low_y = (v_y - r - y0) / yv;
     double high_y = (v_y + v_s + r - y0) / yv;
 
     if (yv < 0.0) {
@@ -94,24 +94,28 @@ public final class CollisionDetector {
       high_y = tmp;
     }
 
-    return (((xv == 0.0 && v_x <= x0 + r && x0 - r <= v_x + v_s) /* no motion in x */ ||
-             (low_x <= 1.0 && 1.0 <= high_x) || (low_x <= 0.0 && 0.0 <= high_x) ||
-              (0.0 <= low_x && high_x <= 1.0)) &&
-            ((yv == 0.0 && v_y <= y0 + r && y0 - r <= v_y + v_s) /* no motion in y */ ||
-             ((low_y <= 1.0 && 1.0 <= high_y) || (low_y <= 0.0 && 0.0 <= high_y) ||
-              (0.0 <= low_y && high_y <= 1.0))) &&
-            (xv == 0.0 || yv == 0.0 || /* no motion in x or y or both */
-             (low_y <= high_x && high_x <= high_y) ||
-             (low_y <= low_x && low_x <= high_y) ||
-             (low_x <= low_y && high_y <= high_x)));
+    return (((xv == 0.0 && v_x <= x0 + r && x0 - r <= v_x + v_s) /* no motion in x */
+            || (low_x <= 1.0 && 1.0 <= high_x)
+            || (low_x <= 0.0 && 0.0 <= high_x)
+            || (0.0 <= low_x && high_x <= 1.0))
+        && ((yv == 0.0 && v_y <= y0 + r && y0 - r <= v_y + v_s) /* no motion in y */
+            || ((low_y <= 1.0 && 1.0 <= high_y)
+                || (low_y <= 0.0 && 0.0 <= high_y)
+                || (0.0 <= low_y && high_y <= 1.0)))
+        && (xv == 0.0
+            || yv == 0.0
+            || /* no motion in x or y or both */ (low_y <= high_x && high_x <= high_y)
+            || (low_y <= low_x && low_x <= high_y)
+            || (low_x <= low_y && high_y <= high_x)));
   }
 
   private static final Vector2D horizontal = new Vector2D(Constants.GOOD_VOXEL_SIZE, 0.0);
-  private static final Vector2D vertical   = new Vector2D(0.0, Constants.GOOD_VOXEL_SIZE);
+  private static final Vector2D vertical = new Vector2D(0.0, Constants.GOOD_VOXEL_SIZE);
 
   private static void putIntoMap(
       final RedBlackTree<Vector2D, Vector<Motion>> voxelMap,
-      final Vector2D voxel, final Motion motion) {
+      final Vector2D voxel,
+      final Motion motion) {
     Vector<Motion> array = voxelMap.get(voxel);
     if (array == null) {
       array = new Vector<>();
@@ -123,7 +127,8 @@ public final class CollisionDetector {
   private static void recurse(
       final RedBlackTree<Vector2D, Vector<Motion>> voxelMap,
       final RedBlackTree<Vector2D, Boolean> seen,
-      final Vector2D nextVoxel, final Motion motion) {
+      final Vector2D nextVoxel,
+      final Motion motion) {
     if (!isInVoxel(nextVoxel, motion)) {
       return;
     }

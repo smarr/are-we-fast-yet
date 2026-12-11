@@ -72,6 +72,7 @@ abstract class AbstractConstraint {
   public abstract void execute();
 
   public abstract void inputsDo(ForEachInterface<Variable> fn);
+
   public abstract boolean inputsHasOne(TestInterface<Variable> fn);
 
   // Assume that I am satisfied. Answer true if all my current inputs
@@ -82,7 +83,7 @@ abstract class AbstractConstraint {
   // constraint.
   public boolean inputsKnown(final int mark) {
     return !inputsHasOne(v -> {
-        return !(v.getMark() == mark || v.getStay() || v.getDeterminedBy() == null);
+      return !(v.getMark() == mark || v.getStay() || v.getDeterminedBy() == null);
     });
   }
 

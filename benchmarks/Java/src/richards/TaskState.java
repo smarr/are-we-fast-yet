@@ -8,24 +8,39 @@
  */
 package richards;
 
-
 class TaskState extends RBObject {
   private boolean packetPending;
   private boolean taskWaiting;
   private boolean taskHolding;
 
-  public boolean isPacketPending() { return packetPending; }
-  public boolean isTaskHolding()   { return taskHolding;   }
-  public boolean isTaskWaiting()   { return taskWaiting;   }
+  public boolean isPacketPending() {
+    return packetPending;
+  }
 
-  public void setTaskHolding(final boolean b) { taskHolding = b; }
-  public void setTaskWaiting(final boolean b) { taskWaiting = b; }
-  public void setPacketPending(final boolean b) { packetPending = b; }
+  public boolean isTaskHolding() {
+    return taskHolding;
+  }
+
+  public boolean isTaskWaiting() {
+    return taskWaiting;
+  }
+
+  public void setTaskHolding(final boolean b) {
+    taskHolding = b;
+  }
+
+  public void setTaskWaiting(final boolean b) {
+    taskWaiting = b;
+  }
+
+  public void setPacketPending(final boolean b) {
+    packetPending = b;
+  }
 
   public void packetPending() {
     packetPending = true;
-    taskWaiting   = false;
-    taskHolding   = false;
+    taskWaiting = false;
+    taskHolding = false;
   }
 
   public void running() {

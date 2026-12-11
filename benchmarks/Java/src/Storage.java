@@ -21,9 +21,7 @@
  * THE SOFTWARE.
  */
 import java.util.Arrays;
-
 import som.Random;
-
 
 public final class Storage extends Benchmark {
 
