@@ -34,8 +34,8 @@ final class JsonLiteral extends JsonValue {
 
   private JsonLiteral(final String value) {
     this.value = value;
-    isNull  = "null".equals(value);
-    isTrue  = "true".equals(value);
+    isNull = "null".equals(value);
+    isTrue = "true".equals(value);
     isFalse = "false".equals(value);
   }
 

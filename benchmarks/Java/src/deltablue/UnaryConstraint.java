@@ -11,16 +11,14 @@ package deltablue;
 import deltablue.Strength.Sym;
 import som.ForEachInterface;
 
-
 // I am an abstract superclass for constraints having a single
 // possible output variable.
 abstract class UnaryConstraint extends AbstractConstraint {
 
   protected final Variable output; // possible output variable
-  protected boolean  satisfied; // true if I am currently satisfied
+  protected boolean satisfied; // true if I am currently satisfied
 
-  UnaryConstraint(final Variable v, final Sym strength,
-      final Planner planner) {
+  UnaryConstraint(final Variable v, final Sym strength, final Planner planner) {
     super(strength);
     this.output = v;
     addConstraint(planner);
@@ -51,8 +49,7 @@ abstract class UnaryConstraint extends AbstractConstraint {
   // Decide if I can be satisfied and record that decision.
   @Override
   protected Direction chooseMethod(final int mark) {
-    satisfied = output.getMark() != mark
-        && strength.stronger(output.getWalkStrength());
+    satisfied = output.getMark() != mark && strength.stronger(output.getWalkStrength());
     return null;
   }
 

@@ -21,7 +21,6 @@
  ******************************************************************************/
 package json;
 
-
 /**
  * An unchecked exception to indicate that an input does not qualify as valid JSON.
  */
@@ -35,7 +34,7 @@ public class ParseException extends RuntimeException {
   ParseException(final String message, final int offset, final int line, final int column) {
     super(message + " at " + line + ":" + column);
     this.offset = offset;
-    this.line   = line;
+    this.line = line;
     this.column = column;
   }
 

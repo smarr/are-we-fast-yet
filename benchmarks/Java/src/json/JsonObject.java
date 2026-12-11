@@ -51,9 +51,9 @@ public final class JsonObject extends JsonValue {
    * Creates a new empty JsonObject.
    */
   public JsonObject() {
-    names  = new Vector<String>();
+    names = new Vector<String>();
     values = new Vector<JsonValue>();
-    table  = new HashIndexTable();
+    table = new HashIndexTable();
   }
 
   /**

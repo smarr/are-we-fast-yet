@@ -9,7 +9,6 @@
 package deltablue;
 
 import java.util.Arrays;
-
 import som.ForEachInterface;
 import som.Vector;
 
@@ -70,7 +69,8 @@ public final class Planner {
     constraints.forEach(c -> {
       if (c.isInput() && c.isSatisfied()) {
         sources.append(c);
-      }});
+      }
+    });
 
     return makePlan(sources);
   }
@@ -126,11 +126,12 @@ public final class Planner {
   private void addConstraintsConsumingTo(final Variable v, final Vector<AbstractConstraint> coll) {
     AbstractConstraint determiningC = v.getDeterminedBy();
 
-    v.getConstraints().forEach(c -> {
-      if (c != determiningC && c.isSatisfied()) {
-        coll.append(c);
-      }
-    });
+    v.getConstraints()
+        .forEach(c -> {
+          if (c != determiningC && c.isSatisfied()) {
+            coll.append(c);
+          }
+        });
   }
 
   // Recompute the walkabout strengths and stay flags of all variables
@@ -173,14 +174,15 @@ public final class Planner {
     editC.destroyConstraint(this);
   }
 
-  private void constraintsConsuming(final Variable v,
-      final ForEachInterface<AbstractConstraint> fn) {
+  private void constraintsConsuming(
+      final Variable v, final ForEachInterface<AbstractConstraint> fn) {
     AbstractConstraint determiningC = v.getDeterminedBy();
-    v.getConstraints().forEach(c -> {
-      if (c != determiningC && c.isSatisfied()) {
-        fn.apply(c);
-      }
-    });
+    v.getConstraints()
+        .forEach(c -> {
+          if (c != determiningC && c.isSatisfied()) {
+            fn.apply(c);
+          }
+        });
   }
 
   // Select a previously unused mark value.
@@ -204,17 +206,22 @@ public final class Planner {
     while (!todo.isEmpty()) {
       Variable v = todo.removeFirst();
 
-      v.getConstraints().forEach(c -> {
-        if (!c.isSatisfied()) { unsatisfied.append(c); }});
+      v.getConstraints()
+          .forEach(c -> {
+            if (!c.isSatisfied()) {
+              unsatisfied.append(c);
+            }
+          });
 
-      constraintsConsuming(v, c -> {
-        c.recalculate();
-        todo.append(c.getOutput());
-      });
+      constraintsConsuming(
+          v,
+          c -> {
+            c.recalculate();
+            todo.append(c.getOutput());
+          });
     }
 
-    unsatisfied.sort((c1, c2) ->
-      c1.getStrength().stronger(c2.getStrength()) ? -1 : 1);
+    unsatisfied.sort((c1, c2) -> c1.getStrength().stronger(c2.getStrength()) ? -1 : 1);
     return unsatisfied;
   }
 
@@ -268,7 +275,7 @@ public final class Planner {
 
     Vector<Variable> dests = new Vector<>();
 
-    Variable scale  = Variable.value(10);
+    Variable scale = Variable.value(10);
     Variable offset = Variable.value(1000);
 
     Variable src = null;

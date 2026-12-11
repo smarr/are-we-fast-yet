@@ -30,10 +30,17 @@ public final class Towers extends Benchmark {
       this.size = size;
     }
 
-    public int  getSize() { return size;  }
+    public int getSize() {
+      return size;
+    }
 
-    public TowersDisk getNext()                 { return next;  }
-    public void setNext(final TowersDisk value) { next = value; }
+    public TowersDisk getNext() {
+      return next;
+    }
+
+    public void setNext(final TowersDisk value) {
+      next = value;
+    }
   }
 
   private TowersDisk[] piles;

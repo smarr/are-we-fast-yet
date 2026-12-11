@@ -2,7 +2,6 @@ package havlak;
 
 import som.Vector;
 
-
 /**
  * class UnionFindNode
  *
@@ -13,19 +12,19 @@ import som.Vector;
 final class UnionFindNode {
 
   private UnionFindNode parent;
-  private BasicBlock    bb;
-  private SimpleLoop    loop;
-  private int           dfsNumber;
+  private BasicBlock bb;
+  private SimpleLoop loop;
+  private int dfsNumber;
 
-  UnionFindNode() { }
+  UnionFindNode() {}
 
   // Initialize this node.
   //
   public void initNode(final BasicBlock bb, final int dfsNumber) {
-    this.parent     = this;
-    this.bb         = bb;
-    this.dfsNumber  = dfsNumber;
-    this.loop       = null;
+    this.parent = this;
+    this.bb = bb;
+    this.dfsNumber = dfsNumber;
+    this.loop = null;
   }
 
   // Union/Find Algorithm - The find routine.

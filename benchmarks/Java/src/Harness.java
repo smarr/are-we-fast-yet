@@ -41,7 +41,8 @@ public final class Harness {
     System.out.println();
     System.out.println("  benchmark      - benchmark class name ");
     System.out.println("  num-iterations - number of times to execute benchmark, default: 1");
-    System.out.println("  inner-iter     - number of times the benchmark is executed in an inner loop, ");
+    System.out.println(
+        "  inner-iter     - number of times the benchmark is executed in an inner loop, ");
     System.out.println("                   which is measured in total, default: 1");
     // Checkstyle: resume
   }

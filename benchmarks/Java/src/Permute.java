@@ -27,7 +27,7 @@ public final class Permute extends Benchmark {
   @Override
   public Object benchmark() {
     count = 0;
-    v     = new int[6];
+    v = new int[6];
     permute(6);
     return count;
   }
@@ -55,5 +55,4 @@ public final class Permute extends Benchmark {
   public boolean verifyResult(final Object result) {
     return (int) result == 8660;
   }
-
 }

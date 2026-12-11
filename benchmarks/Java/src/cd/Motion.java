@@ -1,13 +1,11 @@
 package cd;
 
-
 public class Motion {
   public final CallSign callsign;
   public final Vector3D posOne;
   public final Vector3D posTwo;
 
-  public Motion(final CallSign callsign, final Vector3D posOne,
-      final Vector3D posTwo) {
+  public Motion(final CallSign callsign, final Vector3D posOne, final Vector3D posTwo) {
     this.callsign = callsign;
     this.posOne = posOne;
     this.posTwo = posTwo;
@@ -28,7 +26,8 @@ public class Motion {
     // into account ; so it is more like a 4d test
     // (it assumes that both of the aircraft have a constant speed over the tested interval)
 
-    // we thus have two points, each of them moving on its line segment at constant speed ; we are looking
+    // we thus have two points, each of them moving on its line segment at constant speed ; we are
+    // looking
     // for times when the distance between these two points is smaller than r
 
     // vec1 is vector of aircraft 1
@@ -39,7 +38,8 @@ public class Motion {
 
     if (a != 0.0) {
       // we are first looking for instances of time when the planes are exactly r from each other
-      // at least one plane is moving ; if the planes are moving in parallel, they do not have constant speed
+      // at least one plane is moving ; if the planes are moving in parallel, they do not have
+      // constant speed
 
       // if the planes are moving in parallel, then
       //   if the faster starts behind the slower, we can have 2, 1, or 0 solutions
@@ -72,9 +72,8 @@ public class Motion {
       double v1 = (-b - Math.sqrt(discr)) / (2.0 * a);
       double v2 = (-b + Math.sqrt(discr)) / (2.0 * a);
 
-      if (v1 <= v2 && ((v1  <= 1.0 && 1.0 <= v2) ||
-                       (v1  <= 0.0 && 0.0 <= v2) ||
-                       (0.0 <= v1  && v2  <= 1.0))) {
+      if (v1 <= v2
+          && ((v1 <= 1.0 && 1.0 <= v2) || (v1 <= 0.0 && 0.0 <= v2) || (0.0 <= v1 && v2 <= 1.0))) {
         // Pick a good "time" at which to report the collision.
         double v;
         if (v1 <= 0.0) {
@@ -89,12 +88,12 @@ public class Motion {
         Vector3D result2 = init2.plus(vec2.times(v));
 
         Vector3D result = result1.plus(result2).times(0.5);
-        if (result.x >= Constants.MIN_X &&
-            result.x <= Constants.MAX_X &&
-            result.y >= Constants.MIN_Y &&
-            result.y <= Constants.MAX_Y &&
-            result.z >= Constants.MIN_Z &&
-            result.z <= Constants.MAX_Z) {
+        if (result.x >= Constants.MIN_X
+            && result.x <= Constants.MAX_X
+            && result.y >= Constants.MIN_Y
+            && result.y <= Constants.MAX_Y
+            && result.z >= Constants.MIN_Z
+            && result.z <= Constants.MAX_Z) {
           return result;
         }
       }

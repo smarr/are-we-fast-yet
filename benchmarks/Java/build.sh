@@ -6,7 +6,10 @@ pushd "$SCRIPT_PATH"
 
 if [[ "$1" = "style" ]]
 then
-  ant checkstyle-jar && ant checkstyle
+  ant dep-jars && ant checkstyle && ant format-check
+elif [[ "$1" = "format" ]]
+then
+  ant dep-jars && ant format
 else
   INFO Build Java Benchmarks
   ant jar

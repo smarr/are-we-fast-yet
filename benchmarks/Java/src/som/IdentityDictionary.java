@@ -2,7 +2,6 @@ package som;
 
 import som.Dictionary.CustomHash;
 
-
 public class IdentityDictionary<K extends CustomHash, V> extends Dictionary<K, V> {
 
   static class IdEntry<K, V> extends Entry<K, V> {

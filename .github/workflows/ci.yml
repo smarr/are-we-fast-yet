@@ -60,6 +60,18 @@ jobs:
         if: matrix.id == 'crystal'
         uses: oprypin/install-crystal@v1
 
+      - name: Install Java
+        if: matrix.id == 'java'
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Make `java` available
+        if: matrix.id == 'java'
+        run: |
+          sudo ln -sf "$(command -v java)" /usr/local/bin/java
+
       - name: Install JS
         if: matrix.id == 'js'
         run: |
@@ -87,13 +99,13 @@ jobs:
           sudo gem install rubocop
 
       - name: Install Lua
-        uses: leafo/gh-actions-lua@v10
+        uses: leafo/gh-actions-lua@v13
         with:
           luaVersion: 5.2
         if: matrix.id == 'lua'
 
       - name: Install LuaRocks
-        uses: leafo/gh-actions-luarocks@v4
+        uses: leafo/gh-actions-luarocks@v6
         if: matrix.id == 'lua'
 
       - name: Install LuaCheck and lua5.2 symlink
@@ -148,7 +160,7 @@ jobs:
 
       - name: ReBench Test Run
         run: |
-          rebench test.conf test-${{ matrix.id }}
+          rebench -D test.conf test-${{ matrix.id }}
 
       - name: Style Check
         run: |

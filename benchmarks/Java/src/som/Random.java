@@ -37,15 +37,33 @@ public class Random {
     Random rnd = new Random();
 
     try {
-      if (rnd.next() != 22896) { throw new RuntimeException(); }
-      if (rnd.next() != 34761) { throw new RuntimeException(); }
-      if (rnd.next() != 34014) { throw new RuntimeException(); }
-      if (rnd.next() != 39231) { throw new RuntimeException(); }
-      if (rnd.next() != 52540) { throw new RuntimeException(); }
-      if (rnd.next() != 41445) { throw new RuntimeException(); }
-      if (rnd.next() !=  1546) { throw new RuntimeException(); }
-      if (rnd.next() !=  5947) { throw new RuntimeException(); }
-      if (rnd.next() != 65224) { throw new RuntimeException(); }
+      if (rnd.next() != 22896) {
+        throw new RuntimeException();
+      }
+      if (rnd.next() != 34761) {
+        throw new RuntimeException();
+      }
+      if (rnd.next() != 34014) {
+        throw new RuntimeException();
+      }
+      if (rnd.next() != 39231) {
+        throw new RuntimeException();
+      }
+      if (rnd.next() != 52540) {
+        throw new RuntimeException();
+      }
+      if (rnd.next() != 41445) {
+        throw new RuntimeException();
+      }
+      if (rnd.next() != 1546) {
+        throw new RuntimeException();
+      }
+      if (rnd.next() != 5947) {
+        throw new RuntimeException();
+      }
+      if (rnd.next() != 65224) {
+        throw new RuntimeException();
+      }
     } catch (RuntimeException e) {
       // Checkstyle: stop
       System.err.println("FAILED");

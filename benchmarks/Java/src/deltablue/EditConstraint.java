@@ -25,5 +25,5 @@ final class EditConstraint extends UnaryConstraint {
   }
 
   @Override
-  public void execute() { } // Edit constraints do nothing.
+  public void execute() {} // Edit constraints do nothing.
 }

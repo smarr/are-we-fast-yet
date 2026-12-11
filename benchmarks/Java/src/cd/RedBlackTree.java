@@ -2,7 +2,6 @@ package cd;
 
 import som.ForEachInterface;
 
-
 public final class RedBlackTree<K extends Comparable<K>, V> {
 
   Node<K, V> root;
@@ -12,7 +11,8 @@ public final class RedBlackTree<K extends Comparable<K>, V> {
   }
 
   private enum Color {
-    RED, BLACK
+    RED,
+    BLACK
   }
 
   private static <K, V> Node<K, V> treeMinimum(final Node<K, V> x) {
@@ -25,12 +25,12 @@ public final class RedBlackTree<K extends Comparable<K>, V> {
 
   private static final class Node<K, V> {
 
-    private final K    key;
+    private final K key;
     private V value;
     private Node<K, V> left;
     private Node<K, V> right;
     private Node<K, V> parent;
-    private Color      color;
+    private Color color;
 
     Node(final K key, final V value) {
       this.key = key;
@@ -193,6 +193,7 @@ public final class RedBlackTree<K extends Comparable<K>, V> {
   public static final class Entry<K, V> {
     public final K key;
     public final V value;
+
     public Entry(final K key, final V value) {
       this.key = key;
       this.value = value;
@@ -268,7 +269,7 @@ public final class RedBlackTree<K extends Comparable<K>, V> {
       }
     }
     return new InsertResult<>(true, z, null);
-  };
+  }
 
   private Node<K, V> leftRotate(final Node<K, V> x) {
     Node<K, V> y = x.right;

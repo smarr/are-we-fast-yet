@@ -26,8 +26,8 @@ import som.Vector;
  */
 final class HavlakLoopFinder {
 
-  private final ControlFlowGraph   cfg;      // Control Flow Graph
-  private final LoopStructureGraph lsg;      // Loop Structure Graph
+  private final ControlFlowGraph cfg; // Control Flow Graph
+  private final LoopStructureGraph lsg; // Loop Structure Graph
 
   // Marker for uninitialized nodes.
   private static final int UNVISITED = Integer.MAX_VALUE;
@@ -35,14 +35,14 @@ final class HavlakLoopFinder {
   // Safeguard against pathological algorithm behavior.
   private static final int MAXNONBACKPREDS = (32 * 1024);
 
-  private final Vector<Set<Integer>>  nonBackPreds = new Vector<Set<Integer>>();
-  private final Vector<Vector<Integer>> backPreds  = new Vector<>();
+  private final Vector<Set<Integer>> nonBackPreds = new Vector<Set<Integer>>();
+  private final Vector<Vector<Integer>> backPreds = new Vector<>();
   private final IdentityDictionary<BasicBlock, Integer> number = new IdentityDictionary<>();
-  private int                      maxSize = 0;
-  private int[]                    header;
-  private BasicBlockClass[]        type;
-  private int[]                    last;
-  private UnionFindNode[]          nodes;
+  private int maxSize = 0;
+  private int[] header;
+  private BasicBlockClass[] type;
+  private int[] last;
+  private UnionFindNode[] nodes;
 
   HavlakLoopFinder(final ControlFlowGraph cfg, final LoopStructureGraph lsg) {
     this.cfg = cfg;
@@ -56,13 +56,13 @@ final class HavlakLoopFinder {
    * and so on. This enum contains a symbolic name for all these classifications
    */
   private enum BasicBlockClass {
-    BB_TOP,          // uninitialized
-    BB_NONHEADER,    // a regular BB
-    BB_REDUCIBLE,    // reducible loop
-    BB_SELF,         // single BB loop
-    BB_IRREDUCIBLE,  // irreducible loop
-    BB_DEAD,         // a dead BB
-    BB_LAST          // Sentinel
+    BB_TOP, // uninitialized
+    BB_NONHEADER, // a regular BB
+    BB_REDUCIBLE, // reducible loop
+    BB_SELF, // single BB loop
+    BB_IRREDUCIBLE, // irreducible loop
+    BB_DEAD, // a dead BB
+    BB_LAST // Sentinel
   }
 
   //
@@ -109,8 +109,7 @@ final class HavlakLoopFinder {
     //   - depth-first traversal and numbering.
     //   - unreached BB's are marked as dead.
     //
-    cfg.getBasicBlocks().forEach(
-        bb -> number.atPut(bb, UNVISITED));
+    cfg.getBasicBlocks().forEach(bb -> number.atPut(bb, UNVISITED));
 
     doDFS(cfg.getStartBasicBlock(), 0);
   }
@@ -141,16 +140,18 @@ final class HavlakLoopFinder {
 
   private void processEdges(final BasicBlock nodeW, final int w) {
     if (nodeW.getNumPred() > 0) {
-      nodeW.getInEdges().forEach(nodeV -> {
-        int v = number.at(nodeV);
-        if (v != UNVISITED) {
-          if (isAncestor(w, v)) {
-            backPreds.at(w).append(v);
-          } else {
-            nonBackPreds.at(w).add(v);
-          }
-        }
-      });
+      nodeW
+          .getInEdges()
+          .forEach(nodeV -> {
+            int v = number.at(nodeV);
+            if (v != UNVISITED) {
+              if (isAncestor(w, v)) {
+                backPreds.at(w).append(v);
+              } else {
+                nonBackPreds.at(w).add(v);
+              }
+            }
+          });
     }
   }
 
@@ -253,31 +254,36 @@ final class HavlakLoopFinder {
           setLoopAttributes(w, nodePool, loop);
         }
       }
-    }  // Step c
-  }  // findLoops
+    } // Step c
+  } // findLoops
 
-  private void stepEProcessNonBackPreds(final int w, final Vector<UnionFindNode> nodePool,
-      final Vector<UnionFindNode> workList, final UnionFindNode x) {
-    nonBackPreds.at(x.getDfsNumber()).forEach(iter -> {
-      UnionFindNode y = nodes[iter];
-      UnionFindNode ydash = y.findSet();
+  private void stepEProcessNonBackPreds(
+      final int w,
+      final Vector<UnionFindNode> nodePool,
+      final Vector<UnionFindNode> workList,
+      final UnionFindNode x) {
+    nonBackPreds
+        .at(x.getDfsNumber())
+        .forEach(iter -> {
+          UnionFindNode y = nodes[iter];
+          UnionFindNode ydash = y.findSet();
 
-      if (!isAncestor(w, ydash.getDfsNumber())) {
-        type[w] = BasicBlockClass.BB_IRREDUCIBLE;
-        nonBackPreds.at(w).add(ydash.getDfsNumber());
-      } else {
-        if (ydash.getDfsNumber() != w) {
-          if (!nodePool.hasSome(e -> e == ydash)) {
-            workList.append(ydash);
-            nodePool.append(ydash);
+          if (!isAncestor(w, ydash.getDfsNumber())) {
+            type[w] = BasicBlockClass.BB_IRREDUCIBLE;
+            nonBackPreds.at(w).add(ydash.getDfsNumber());
+          } else {
+            if (ydash.getDfsNumber() != w) {
+              if (!nodePool.hasSome(e -> e == ydash)) {
+                workList.append(ydash);
+                nodePool.append(ydash);
+              }
+            }
           }
-        }
-      }
-    });
+        });
   }
 
-  private void setLoopAttributes(final int w, final Vector<UnionFindNode> nodePool,
-      final SimpleLoop loop) {
+  private void setLoopAttributes(
+      final int w, final Vector<UnionFindNode> nodePool, final SimpleLoop loop) {
     // At this point, one can set attributes to the loop, such as:
     //
     // the bottom node:
@@ -307,12 +313,14 @@ final class HavlakLoopFinder {
   }
 
   private void stepD(final int w, final Vector<UnionFindNode> nodePool) {
-    backPreds.at(w).forEach(v -> {
-      if (v != w) {
-        nodePool.append(nodes[v].findSet());
-      } else {
-        type[w] = BasicBlockClass.BB_SELF;
-      }
-    });
+    backPreds
+        .at(w)
+        .forEach(v -> {
+          if (v != w) {
+            nodePool.append(nodes[v].findSet());
+          } else {
+            type[w] = BasicBlockClass.BB_SELF;
+          }
+        });
   }
 }

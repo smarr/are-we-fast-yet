@@ -15,8 +15,8 @@ final class EqualityConstraint extends BinaryConstraint {
 
   // Install a constraint with the given strength equating the given
   // variables.
-  EqualityConstraint(final Variable var1, final Variable var2,
-      final Sym strength, final Planner planner) {
+  EqualityConstraint(
+      final Variable var1, final Variable var2, final Sym strength, final Planner planner) {
     super(var1, var2, strength, planner);
     addConstraint(planner);
   }

@@ -19,11 +19,10 @@ import deltablue.Strength.Sym;
 final class StayConstraint extends UnaryConstraint {
 
   // Install a stay constraint with the given strength on the given variable.
-  StayConstraint(final Variable v, final Sym strength,
-      final Planner planner) {
-   super(v, strength, planner);
+  StayConstraint(final Variable v, final Sym strength, final Planner planner) {
+    super(v, strength, planner);
   }
 
   @Override
-  public void execute() { } // Stay constraints do nothing.
+  public void execute() {} // Stay constraints do nothing.
 }

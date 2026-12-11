@@ -1,6 +1,5 @@
 package cd;
 
-
 public final class Vector3D {
   public final double x;
   public final double y;
@@ -13,15 +12,11 @@ public final class Vector3D {
   }
 
   public Vector3D plus(final Vector3D other) {
-    return new Vector3D(x + other.x,
-                        y + other.y,
-                        z + other.z);
+    return new Vector3D(x + other.x, y + other.y, z + other.z);
   }
 
   public Vector3D minus(final Vector3D other) {
-    return new Vector3D(x - other.x,
-                        y - other.y,
-                        z - other.z);
+    return new Vector3D(x - other.x, y - other.y, z - other.z);
   }
 
   public double dot(final Vector3D other) {
@@ -37,8 +32,6 @@ public final class Vector3D {
   }
 
   public Vector3D times(final double amount) {
-    return new Vector3D(x * amount,
-                        y * amount,
-                        z * amount);
+    return new Vector3D(x * amount, y * amount, z * amount);
   }
 }

@@ -17,11 +17,11 @@ import som.TestInterface;
 abstract class BinaryConstraint extends AbstractConstraint {
 
   protected Variable v1;
-  protected Variable v2;          // possible output variables
-  protected Direction direction;  // one of the following...
+  protected Variable v2; // possible output variables
+  protected Direction direction; // one of the following...
 
-  BinaryConstraint(final Variable var1, final Variable var2,
-      final Sym strength, final Planner planner) {
+  BinaryConstraint(
+      final Variable var1, final Variable var2, final Sym strength, final Planner planner) {
     super(strength);
     v1 = var1;
     v2 = var2;
@@ -124,7 +124,6 @@ abstract class BinaryConstraint extends AbstractConstraint {
     direction = null;
   }
 
-
   // Answer my current output variable.
   @Override
   public Variable getOutput() {
@@ -141,9 +140,11 @@ abstract class BinaryConstraint extends AbstractConstraint {
     Variable out;
 
     if (direction == Direction.FORWARD) {
-      in = v1; out = v2;
+      in = v1;
+      out = v2;
     } else {
-      in = v2; out = v1;
+      in = v2;
+      out = v1;
     }
 
     out.setWalkStrength(strength.weakest(in.getWalkStrength()));

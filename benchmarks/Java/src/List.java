@@ -50,7 +50,9 @@ final class List extends Benchmark {
       }
     }
 
-    public Element getNext() { return next; }
+    public Element getNext() {
+      return next;
+    }
   }
 
   @Override
@@ -73,7 +75,9 @@ final class List extends Benchmark {
     Element yTail = y;
 
     while (yTail != null) {
-      if (xTail == null) { return true; }
+      if (xTail == null) {
+        return true;
+      }
       xTail = xTail.getNext();
       yTail = yTail.getNext();
     }
@@ -83,9 +87,7 @@ final class List extends Benchmark {
   private Element tak(final Element x, final Element y, final Element z) {
     takCount += 1;
     if (isShorterThan(y, x)) {
-      return tak(tak(x.getNext(), y, z),
-             tak(y.getNext(), z, x),
-             tak(z.getNext(), x, y));
+      return tak(tak(x.getNext(), y, z), tak(y.getNext(), z, x), tak(z.getNext(), x, y));
     } else {
       return z;
     }

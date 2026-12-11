@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//======================================================
+// ======================================================
 // Scaffold Code
-//======================================================
+// ======================================================
 
 /**
  * The Havlak loop finding algorithm.
@@ -40,26 +40,31 @@ final class SimpleLoop {
 
   private final IdentitySet<BasicBlock> basicBlocks;
   private final IdentitySet<SimpleLoop> children;
-  private SimpleLoop            parent;
+  private SimpleLoop parent;
 
-  @SuppressWarnings("unused") private final BasicBlock header;
-  @SuppressWarnings("unused") private final boolean isReducible;
+  @SuppressWarnings("unused")
+  private final BasicBlock header;
+
+  @SuppressWarnings("unused")
+  private final boolean isReducible;
 
   private boolean isRoot;
-  private int     nestingLevel;
+  private int nestingLevel;
 
-  @SuppressWarnings("unused") private int counter;
-  @SuppressWarnings("unused") private int depthLevel;
+  @SuppressWarnings("unused")
+  private int counter;
 
+  @SuppressWarnings("unused")
+  private int depthLevel;
 
   SimpleLoop(final BasicBlock bb, final boolean isReducible) {
     this.isReducible = isReducible;
     parent = null;
     isRoot = false;
     nestingLevel = 0;
-    depthLevel   = 0;
-    basicBlocks  = new IdentitySet<>();
-    children     = new IdentitySet<>();
+    depthLevel = 0;
+    basicBlocks = new IdentitySet<>();
+    children = new IdentitySet<>();
 
     if (bb != null) {
       basicBlocks.add(bb);
@@ -88,7 +93,7 @@ final class SimpleLoop {
     return nestingLevel;
   }
 
-  public boolean isRoot() {   // Note: fct and var are same!
+  public boolean isRoot() { // Note: fct and var are same!
     return isRoot;
   }
 
