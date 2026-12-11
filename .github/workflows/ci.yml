@@ -99,13 +99,13 @@ jobs:
           sudo gem install rubocop
 
       - name: Install Lua
-        uses: leafo/gh-actions-lua@v10
+        uses: leafo/gh-actions-lua@v13
         with:
           luaVersion: 5.2
         if: matrix.id == 'lua'
 
       - name: Install LuaRocks
-        uses: leafo/gh-actions-luarocks@v4
+        uses: leafo/gh-actions-luarocks@v6
         if: matrix.id == 'lua'
 
       - name: Install LuaCheck and lua5.2 symlink
