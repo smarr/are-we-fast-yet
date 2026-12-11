@@ -25,7 +25,7 @@ class Storage : public Benchmark {
     Random random;
 
     count = 0;
-    ArrayTree* result = build_tree_depth(7, random);
+    ArrayTree const* result = build_tree_depth(7, random);
     delete[] result;
 
     return count;
@@ -39,7 +39,7 @@ class Storage : public Benchmark {
   ArrayTree* build_tree_depth(int32_t depth, Random& random) {
     count += 1;
     if (depth == 1) {
-      return new ArrayTree[random.next() % 10 + 1];
+      return new ArrayTree[(random.next() % 10) + 1];
     }
 
     auto* arr = new ArrayTree[4];

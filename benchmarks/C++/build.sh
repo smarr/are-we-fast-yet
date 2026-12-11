@@ -9,12 +9,12 @@ NAME_OPT="${OPT//[[:blank:]=]/}"
 NAME_OPT="${NAME_OPT//flto/lto}"
 
 # start by trying to find a suitable clang
-CMD_VERSION='-mp-17'
+CMD_VERSION='-mp-23'
 
 if ! [ -x "$(command -v clang++$CMD_VERSION)" ]; then
-  CMD_VERSION='-17'
+  CMD_VERSION='-23'
   if ! [ -x "$(command -v clang++$CMD_VERSION)" ]; then
-    CMD_VERSION='-15'
+    CMD_VERSION='-22'
   fi
 fi
 
@@ -73,7 +73,7 @@ then
     INFO Run Lint
     ./build.sh lint
     LNT_EXIT=$?
-    exit $((FMT_EXIT + LNT_EXIT))
+    exit $((FMT_EXIT != 0 || LNT_EXIT != 0))
 fi
 
 if [ "$1" = "format" ]
@@ -94,7 +94,7 @@ if [ "$1" = "lint" ]
 then
   CMD=clang-tidy$CMD_VERSION
   type -P "$CMD" || CMD=clang-tidy
-  exec $CMD --config-file=.clang-tidy -header-filter=.* src/*.cpp
+  exec $CMD --config-file=.clang-tidy --warnings-as-errors='*' -header-filter=.* src/*.cpp
 fi
 
 if [ "$1" = "leak-san" ]

@@ -512,7 +512,7 @@ class JsonValue {
 
 class JsonArray : public JsonValue {
  private:
-  Vector<const JsonValue*> _values{};
+  Vector<const JsonValue*> _values;
 
  public:
   JsonArray() = default;
@@ -593,8 +593,8 @@ class JsonNumber : public JsonValue {
 
 class JsonObject : public JsonValue {
  private:
-  Vector<string> _names{};
-  Vector<const JsonValue*> _values{};
+  Vector<string> _names;
+  Vector<const JsonValue*> _values;
   HashIndexTable _table{};
 
   [[nodiscard]] int32_t indexOf(const string& name) const {
@@ -667,7 +667,7 @@ class ParseException : virtual public std::exception {
   [[nodiscard]] int32_t getLine() const { return _line; }
   [[nodiscard]] int32_t getColumn() const { return _column; }
   [[nodiscard]] const char* what() const noexcept override {
-    return (_what.c_str());
+    return _what.c_str();
   }
 };
 
@@ -677,8 +677,8 @@ class JsonPureStringParser {
   size_t _index{SIZE_MAX};
   int32_t _line{1};
   int32_t _column{0};
-  string _current{};
-  string _captureBuffer{};
+  string _current;
+  string _captureBuffer;
   size_t _captureStart{SIZE_MAX};
 
   const JsonValue* readValue() {
@@ -816,15 +816,15 @@ class JsonPureStringParser {
     if (_current == "\"" || _current == "/" || _current == "\\") {
       _captureBuffer += _current;
     } else if (_current == "b") {
-      _captureBuffer += "\b";
+      _captureBuffer += '\b';
     } else if (_current == "f") {
-      _captureBuffer += "\f";
+      _captureBuffer += '\f';
     } else if (_current == "n") {
-      _captureBuffer += "\n";
+      _captureBuffer += '\n';
     } else if (_current == "r") {
-      _captureBuffer += "\r";
+      _captureBuffer += '\r';
     } else if (_current == "t") {
-      _captureBuffer += "\t";
+      _captureBuffer += '\t';
     } else {
       throw expected("valid escape sequence");
     }

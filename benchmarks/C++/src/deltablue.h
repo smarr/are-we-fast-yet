@@ -8,7 +8,7 @@
 #include "som/identity_dictionary.h"
 #include "som/vector.h"
 
-enum Direction { FORWARD, BACKWARD, NONE };
+enum class Direction : std::uint8_t { FORWARD, BACKWARD, NONE };
 
 class Sym {
  private:
@@ -178,7 +178,7 @@ class BinaryConstraint : public AbstractConstraint {
  protected:
   Variable* _v1;
   Variable* _v2;
-  Direction _direction{NONE};
+  Direction _direction{Direction::NONE};
 
  public:
   BinaryConstraint(Variable* var1,
@@ -191,64 +191,64 @@ class BinaryConstraint : public AbstractConstraint {
   // because they are shared with other constraints
   ~BinaryConstraint() override = default;
 
-  bool isSatisfied() override { return _direction != NONE; }
+  bool isSatisfied() override { return _direction != Direction::NONE; }
 
   void addToGraph() override {
     _v1->addConstraint(this);
     _v2->addConstraint(this);
-    _direction = NONE;
+    _direction = Direction::NONE;
   }
 
   void removeFromGraph() override {
     _v1->removeConstraint(this);
     _v2->removeConstraint(this);
-    _direction = NONE;
+    _direction = Direction::NONE;
   }
 
   Direction chooseMethod(int32_t mark) override {
     if (_v1->getMark() == mark) {
       if (_v2->getMark() != mark &&
           _strength->stronger(_v2->getWalkStrength())) {
-        _direction = FORWARD;
+        _direction = Direction::FORWARD;
         return _direction;
       }
 
-      _direction = NONE;
+      _direction = Direction::NONE;
       return _direction;
     }
 
     if (_v2->getMark() == mark) {
       if (_v1->getMark() != mark &&
           _strength->stronger(_v1->getWalkStrength())) {
-        _direction = BACKWARD;
+        _direction = Direction::BACKWARD;
         return _direction;
       }
 
-      _direction = NONE;
+      _direction = Direction::NONE;
       return _direction;
     }
 
     if (_v1->getWalkStrength()->weaker(_v2->getWalkStrength())) {
       if (_strength->stronger(_v1->getWalkStrength())) {
-        _direction = BACKWARD;
+        _direction = Direction::BACKWARD;
         return _direction;
       }
 
-      _direction = NONE;
+      _direction = Direction::NONE;
       return _direction;
     }
 
     if (_strength->stronger(_v2->getWalkStrength())) {
-      _direction = FORWARD;
+      _direction = Direction::FORWARD;
       return _direction;
     }
 
-    _direction = NONE;
+    _direction = Direction::NONE;
     return _direction;
   }
 
   void inputsDo(std::function<void(Variable*)> fn) override {
-    if (_direction == FORWARD) {
+    if (_direction == Direction::FORWARD) {
       fn(_v1);
     } else {
       fn(_v2);
@@ -256,20 +256,22 @@ class BinaryConstraint : public AbstractConstraint {
   }
 
   bool inputsHasOne(std::function<bool(Variable*)> fn) override {
-    if (_direction == FORWARD) {
+    if (_direction == Direction::FORWARD) {
       return fn(_v1);
     }
     return fn(_v2);
   }
 
-  void markUnsatisfied() override { _direction = NONE; }
-  Variable* getOutput() override { return _direction == FORWARD ? _v2 : _v1; }
+  void markUnsatisfied() override { _direction = Direction::NONE; }
+  Variable* getOutput() override {
+    return _direction == Direction::FORWARD ? _v2 : _v1;
+  }
 
   void recalculate() override {
-    Variable* in = nullptr;
+    Variable const* in = nullptr;
     Variable* out = nullptr;
 
-    if (_direction == FORWARD) {
+    if (_direction == Direction::FORWARD) {
       in = _v1;
       out = _v2;
     } else {
@@ -317,7 +319,7 @@ class UnaryConstraint : public AbstractConstraint {
   Direction chooseMethod(int32_t mark) override {
     _satisfied = (_output->getMark() != mark) &&
                  _strength->stronger(_output->getWalkStrength());
-    return NONE;
+    return Direction::NONE;
   }
 
   void inputsDo(std::function<void(Variable*)>) override {}
@@ -402,7 +404,7 @@ class ScaleConstraint : public BinaryConstraint {
     _v2->addConstraint(this);
     _scale->addConstraint(this);
     _offset->addConstraint(this);
-    _direction = NONE;
+    _direction = Direction::NONE;
   }
 
   void removeFromGraph() override {
@@ -418,12 +420,13 @@ class ScaleConstraint : public BinaryConstraint {
     if (_offset != nullptr) {
       _offset->removeConstraint(this);
     }
-    _direction = NONE;
+    _direction = Direction::NONE;
   }
 
   void execute() override {
-    if (_direction == FORWARD) {
-      _v2->setValue(_v1->getValue() * _scale->getValue() + _offset->getValue());
+    if (_direction == Direction::FORWARD) {
+      _v2->setValue((_v1->getValue() * _scale->getValue()) +
+                    _offset->getValue());
     } else {
       _v1->setValue((_v2->getValue() - _offset->getValue()) /
                     _scale->getValue());
@@ -431,7 +434,7 @@ class ScaleConstraint : public BinaryConstraint {
   }
 
   void inputsDo(std::function<void(Variable*)> fn) override {
-    if (_direction == FORWARD) {
+    if (_direction == Direction::FORWARD) {
       fn(_v1);
       fn(_scale);
       fn(_offset);
@@ -442,10 +445,10 @@ class ScaleConstraint : public BinaryConstraint {
     }
   }
   void recalculate() override {
-    Variable* in = nullptr;
+    Variable const* in = nullptr;
     Variable* out = nullptr;
 
-    if (_direction == FORWARD) {
+    if (_direction == Direction::FORWARD) {
       in = _v1;
       out = _v2;
     } else {
@@ -495,7 +498,7 @@ class Planner {
     c->markUnsatisfied();
     c->removeFromGraph();
 
-    Vector<AbstractConstraint*>* unsatisfied = removePropagateFrom(out);
+    Vector<AbstractConstraint*> const* unsatisfied = removePropagateFrom(out);
     unsatisfied->forEach(
         [this](AbstractConstraint* u) -> void { incrementalAdd(u); });
     delete unsatisfied;
@@ -532,7 +535,7 @@ class Planner {
 
   void addConstraintsConsumingTo(Variable* v,
                                  Vector<AbstractConstraint*>* coll) {
-    AbstractConstraint* determiningC = v->getDeterminedBy();
+    AbstractConstraint const* determiningC = v->getDeterminedBy();
 
     v->getConstraints()->forEach(
         [&coll, determiningC](AbstractConstraint* c) -> void {
@@ -692,16 +695,16 @@ class Planner {
 
     planner.change(scale, 5);
     for (int32_t i = 0; i < n - 1; i += 1) {
-      Variable* di = *dests.at(i);
-      if (di->getValue() != (i + 1) * 5 + 1000) {
+      Variable const* di = *dests.at(i);
+      if (di->getValue() != ((i + 1) * 5) + 1000) {
         throw Error("Projection test 3 failed!");
       }
     }
 
     planner.change(offset, 2000);
     for (int32_t i = 0; i < n - 1; i += 1) {
-      Variable* di = *dests.at(i);
-      if (di->getValue() != (i + 1) * 5 + 2000) {
+      Variable const* di = *dests.at(i);
+      if (di->getValue() != ((i + 1) * 5) + 2000) {
         throw Error("Projection test 4 failed!");
       }
     }
