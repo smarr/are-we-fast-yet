@@ -14,6 +14,7 @@ jobs:
           - { name: SOM, id: som, folder: SOM }
           - { name: Crystal, id: crystal, folder: Crystal }
           - { name: C#, id: csharp, folder: CSharp }
+          - { name: Dart, id: dart, folder: Dart }
           - { name: JavaScript, id: js, folder: JavaScript }
           - { name: SOMns, id: somns, folder: SOMns, ubuntu: ubuntu-24.04 }
           - { name: Pharo, id: pharo, folder: Smalltalk }
@@ -55,6 +56,18 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '11.0.x'
+
+      - name: Install Dart
+        if: matrix.id == 'dart'
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.14.0'
+
+      - name: Make Dart visible to ReBench
+        if: matrix.id == 'dart'
+        # ReBench starts executors with an empty environment, i.e., the
+        # default PATH, which does not include the setup-dart tool cache.
+        run: sudo ln -sf "$(command -v dart)" /usr/local/bin/dart
 
       - name: Install Crystal
         if: matrix.id == 'crystal'
