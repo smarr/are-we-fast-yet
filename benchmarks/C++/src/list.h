@@ -52,6 +52,10 @@ class List final : public Benchmark {
     return l;
   }
 
+  bool verify_result(std::any result) override {
+    return 65 == std::any_cast<int32_t>(result) && 2809 == takCount;
+  }
+
  private:
   [[nodiscard]] Element* makeList(int32_t length) const {
     if (length == 0) {
@@ -61,8 +65,8 @@ class List final : public Benchmark {
   }
 
   [[nodiscard]] bool isShorterThan(Element* x, Element* y) const {
-    Element* xTail = x;
-    Element* yTail = y;
+    Element const* xTail = x;
+    Element const* yTail = y;
 
     while (yTail != nullptr) {
       if (xTail == nullptr) {
@@ -81,10 +85,6 @@ class List final : public Benchmark {
                  tak(z->getNext(), x, y));
     }
     return z;
-  }
-
-  bool verify_result(std::any result) override {
-    return 65 == std::any_cast<int32_t>(result) && 2809 == takCount;
   }
 
   int32_t takCount{0};

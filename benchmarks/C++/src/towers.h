@@ -35,7 +35,7 @@ class Towers : public Benchmark {
     moves_done = 0;
     move_disks(13, 0, 1);
 
-    for (TowersDisk* disk : piles) {
+    for (TowersDisk const* disk : piles) {
       delete disk;
     }
 

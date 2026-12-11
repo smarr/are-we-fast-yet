@@ -76,7 +76,7 @@ class Vector3D {
   }
 
   [[nodiscard]] double dot(const Vector3D& other) const {
-    return x * other.x + y * other.y + z * other.z;
+    return (x * other.x) + (y * other.y) + (z * other.z);
   }
 
   [[nodiscard]] double squaredMagnitude() const { return dot(*this); }
@@ -90,7 +90,7 @@ class Vector3D {
 template <typename K, typename V>
 class RedBlackTree {
  private:
-  enum Color { RED = 0, BLACK = 1 };
+  enum class Color : std::uint8_t { RED = 0, BLACK = 1 };
 
   class Node {
     friend class RedBlackTree<K, V>;
@@ -101,10 +101,10 @@ class RedBlackTree {
     Node* _left{nullptr};
     Node* _right{nullptr};
     Node* _parent{nullptr};
-    Color _color{RED};
+    Color _color{Color::RED};
 
     Node* successor() {
-      Node* x = this;
+      Node const* x = this;
       if (x->_right != nullptr) {
         return treeMinimum(x->_right);
       }
@@ -231,38 +231,38 @@ class RedBlackTree {
   }
 
   void removeFixup(Node* x, Node* xParent) {
-    while (x != _root && (x == nullptr || x->_color == BLACK)) {
+    while (x != _root && (x == nullptr || x->_color == Color::BLACK)) {
       if (x == xParent->_left) {
         // Note: the text points out that w cannot be null-> The reason is not
         // obvious from simply looking at the code; it comes about from the
         // properties of the red-black tree.
         Node* w = xParent->_right;
-        if (w->_color == RED) {
+        if (w->_color == Color::RED) {
           // Case 1
-          w->_color = BLACK;
-          xParent->_color = RED;
+          w->_color = Color::BLACK;
+          xParent->_color = Color::RED;
           leftRotate(xParent);
           w = xParent->_right;
         }
-        if ((w->_left == nullptr || w->_left->_color == BLACK) &&
-            (w->_right == nullptr || w->_right->_color == BLACK)) {
+        if ((w->_left == nullptr || w->_left->_color == Color::BLACK) &&
+            (w->_right == nullptr || w->_right->_color == Color::BLACK)) {
           // Case 2
-          w->_color = RED;
+          w->_color = Color::RED;
           x = xParent;
           xParent = x->_parent;
         } else {
-          if (w->_right == nullptr || w->_right->_color == BLACK) {
+          if (w->_right == nullptr || w->_right->_color == Color::BLACK) {
             // Case 3
-            w->_left->_color = BLACK;
-            w->_color = RED;
+            w->_left->_color = Color::BLACK;
+            w->_color = Color::RED;
             rightRotate(w);
             w = xParent->_right;
           }
           // Case 4
           w->_color = xParent->_color;
-          xParent->_color = BLACK;
+          xParent->_color = Color::BLACK;
           if (w->_right != nullptr) {
-            w->_right->_color = BLACK;
+            w->_right->_color = Color::BLACK;
           }
           leftRotate(xParent);
           x = _root;
@@ -271,32 +271,32 @@ class RedBlackTree {
       } else {
         // Same as "then" clause with "right" and "left" exchanged.
         Node* w = xParent->_left;
-        if (w->_color == RED) {
+        if (w->_color == Color::RED) {
           // Case 1
-          w->_color = BLACK;
-          xParent->_color = RED;
+          w->_color = Color::BLACK;
+          xParent->_color = Color::RED;
           rightRotate(xParent);
           w = xParent->_left;
         }
-        if ((w->_right == nullptr || w->_right->_color == BLACK) &&
-            (w->_left == nullptr || w->_left->_color == BLACK)) {
+        if ((w->_right == nullptr || w->_right->_color == Color::BLACK) &&
+            (w->_left == nullptr || w->_left->_color == Color::BLACK)) {
           // Case 2
-          w->_color = RED;
+          w->_color = Color::RED;
           x = xParent;
           xParent = x->_parent;
         } else {
-          if (w->_left == nullptr || w->_left->_color == BLACK) {
+          if (w->_left == nullptr || w->_left->_color == Color::BLACK) {
             // Case 3
-            w->_right->_color = BLACK;
-            w->_color = RED;
+            w->_right->_color = Color::BLACK;
+            w->_color = Color::RED;
             leftRotate(w);
             w = xParent->_left;
           }
           // Case 4
           w->_color = xParent->_color;
-          xParent->_color = BLACK;
+          xParent->_color = Color::BLACK;
           if (w->_left != nullptr) {
-            w->_left->_color = BLACK;
+            w->_left->_color = Color::BLACK;
           }
           rightRotate(xParent);
           x = _root;
@@ -305,7 +305,7 @@ class RedBlackTree {
       }
     }
     if (x != nullptr) {
-      x->_color = BLACK;
+      x->_color = Color::BLACK;
     }
   }
 
@@ -329,14 +329,14 @@ class RedBlackTree {
     }
     Node* x = insertionResult.newNode;
 
-    while (x != _root && x->_parent->_color == RED) {
+    while (x != _root && x->_parent->_color == Color::RED) {
       if (x->_parent == x->_parent->_parent->_left) {
         Node* y = x->_parent->_parent->_right;
-        if (y != nullptr && y->_color == RED) {
+        if (y != nullptr && y->_color == Color::RED) {
           // Case 1
-          x->_parent->_color = BLACK;
-          y->_color = BLACK;
-          x->_parent->_parent->_color = RED;
+          x->_parent->_color = Color::BLACK;
+          y->_color = Color::BLACK;
+          x->_parent->_parent->_color = Color::RED;
           x = x->_parent->_parent;
         } else {
           if (x == x->_parent->_right) {
@@ -345,18 +345,18 @@ class RedBlackTree {
             leftRotate(x);
           }
           // Case 3
-          x->_parent->_color = BLACK;
-          x->_parent->_parent->_color = RED;
+          x->_parent->_color = Color::BLACK;
+          x->_parent->_parent->_color = Color::RED;
           rightRotate(x->_parent->_parent);
         }
       } else {
         // Same as "then" clause with "right" and "left" exchanged.
         Node* y = x->_parent->_parent->_left;
-        if (y != nullptr && y->_color == RED) {
+        if (y != nullptr && y->_color == Color::RED) {
           // Case 1
-          x->_parent->_color = BLACK;
-          y->_color = BLACK;
-          x->_parent->_parent->_color = RED;
+          x->_parent->_color = Color::BLACK;
+          y->_color = Color::BLACK;
+          x->_parent->_parent->_color = Color::RED;
           x = x->_parent->_parent;
         } else {
           if (x == x->_parent->_left) {
@@ -365,13 +365,13 @@ class RedBlackTree {
             rightRotate(x);
           }
           // Case 3
-          x->_parent->_color = BLACK;
-          x->_parent->_parent->_color = RED;
+          x->_parent->_color = Color::BLACK;
+          x->_parent->_parent->_color = Color::RED;
           leftRotate(x->_parent->_parent);
         }
       }
     }
-    _root->_color = BLACK;
+    _root->_color = Color::BLACK;
     return {};
   }
 
@@ -416,7 +416,7 @@ class RedBlackTree {
     }
 
     if (y != z) {
-      if (y->_color == BLACK) {
+      if (y->_color == Color::BLACK) {
         removeFixup(x, xParent);
       }
 
@@ -440,7 +440,7 @@ class RedBlackTree {
       } else {
         _root = y;
       }
-    } else if (y->_color == BLACK) {
+    } else if (y->_color == Color::BLACK) {
       removeFixup(x, xParent);
     }
 
@@ -455,7 +455,7 @@ class RedBlackTree {
     return &node->_value;
   }
 
-  void forEach(std::function<void(Entry&)> fn) {
+  void forEach(const std::function<void(Entry&)>& fn) {
     if (_root == nullptr) {
       return;
     }
@@ -607,9 +607,10 @@ class Motion {
       const double b = 2.0 * init1.minus(init2).dot(vec1.minus(vec2));
 
       // c = -r^2 + (I2 - I1)^T * (I2 - I1)
-      const double c = -radius * radius + init2.minus(init1).squaredMagnitude();
+      const double c =
+          (-radius * radius) + init2.minus(init1).squaredMagnitude();
 
-      const double discr = b * b - 4.0 * a * c;
+      const double discr = (b * b) - (4.0 * a * c);
       if (discr < 0.0) {
         return {};
       }
@@ -670,7 +671,7 @@ class Aircraft {
 
 class CollisionDetector {
  private:
-  RedBlackTree<CallSign, Vector3D> _state{};
+  RedBlackTree<CallSign, Vector3D> _state;
   constexpr static const Vector2D _horizontal{Constants::GOOD_VOXEL_SIZE, 0.0};
   constexpr static const Vector2D _vertical{0.0, Constants::GOOD_VOXEL_SIZE};
 
@@ -731,7 +732,7 @@ class CollisionDetector {
   static void putIntoMap(RedBlackTree<Vector2D, Vector<Motion>*>& voxelMap,
                          const Vector2D& voxel,
                          const Motion& motion) {
-    Vector<Motion>** array = voxelMap.get(voxel);
+    Vector<Motion>* const* array = voxelMap.get(voxel);
     if (array == nullptr) {
       auto* arr = new Vector<Motion>();
       arr->append(motion);
@@ -834,7 +835,7 @@ class CollisionDetector {
     _state.forEach(
         [&seen,
          &toRemove](const RedBlackTree<CallSign, Vector3D>::Entry& e) -> void {
-          bool* const wasSeen = seen.get(e.key);
+          bool const* const wasSeen = seen.get(e.key);
           if (wasSeen == nullptr || !*wasSeen) {
             toRemove.append(e.key);
           }
@@ -868,7 +869,7 @@ class CollisionDetector {
 
 class Simulator {
  private:
-  Vector<CallSign> _aircraft{};
+  Vector<CallSign> _aircraft;
 
  public:
   explicit Simulator(int32_t numAircraft) {
@@ -883,10 +884,10 @@ class Simulator {
     for (size_t i = 0; i < _aircraft.size(); i += 2) {
       frame.append(Aircraft(
           *_aircraft.at(i),
-          Vector3D(time, cos(time) * 2 + static_cast<double>(i) * 3, 10)));
+          Vector3D(time, (cos(time) * 2) + (static_cast<double>(i) * 3), 10)));
       frame.append(Aircraft(
           *_aircraft.at(i + 1),
-          Vector3D(time, sin(time) * 2 + static_cast<double>(i) * 3, 10)));
+          Vector3D(time, (sin(time) * 2) + (static_cast<double>(i) * 3), 10)));
     }
     return frame;
   }
@@ -904,7 +905,7 @@ class CD : public Benchmark {
     for (int32_t i = 0; i < numFrames; i += 1) {
       const double time = i / 10.0;
       Vector<Aircraft> frame = simulator.simulate(time);
-      Vector<Collision>* collisions = detector.handleNewFrame(frame);
+      Vector<Collision> const* collisions = detector.handleNewFrame(frame);
       actualCollisions += collisions->size();
       delete collisions;
     }

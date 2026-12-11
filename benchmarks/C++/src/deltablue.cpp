@@ -44,7 +44,7 @@ IdentityDictionary<const Sym, int32_t>* Strength::createStrengthTable() {
 IdentityDictionary<const Sym, const Strength*>*
 Strength::createStrengthConstants() {
   auto* strengthConstant = new IdentityDictionary<const Sym, const Strength*>();
-  auto* keys = _strengthTable->getKeys();
+  auto const* keys = _strengthTable->getKeys();
   keys->forEach([&strengthConstant](const Sym* const key) -> void {
     const Sym* keySym = dynamic_cast<const Sym*>(key);
     strengthConstant->atPut(keySym, new Strength(keySym));

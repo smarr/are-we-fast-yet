@@ -84,7 +84,7 @@ class Mandelbrot final : public Benchmark {
         int32_t escape = 0;
         while (notDone && z < 50) {
           const double zr = zrzr - zizi + cr;
-          zi = 2.0 * zr * zi + ci;
+          zi = (2.0 * zr * zi) + ci;
 
           // preserve recalculation
           zrzr = zr * zr;

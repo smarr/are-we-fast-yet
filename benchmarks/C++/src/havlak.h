@@ -32,9 +32,9 @@ class BasicBlockEdge;
 
 class ControlFlowGraph {
  private:
-  Vector<BasicBlock*> _basicBlockMap{};
+  Vector<BasicBlock*> _basicBlockMap;
   BasicBlock* _startNode{nullptr};
-  Vector<BasicBlockEdge*> _edgeList{};
+  Vector<BasicBlockEdge*> _edgeList;
 
  public:
   ControlFlowGraph() = default;
@@ -82,8 +82,8 @@ class BasicBlockEdge {
 
 class SimpleLoop {
  private:
-  IdentitySet<BasicBlock*> _basicBlocks{};
-  IdentitySet<SimpleLoop*> _children{};
+  IdentitySet<BasicBlock*> _basicBlocks;
+  IdentitySet<SimpleLoop*> _children;
   SimpleLoop* _parent{nullptr};
   BasicBlock* _header;
   bool _isReducible;
@@ -132,7 +132,7 @@ class SimpleLoop {
 class LoopStructureGraph {
  private:
   SimpleLoop* _root;
-  Vector<SimpleLoop*> _loops{};
+  Vector<SimpleLoop*> _loops;
   int32_t _loopCounter{0};
 
  public:
@@ -156,10 +156,8 @@ class LoopStructureGraph {
   void calculateNestingLevel() {
     // link up all 1st level loops to artificial root node.
     _loops.forEach([this](SimpleLoop* const& liter) -> void {
-      if (!liter->isRoot()) {
-        if (liter->getParent() == nullptr) {
-          liter->setParent(_root);
-        }
+      if ((!liter->isRoot()) && (liter->getParent() == nullptr)) {
+        liter->setParent(_root);
       }
     });
 
@@ -225,14 +223,14 @@ class UnionFindNode {
 
 class HavlakLoopFinder {
  private:
-  enum BasicBlockClass {
+  enum class BasicBlockClass : std::uint8_t {
     BB_TOP,          // uninitialized
     BB_NONHEADER,    // a regular BB
     BB_REDUCIBLE,    // reducible loop
     BB_SELF,         // single BB loop
     BB_IRREDUCIBLE,  // irreducible loop
     BB_DEAD,         // a dead BB
-    BB_LAST          // Sentinel
+    BB_LAST,         // Sentinel
   };
 
   ControlFlowGraph& _cfg;    // Control Flow Graph
@@ -241,9 +239,9 @@ class HavlakLoopFinder {
   static constexpr int32_t UNVISITED = std::numeric_limits<int32_t>::max();
   static constexpr int32_t MAXNONBACKPREDS = static_cast<int32_t>(32 * 1024);
 
-  Vector<Set<int32_t>*> _nonBackPreds{};
-  Vector<Vector<int32_t>*> _backPreds{};
-  IdentityDictionary<BasicBlock, int32_t> _number{};
+  Vector<Set<int32_t>*> _nonBackPreds;
+  Vector<Vector<int32_t>*> _backPreds;
+  IdentityDictionary<BasicBlock, int32_t> _number;
 
   int32_t _maxSize{0};
   int32_t* _header{nullptr};
@@ -312,7 +310,7 @@ class HavlakLoopFinder {
         });
 
         if (nodePool.size() != 0) {
-          _type[w] = BB_REDUCIBLE;
+          _type[w] = BasicBlockClass::BB_REDUCIBLE;
         }
 
         // work the list...
@@ -328,14 +326,14 @@ class HavlakLoopFinder {
           stepEProcessNonBackPreds(w, nodePool, workList, x);
         }
 
-        if ((nodePool.size() > 0) || (_type[w] == BB_SELF)) {
-          SimpleLoop* loop =
-              _lsg.createNewLoop(nodeW, _type[w] != BB_IRREDUCIBLE);
+        if ((nodePool.size() > 0) || (_type[w] == BasicBlockClass::BB_SELF)) {
+          SimpleLoop* loop = _lsg.createNewLoop(
+              nodeW, _type[w] != BasicBlockClass::BB_IRREDUCIBLE);
           setLoopAttributes(w, nodePool, loop);
         }
       }
     }  // Step c
-  }    // findLoops
+  }  // findLoops
 
  private:
   bool isAncestor(int32_t w, int32_t v) { return w <= v && v <= _last[w]; }
@@ -368,11 +366,11 @@ class HavlakLoopFinder {
   void identifyEdges(int32_t size) {
     for (int32_t w = 0; w < size; w += 1) {
       _header[w] = 0;
-      _type[w] = BB_NONHEADER;
+      _type[w] = BasicBlockClass::BB_NONHEADER;
 
       BasicBlock* nodeW = _nodes[w]->getBb();
       if (nodeW == nullptr) {
-        _type[w] = BB_DEAD;
+        _type[w] = BasicBlockClass::BB_DEAD;
       } else {
         processEdges(nodeW, w);
       }
@@ -404,16 +402,15 @@ class HavlakLoopFinder {
           UnionFindNode* ydash = y->findSet();
 
           if (!isAncestor(w, ydash->getDfsNumber())) {
-            _type[w] = BB_IRREDUCIBLE;
+            _type[w] = BasicBlockClass::BB_IRREDUCIBLE;
             (*_nonBackPreds.at(w))->add(ydash->getDfsNumber());
           } else {
-            if (ydash->getDfsNumber() != w) {
-              if (!nodePool.hasSome([ydash](UnionFindNode* const& e) -> bool {
-                    return e == ydash;
-                  })) {
-                workList.append(ydash);
-                nodePool.append(ydash);
-              }
+            if ((ydash->getDfsNumber() != w) &&
+                (!nodePool.hasSome([ydash](UnionFindNode* const& e) -> bool {
+                  return e == ydash;
+                }))) {
+              workList.append(ydash);
+              nodePool.append(ydash);
             }
           }
         });
@@ -443,7 +440,7 @@ class HavlakLoopFinder {
           if (v != w) {
             nodePool.append(_nodes[v]->findSet());
           } else {
-            _type[w] = BB_SELF;
+            _type[w] = BasicBlockClass::BB_SELF;
           }
         });
   }
@@ -451,8 +448,8 @@ class HavlakLoopFinder {
 
 class LoopTesterApp {
  private:
-  ControlFlowGraph _cfg{};
-  LoopStructureGraph _lsg{};
+  ControlFlowGraph _cfg;
+  LoopStructureGraph _lsg;
 
   int32_t buildDiamond(int32_t start) {
     const int32_t bb0 = start;

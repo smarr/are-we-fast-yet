@@ -42,12 +42,12 @@ jobs:
           ~/.asdf/bin/asdf plugin add awfy https://github.com/smarr/asdf-awfy.git
         if: matrix.id == 'squeak' || matrix.id == 'pharo'
 
-      - name: Install Clang 17
+      - name: Install Clang 23
         run: |
           wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key | sudo apt-key add -
-          sudo add-apt-repository "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-17 main"
+          sudo add-apt-repository "deb http://apt.llvm.org/noble/ llvm-toolchain-noble-23 main"
           sudo apt-get update
-          sudo apt-get install -y clang-17 clang-format-17 clang-tidy-17
+          sudo apt-get install -y clang-23 clang-format-23 clang-tidy-23
         if: matrix.id == 'cpp'
 
       - name: Install C#

@@ -5,6 +5,7 @@
 #include <iostream>
 #include <memory>
 #include <stdexcept>
+#include <utility>
 
 constexpr const size_t INITIAL_SIZE = 10;
 
@@ -16,7 +17,9 @@ class Vector {
   size_t _firstIdx{0};
   size_t _lastIdx{0};
 
-  void sort(size_t i, size_t j, std::function<int(const E&, const E&)> c) {
+  void sort(size_t i,
+            size_t j,
+            const std::function<int(const E&, const E&)>& c) {
     if (c == nullptr) {
       defaultSort(i, j);
       return;  // Make sure to return if c is nullptr.
@@ -124,9 +127,7 @@ class Vector {
       _capacity = newLength;
     }
     storage[_firstIdx + idx] = val;
-    if (_lastIdx < idx + 1) {
-      _lastIdx = idx + 1;
-    }
+    _lastIdx = std::max(_lastIdx, idx + 1);
   }
 
   void append(const E& elem) {
@@ -229,9 +230,9 @@ class Vector {
     return storage == nullptr ? 0 : _capacity;
   }
 
-  void sort(std::function<int(const E&, const E&)> c) {
+  void sort(const std::function<int(const E&, const E&)>& c) {
     if (size() > 0) {
-      sort(_firstIdx, _lastIdx - 1, c);
+      sort(_firstIdx, _lastIdx - 1, std::move(c));
     }
   }
 
