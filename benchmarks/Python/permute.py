@@ -25,24 +25,27 @@ from benchmark import Benchmark
 class Permute(Benchmark):
     def __init__(self):
         self._count = 0
+        self._checksum = 0
         self._v = None
 
     def benchmark(self):
         self._count = 0
-        self._v = [0] * 6
-        self._permute(6)
+        self._checksum = 0
+        self._v = [0, 1, 2, 3, 4, 5, 6]
+        self._permute(7)
 
-        return self._count
+        return self._checksum
 
     def _permute(self, n):
         self._count += 1
-        if n != 0:
-            n1 = n - 1
-            self._permute(n1)
-            for i in range(n1, -1, -1):
-                self._swap(n1, i)
-                self._permute(n1)
-                self._swap(n1, i)
+        if n != 1:
+            self._permute(n - 1)
+            for i in range(n - 2, -1, -1):
+                self._swap(n - 1, i)
+                self._permute(n - 1)
+                self._swap(n - 1, i)
+        else:
+            self._checksum = ((self._checksum * 31) + self._v[0]) & 65535
 
     def _swap(self, i, j):
         tmp = self._v[i]
@@ -50,4 +53,4 @@ class Permute(Benchmark):
         self._v[j] = tmp
 
     def verify_result(self, result):
-        return result == 8660
+        return result == 720 and self._count == 8660

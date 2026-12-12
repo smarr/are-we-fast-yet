@@ -27,30 +27,33 @@ class Permute extends Benchmark {
   constructor() {
     super();
     this.count = 0;
+    this.checksum = 0;
     this.v = null;
   }
 
   benchmark() {
     this.count = 0;
-    this.v = new Array(6).fill(0);
-    this.permute(6);
-    return this.count;
+    this.checksum = 0;
+    this.v = [0, 1, 2, 3, 4, 5, 6];
+    this.permute(7);
+    return this.checksum;
   }
 
   verifyResult(result) {
-    return result === 8660;
+    return result === 720 && this.count === 8660;
   }
 
   permute(n) {
     this.count += 1;
-    if (n !== 0) {
-      const n1 = n - 1;
-      this.permute(n1);
-      for (let i = n1; i >= 0; i -= 1) {
-        this.swap(n1, i);
-        this.permute(n1);
-        this.swap(n1, i);
+    if (n !== 1) {
+      this.permute(n - 1);
+      for (let i = n - 2; i >= 0; i -= 1) {
+        this.swap(n - 1, i);
+        this.permute(n - 1);
+        this.swap(n - 1, i);
       }
+    } else {
+      this.checksum = (this.checksum * 31 + this.v[0]) & 65535;
     }
   }
 

@@ -26,28 +26,30 @@ require_relative 'benchmark'
 
 class Permute < Benchmark
   def initialize
-    @count = 0
-    @v     = nil
+    @count    = 0
+    @checksum = 0
+    @v        = nil
   end
 
   def benchmark
     @count = 0
-    @v = Array.new(6, 0)
-    permute(6)
-    @count
+    @checksum = 0
+    @v = [0, 1, 2, 3, 4, 5, 6]
+    permute(7)
+    @checksum
   end
 
   def permute(n)
     @count += 1
-    if n != 0
-      n1 = n - 1
-      permute(n1)
-
-      n1.downto(0) do |i|
-        swap(n1, i)
-        permute(n1)
-        swap(n1, i)
+    if n != 1
+      permute(n - 1)
+      (n - 2).downto(0) do |i|
+        swap(n - 1, i)
+        permute(n - 1)
+        swap(n - 1, i)
       end
+    else
+      @checksum = ((@checksum * 31) + @v[0]) & 65_535
     end
   end
 
@@ -58,6 +60,6 @@ class Permute < Benchmark
   end
 
   def verify_result(result)
-    result == 8660
+    result == 720 && @count == 8660
   end
 end
