@@ -24,6 +24,10 @@ jobs:
           - { name: C++, id: cpp, folder: C++ }
 
     name: ${{ matrix.name }}
+    env:
+      # Work around Maven Central rate-limit (HTTP 429).
+      MAVEN_MIRROR: https://maven-central.storage-download.googleapis.com/maven2
+      MX_URLREWRITES: '[{"https://repo1.maven.org/maven2/(.*)": {"replacement": "https://maven-central.storage-download.googleapis.com/maven2/\\1"}}]'
     steps:
       - uses: actions/setup-python@v6
         with:
@@ -119,22 +123,38 @@ jobs:
           python -m pip install pylint
         if: matrix.id == 'python'
 
-      - name: Install SOM
+      - name: Checkout SOM
         run: |
           source benchmarks/script.inc
           load_git_repo https://github.com/SOM-st/som-java.git SOM
           pushd SOM
           git submodule update --recursive --init
-          ant
-          popd
-
-          load_git_repo https://github.com/SOM-st/TruffleSOM.git TruffleSOM
-          pushd TruffleSOM
-          git submodule update --recursive --init
-          ./som --setup mx
-          ./som --setup labsjdk
-          ../mx/mx build
+          # use the mirror, and don't contact the server for jars we already have
+          sed -i -e "s|https://repo1.maven.org/maven2|$MAVEN_MIRROR|g" \
+                 -e 's|usetimestamp="true"|skipexisting="true"|g' build.xml
         if: matrix.id == 'som'
+
+      # restored after the checkout, since git clone needs an empty folder
+      - name: Cache SOM libs
+        if: matrix.id == 'som'
+        uses: actions/cache@v6
+        with:
+          path: SOM/libs
+          key: som-libs-${{ hashFiles('SOM/build.xml') }}
+
+      - name: Install SOM
+        run: |
+          source benchmarks/script.inc
+          (cd SOM && ant)
+        if: matrix.id == 'som'
+
+      - name: Cache MX downloads
+        if: matrix.id == 'somns'
+        uses: actions/cache@v6
+        with:
+          path: ~/.mx/cache
+          key: mx-cache-${{ matrix.id }}-${{ github.run_id }}
+          restore-keys: mx-cache-${{ matrix.id }}-
 
       - name: Install SOMns
         run: |
