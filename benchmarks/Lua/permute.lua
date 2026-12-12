@@ -20,7 +20,7 @@
 -- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 -- THE SOFTWARE.
 
-local permute = {} do
+local permute = {count = 0, v = nil} do
 setmetatable(permute, {__index = require'benchmark'})
 
 function permute:benchmark ()
