@@ -27,16 +27,16 @@
 require "./benchmark"
 require "./som"
 
-## PREFER == nil over .nil?
-## PREFER or just if x (wihtout the !=nil)
+# # PREFER == nil over .nil?
+# # PREFER or just if x (wihtout the !=nil)
 
-MIN_X = 0.0
-MIN_Y = 0.0
-MAX_X = 1000.0
-MAX_Y = 1000.0
-MIN_Z = 0.0
-MAX_Z = 10.0
-PROXIMITY_RADIUS = 1.0
+MIN_X            =    0.0
+MIN_Y            =    0.0
+MAX_X            = 1000.0
+MAX_Y            = 1000.0
+MIN_Z            =    0.0
+MAX_Z            =   10.0
+PROXIMITY_RADIUS =    1.0
 GOOD_VOXEL_SIZE  = PROXIMITY_RADIUS * 2.0
 
 class Vector2D
@@ -130,18 +130,18 @@ VERTICAL   = Vector2D.new(0.0, GOOD_VOXEL_SIZE)
 class Node(K, V)
   getter :key
   property :value, :left, :right, :parent, :color
-  
-  @left   : Node(K, V)?
-  @right  : Node(K, V)?
+
+  @left : Node(K, V)?
+  @right : Node(K, V)?
   @parent : Node(K, V)?
 
   def initialize(key : K, value : V)
-    @key    = key
-    @value  = value
-    @left   = nil
-    @right  = nil
+    @key = key
+    @value = value
+    @left = nil
+    @right = nil
     @parent = nil
-    @color  = :red
+    @color = :red
   end
 
   def successor
@@ -163,7 +163,7 @@ class RbtEntry(K, V)
   getter :key, :value
 
   def initialize(key : K, value : V)
-    @key   = key
+    @key = key
     @value = value
   end
 end
@@ -173,8 +173,8 @@ class InsertResult(K, V)
 
   def initialize(is_new_entry : Bool, new_node : Node(K, V)?, old_value : V?)
     @is_new_entry = is_new_entry
-    @new_node     = new_node
-    @old_value    = old_value
+    @new_node = new_node
+    @old_value = old_value
   end
 end
 
@@ -226,11 +226,11 @@ class RedBlackTree(K, V)
         # Same as "then" clause with "right" and "left" exchanged.
         y = x.parent.not_nil!.parent.not_nil!.left
         if y && y.color == :red
-           # Case 1
-           x.parent.not_nil!.color = :black
-           y.color = :black
-           x.parent.not_nil!.parent.not_nil!.color = :red
-           x = x.parent.not_nil!.parent
+          # Case 1
+          x.parent.not_nil!.color = :black
+          y.color = :black
+          x.parent.not_nil!.parent.not_nil!.color = :red
+          x = x.parent.not_nil!.parent
         else
           if x == x.parent.not_nil!.left
             # Case 2
@@ -295,9 +295,9 @@ class RedBlackTree(K, V)
       end
 
       y.parent = z.parent
-      y.color  = z.color
-      y.left   = z.left
-      y.right  = z.right
+      y.color = z.color
+      y.left = z.left
+      y.right = z.right
 
       if z.left
         z.left.not_nil!.parent = y
@@ -329,7 +329,7 @@ class RedBlackTree(K, V)
     node.value
   end
 
-  def for_each ## &block
+  def for_each(&) # # &block
     unless @root
       return
     end
@@ -414,7 +414,7 @@ class RedBlackTree(K, V)
     end
 
     # Put x on y's left.
-    y.left   = x
+    y.left = x
     x.parent = y
 
     y
@@ -432,7 +432,7 @@ class RedBlackTree(K, V)
     # Link y's parent to x.
     x.parent = y.parent
     unless y.parent
-      @root = x;
+      @root = x
     else
       if y == y.parent.not_nil!.left
         y.parent.not_nil!.left = x
@@ -547,7 +547,7 @@ class Collision
   def initialize(aircraft_a : CallSign, aircraft_b : CallSign, position : Vector3D)
     @aircraft_a = aircraft_a
     @aircraft_b = aircraft_b
-    @position  = position
+    @position = position
   end
 end
 
@@ -558,7 +558,7 @@ class CollisionDetector
 
   def handle_new_frame(frame)
     motions = Vector(Motion?).new
-    seen    = RedBlackTree(CallSign, Bool).new
+    seen = RedBlackTree(CallSign, Bool).new
 
     frame.each { |aircraft|
       old_position = @state.put(aircraft.callsign, aircraft.position)
@@ -594,7 +594,9 @@ class CollisionDetector
           if collision
             collisions.append(Collision.new(motion1.callsign, motion2.callsign, collision))
           end
-    } } }
+        }
+      }
+    }
 
     collisions
   end
@@ -608,10 +610,10 @@ class CollisionDetector
     end
 
     init = motion.pos_one
-    fin  = motion.pos_two
+    fin = motion.pos_two
 
     v_s = GOOD_VOXEL_SIZE
-    r   = PROXIMITY_RADIUS / 2.0
+    r = PROXIMITY_RADIUS / 2.0
 
     v_x = voxel.x
     x0 = init.x
@@ -621,7 +623,7 @@ class CollisionDetector
     y0 = init.y
     yv = fin.y - init.y
 
-    low_x  = (v_x - r - x0) / xv
+    low_x = (v_x - r - x0) / xv
     high_x = (v_x + v_s + r - x0) / xv
 
     if xv < 0.0
@@ -630,7 +632,7 @@ class CollisionDetector
       high_x = tmp
     end
 
-    low_y  = (v_y - r - y0) / yv
+    low_y = (v_y - r - y0) / yv
     high_y = (v_y + v_s + r - y0) / yv
 
     if yv < 0.0
@@ -639,18 +641,17 @@ class CollisionDetector
       high_y = tmp
     end
 
-    (((xv == 0.0 && v_x <= x0 + r && x0 - r <= v_x + v_s) ||  # no motion in x
-     (low_x <= 1.0 && 1.0 <= high_x) || (low_x <= 0.0 && 0.0 <= high_x) ||
+    (((xv == 0.0 && v_x <= x0 + r && x0 - r <= v_x + v_s) || # no motion in x
+      (low_x <= 1.0 && 1.0 <= high_x) || (low_x <= 0.0 && 0.0 <= high_x) ||
       (0.0 <= low_x && high_x <= 1.0)) &&
-    ((yv == 0.0 && v_y <= y0 + r && y0 - r <= v_y + v_s) ||  # no motion in y
-     ((low_y <= 1.0 && 1.0 <= high_y) || (low_y <= 0.0 && 0.0 <= high_y) ||
-      (0.0 <= low_y && high_y <= 1.0))) &&
-    (xv == 0.0 || yv == 0.0 || # no motion in x or y or both
-     (low_y <= high_x && high_x <= high_y) ||
-     (low_y <= low_x && low_x <= high_y) ||
-     (low_x <= low_y && high_y <= high_x)))
+      ((yv == 0.0 && v_y <= y0 + r && y0 - r <= v_y + v_s) || # no motion in y
+        ((low_y <= 1.0 && 1.0 <= high_y) || (low_y <= 0.0 && 0.0 <= high_y) ||
+          (0.0 <= low_y && high_y <= 1.0))) &&
+      (xv == 0.0 || yv == 0.0 || # no motion in x or y or both
+        (low_y <= high_x && high_x <= high_y) ||
+        (low_y <= low_x && low_x <= high_y) ||
+        (low_x <= low_y && high_y <= high_x)))
   end
-
 
   def put_into_map(voxel_map, voxel, motion)
     array = voxel_map.get(voxel)
@@ -673,13 +674,13 @@ class CollisionDetector
     put_into_map(voxel_map, next_voxel, motion)
 
     recurse(voxel_map, seen, next_voxel.minus(HORIZONTAL), motion)
-    recurse(voxel_map, seen, next_voxel.plus(HORIZONTAL),  motion)
-    recurse(voxel_map, seen, next_voxel.minus(VERTICAL),   motion)
-    recurse(voxel_map, seen, next_voxel.plus(VERTICAL),    motion)
+    recurse(voxel_map, seen, next_voxel.plus(HORIZONTAL), motion)
+    recurse(voxel_map, seen, next_voxel.minus(VERTICAL), motion)
+    recurse(voxel_map, seen, next_voxel.plus(VERTICAL), motion)
     recurse(voxel_map, seen, next_voxel.minus(HORIZONTAL).minus(VERTICAL), motion)
-    recurse(voxel_map, seen, next_voxel.minus(HORIZONTAL).plus(VERTICAL),  motion)
-    recurse(voxel_map, seen, next_voxel.plus(HORIZONTAL).minus(VERTICAL),  motion)
-    recurse(voxel_map, seen, next_voxel.plus(HORIZONTAL).plus(VERTICAL),   motion)
+    recurse(voxel_map, seen, next_voxel.minus(HORIZONTAL).plus(VERTICAL), motion)
+    recurse(voxel_map, seen, next_voxel.plus(HORIZONTAL).minus(VERTICAL), motion)
+    recurse(voxel_map, seen, next_voxel.plus(HORIZONTAL).plus(VERTICAL), motion)
   end
 
   def reduce_collision_set(motions)
@@ -790,16 +791,16 @@ class Motion
       v1 = (-b - Math.sqrt(discr)) / (2.0 * a)
       v2 = (-b + Math.sqrt(discr)) / (2.0 * a)
 
-      if v1 <= v2 && ((v1  <= 1.0 && 1.0 <= v2) ||
-          (v1  <= 0.0 && 0.0 <= v2) ||
-          (0.0 <= v1  && v2  <= 1.0))
+      if v1 <= v2 && ((v1 <= 1.0 && 1.0 <= v2) ||
+         (v1 <= 0.0 && 0.0 <= v2) ||
+         (0.0 <= v1 && v2 <= 1.0))
         # Pick a good "time" at which to report the collision.
         if v1 <= 0.0
-            # The collision started before this frame. Report it at the start of the frame.
-            v = 0.0
+          # The collision started before this frame. Report it at the start of the frame.
+          v = 0.0
         else
-            # The collision started during this frame. Report it at that moment.
-            v = v1
+          # The collision started during this frame. Report it at that moment.
+          v = v1
         end
 
         result1 = init1.plus(vec1.times(v))
@@ -868,8 +869,8 @@ end
 class CD < Benchmark
   def benchmark(num_aircrafts)
     num_frames = 200
-    simulator  = Simulator.new(num_aircrafts)
-    detector   = CollisionDetector.new
+    simulator = Simulator.new(num_aircrafts)
+    detector = CollisionDetector.new
 
     actual_collisions = 0
 
@@ -887,16 +888,30 @@ class CD < Benchmark
   end
 
   def verify_result(actual_collisions, num_aircrafts)
-    if num_aircrafts == 1000; return actual_collisions == 14484 end
-    if num_aircrafts ==  500; return actual_collisions == 14484 end
-    if num_aircrafts ==  250; return actual_collisions == 10830 end
-    if num_aircrafts ==  200; return actual_collisions ==  8655 end
-    if num_aircrafts ==  100; return actual_collisions ==  4305 end
-    if num_aircrafts ==   10; return actual_collisions ==   390 end
-    if num_aircrafts ==    2; return actual_collisions ==    42 end
+    if num_aircrafts == 1000
+      return actual_collisions == 14484
+    end
+    if num_aircrafts == 500
+      return actual_collisions == 14484
+    end
+    if num_aircrafts == 250
+      return actual_collisions == 10830
+    end
+    if num_aircrafts == 200
+      return actual_collisions == 8655
+    end
+    if num_aircrafts == 100
+      return actual_collisions == 4305
+    end
+    if num_aircrafts == 10
+      return actual_collisions == 390
+    end
+    if num_aircrafts == 2
+      return actual_collisions == 42
+    end
 
-    puts ("No verification result for " + num_aircrafts.to_s + " found")
-    puts ("Result is: " + actual_collisions.to_s)
+    puts("No verification result for " + num_aircrafts.to_s + " found")
+    puts("Result is: " + actual_collisions.to_s)
     false
   end
 end

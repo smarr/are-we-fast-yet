@@ -31,7 +31,6 @@
 require "./benchmark"
 require "./som"
 
-
 class DeltaBlue < Benchmark
   def inner_benchmark_loop(inner_iterations)
     Planner.chain_test(inner_iterations)
@@ -64,14 +63,14 @@ abstract class AbstractConstraint
   end
 
   def inputs_known(mark)
-    !inputs_has_one { | v | !(v.mark == mark || v.stay || !v.determined_by) }
+    !inputs_has_one { |v| !(v.mark == mark || v.stay || !v.determined_by) }
   end
 
   def satisfy(mark, planner)
     choose_method(mark)
 
     if is_satisfied
-      inputs_do { | i | i.mark = mark }
+      inputs_do { |i| i.mark = mark }
 
       outx = output
       overridden = outx.determined_by
@@ -113,7 +112,7 @@ class Plan < Vector(AbstractConstraint?)
   end
 
   def execute
-    each { | c | c.execute }
+    each { |c| c.execute }
   end
 end
 
@@ -142,7 +141,7 @@ class Planner
   def extract_plan_from_constraints(constraints)
     sources = Vector(AbstractConstraint?).new
 
-    constraints.each { | c |
+    constraints.each { |c|
       if c.is_input && c.is_satisfied
         sources.append(c)
       end
@@ -183,7 +182,7 @@ class Planner
   def add_constraints_consuming_to(v : Variable, coll)
     determining_c = v.determined_by
 
-    v.constraints.each { | c |
+    v.constraints.each { |c|
       if (!(c == determining_c)) && c.is_satisfied # Ruby uses .equal?
         coll.append(c)
       end
@@ -215,9 +214,9 @@ class Planner
     edit_constraint.destroy_constraint(self)
   end
 
-  def constraints_consuming(v : Variable) # &block
+  def constraints_consuming(v : Variable, &) # &block
     determining_c = v.determined_by
-    v.constraints.each { | c |
+    v.constraints.each { |c|
       if c != determining_c && c.is_satisfied
         yield c
       end
@@ -240,13 +239,13 @@ class Planner
     until todo.empty?
       v = todo.remove_first.not_nil!
 
-      v.constraints.each { | c |
+      v.constraints.each { |c|
         unless c.is_satisfied
           unsatisfied.append(c)
         end
       }
 
-      constraints_consuming(v) { | c |
+      constraints_consuming(v) { |c|
         c.recalculate
         todo.append(c.output)
       }
@@ -257,7 +256,6 @@ class Planner
   end
 
   def self.chain_test(n)
-
     # This is the standard DeltaBlue benchmark. A long chain of equality
     # constraints is constructed with a stay constraint on one end. An
     # edit constraint is then added to the opposite end and the time is
@@ -274,7 +272,7 @@ class Planner
     vars = Array(Variable).new(n + 1) { |i| Variable.new }
 
     # thread a chain of equality constraints through the variables
-    (0..(n - 1)).each { | i |
+    (0..(n - 1)).each { |i|
       v1 = vars[i]
       v2 = vars[i + 1]
 
@@ -285,7 +283,7 @@ class Planner
     edit = EditConstraint.new(vars.first, SYM_PREFERRED, planner)
     plan = planner.extract_plan_from_constraints([edit])
 
-    (1..100).each { | v |
+    (1..100).each { |v|
       vars.first.value = v
       plan.execute
 
@@ -304,14 +302,14 @@ class Planner
     # mapping and to change the scale and offset factors.
 
     planner = Planner.new
-    dests   = Vector(Variable?).new
-    scale   = Variable.value(10)
-    offset  = Variable.value(1000)
+    dests = Vector(Variable?).new
+    scale = Variable.value(10)
+    offset = Variable.value(1000)
 
     src = nil
     dst = nil
 
-    (1..n).each { | i |
+    (1..n).each { |i|
       src = Variable.value(i)
       dst = Variable.value(i)
       dests.append(dst)
@@ -320,20 +318,24 @@ class Planner
     }
 
     planner.change_var(src.not_nil!, 17)
-    if dst.not_nil!.value != 1170; raise "Projection 1 failed" end
+    if dst.not_nil!.value != 1170
+      raise "Projection 1 failed"
+    end
 
     planner.change_var(dst.not_nil!, 1050)
-    if src.not_nil!.value != 5; raise "Projection 2 failed" end
+    if src.not_nil!.value != 5
+      raise "Projection 2 failed"
+    end
 
     planner.change_var(scale, 5)
-    (0..(n - 2)).each { | i |
+    (0..(n - 2)).each { |i|
       if dests.at(i).not_nil!.value != ((i + 1) * 5 + 1000)
         raise "Projection 3 failed"
       end
     }
 
     planner.change_var(offset, 2000)
-    (0..(n - 2)).each { | i |
+    (0..(n - 2)).each { |i|
       if dests.at(i).not_nil!.value != ((i + 1) * 5 + 2000)
         raise "Projection 4 failed"
       end
@@ -364,7 +366,7 @@ class Strength
   @arithmetic_value : Int32
 
   def initialize(strength_sym : Sym)
-    @symbolic_value   = strength_sym
+    @symbolic_value = strength_sym
     @arithmetic_value = STRENGTH_TABLE.at(strength_sym).not_nil!
   end
 
@@ -399,19 +401,19 @@ class Strength
   def self.create_strength_table
     table = IdentityDictionary(Sym, Int32).new
     table.at_put(SYM_ABSOLUTE_STRONGEST, -10000)
-    table.at_put(SYM_REQUIRED,             -800)
-    table.at_put(SYM_STRONG_PREFERRED,     -600)
-    table.at_put(SYM_PREFERRED,            -400)
-    table.at_put(SYM_STRONG_DEFAULT,       -200)
-    table.at_put(SYM_DEFAULT,                 0)
-    table.at_put(SYM_WEAK_DEFAULT,          500)
-    table.at_put(SYM_ABSOLUTE_WEAKEST,    10000)
+    table.at_put(SYM_REQUIRED, -800)
+    table.at_put(SYM_STRONG_PREFERRED, -600)
+    table.at_put(SYM_PREFERRED, -400)
+    table.at_put(SYM_STRONG_DEFAULT, -200)
+    table.at_put(SYM_DEFAULT, 0)
+    table.at_put(SYM_WEAK_DEFAULT, 500)
+    table.at_put(SYM_ABSOLUTE_WEAKEST, 10000)
     table
   end
 
   def self.create_strength_constants
     constants = IdentityDictionary(Sym, Strength).new
-    STRENGTH_TABLE.keys.each { | strength_sym |
+    STRENGTH_TABLE.keys.each { |strength_sym|
       constants.at_put(strength_sym, self.new(strength_sym))
     }
     constants
@@ -517,10 +519,10 @@ abstract class BinaryConstraint < AbstractConstraint
 
   def recalculate
     if @direction == :forward
-      ihn  = @v1
+      ihn = @v1
       outx = @v2
     else
-      ihn  = @v2
+      ihn = @v2
       outx = @v1
     end
 
@@ -538,7 +540,7 @@ abstract class UnaryConstraint < AbstractConstraint
 
   def initialize(v : Variable, strength : Sym, planner : Planner)
     super(strength)
-    @output    = v
+    @output = v
     @satisfied = false
     add_constraint(planner)
   end
@@ -577,7 +579,7 @@ abstract class UnaryConstraint < AbstractConstraint
 
   def recalculate
     @output.walk_strength = @strength
-    @output.stay          = !is_input
+    @output.stay = !is_input
 
     if @output.stay
       execute
@@ -613,7 +615,7 @@ end
 class ScaleConstraint < BinaryConstraint
   def initialize(src : Variable, scale : Variable, offset : Variable, dest : Variable, strength : Sym, planner : Planner)
     super(src, dest, strength, planner)
-    @scale  = scale
+    @scale = scale
     @offset = offset
     add_constraint(planner)
   end
@@ -668,11 +670,11 @@ class ScaleConstraint < BinaryConstraint
 
   def recalculate
     if @direction == :forward
-      ihn  = @v1
+      ihn = @v1
       outx = @v2
     else
       outx = @v2
-      ihn  = @v1
+      ihn = @v1
     end
     outx.walk_strength = @strength.weakest(ihn.walk_strength)
     outx.stay = (ihn.stay && @scale.stay && @offset.stay)
@@ -701,12 +703,12 @@ class Variable
   @walk_strength : Strength
 
   def initialize
-    @value         = 0
-    @constraints   = Vector(AbstractConstraint?).new(2)
+    @value = 0
+    @constraints = Vector(AbstractConstraint?).new(2)
     @determined_by = nil
     @walk_strength = ABSOLUTE_WEAKEST
-    @stay          = true
-    @mark          = 0
+    @stay = true
+    @mark = 0
   end
 
   def add_constraint(constraint)

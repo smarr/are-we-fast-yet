@@ -26,18 +26,16 @@ require "./som"
 class TowersDisk
   property :next
   property :size
-  
+
   @next : TowersDisk?
 
   def initialize(size : Int32)
     @size = size
     @next = nil
   end
-
 end
 
 class Towers < Benchmark
-
   def initialize
     @piles = nil
     @moves_done = 0
@@ -70,7 +68,7 @@ class Towers < Benchmark
     unless top
       raise "Attempting to remove a disk from an empty pile"
     end
-    
+
     @piles.not_nil![pile] = top.next
     top.next = nil
     top
@@ -82,7 +80,7 @@ class Towers < Benchmark
   end
 
   def build_tower_at(pile, disks)
-    disks.downto(0) { | i |
+    disks.downto(0) { |i|
       push_disk(TowersDisk.new(i), pile)
     }
   end

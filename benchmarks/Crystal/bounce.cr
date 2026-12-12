@@ -27,11 +27,11 @@ class Bounce < Benchmark
   def benchmark
     random = SomRandom.new
     ball_count = 100
-    bounces    = 0
-    balls      = Array.new(ball_count) { Ball.new(random) }
+    bounces = 0
+    balls = Array.new(ball_count) { Ball.new(random) }
 
     50.times {
-      balls.each { | ball |
+      balls.each { |ball|
         if ball.bounce
           bounces += 1
         end
@@ -50,7 +50,7 @@ class Ball
   @y : Int32
   @x_vel : Int32
   @y_vel : Int32
-  
+
   def initialize(random)
     @x = random.next % 500
     @y = random.next % 500
@@ -71,7 +71,7 @@ class Ball
     end
 
     if @x < 0
-      @x = 0;       @x_vel = @x_vel.abs;  bounced = true
+      @x = 0; @x_vel = @x_vel.abs; bounced = true
     end
 
     if @y > y_limit
@@ -79,7 +79,7 @@ class Ball
     end
 
     if @y < 0
-      @y = 0;       @y_vel = @y_vel.abs;  bounced = true
+      @y = 0; @y_vel = @y_vel.abs; bounced = true
     end
     bounced
   end
