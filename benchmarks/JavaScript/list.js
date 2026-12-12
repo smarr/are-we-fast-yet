@@ -72,7 +72,9 @@ class List extends Benchmark {
     let yTail = y;
 
     while (yTail !== null) {
-      if (xTail === null) { return true; }
+      if (xTail === null) {
+        return true;
+      }
       xTail = xTail.next;
       yTail = yTail.next;
     }

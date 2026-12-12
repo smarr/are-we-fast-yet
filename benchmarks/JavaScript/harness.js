@@ -36,12 +36,20 @@ function processArguments(args) {
 }
 
 function printUsage() {
-  process.stdout.write('harness.js [benchmark] [num-iterations [inner-iter]]\n');
+  process.stdout.write(
+    'harness.js [benchmark] [num-iterations [inner-iter]]\n'
+  );
   process.stdout.write('\n');
   process.stdout.write('  benchmark      - benchmark class name\n');
-  process.stdout.write('  num-iterations - number of times to execute benchmark, default: 1\n');
-  process.stdout.write('  inner-iter     - number of times the benchmark is executed in an inner loop,\n');
-  process.stdout.write('                   which is measured in total, default: 1\n');
+  process.stdout.write(
+    '  num-iterations - number of times to execute benchmark, default: 1\n'
+  );
+  process.stdout.write(
+    '  inner-iter     - number of times the benchmark is executed in an inner loop,\n'
+  );
+  process.stdout.write(
+    '                   which is measured in total, default: 1\n'
+  );
 }
 
 if (process.argv.length < 3) {

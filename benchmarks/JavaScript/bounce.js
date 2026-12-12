@@ -40,19 +40,27 @@ class Ball {
     this.y += this.yVel;
 
     if (this.x > xLimit) {
-      this.x = xLimit; this.xVel = -Math.abs(this.xVel); bounced = true;
+      this.x = xLimit;
+      this.xVel = -Math.abs(this.xVel);
+      bounced = true;
     }
 
     if (this.x < 0) {
-      this.x = 0; this.xVel = Math.abs(this.xVel); bounced = true;
+      this.x = 0;
+      this.xVel = Math.abs(this.xVel);
+      bounced = true;
     }
 
     if (this.y > yLimit) {
-      this.y = yLimit; this.yVel = -Math.abs(this.yVel); bounced = true;
+      this.y = yLimit;
+      this.yVel = -Math.abs(this.yVel);
+      bounced = true;
     }
 
     if (this.y < 0) {
-      this.y = 0; this.yVel = Math.abs(this.yVel); bounced = true;
+      this.y = 0;
+      this.yVel = Math.abs(this.yVel);
+      bounced = true;
     }
 
     return bounced;

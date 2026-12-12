@@ -118,7 +118,9 @@ class AbstractConstraint {
   }
 
   inputsKnown(mark) {
-    return !this.inputsHasOne((v) => !(v.mark === mark || v.stay || v.determinedBy === null));
+    return !this.inputsHasOne(
+      (v) => !(v.mark === mark || v.stay || v.determinedBy === null)
+    );
   }
 
   satisfy(mark, planner) {
@@ -128,7 +130,9 @@ class AbstractConstraint {
     if (this.isSatisfied()) {
       // constraint can be satisfied
       // mark inputs to allow cycle detection in addPropagate
-      this.inputsDo((i) => { i.mark = mark; });
+      this.inputsDo((i) => {
+        i.mark = mark;
+      });
 
       const out = this.getOutput();
       overridden = out.determinedBy;
@@ -181,7 +185,10 @@ class BinaryConstraint extends AbstractConstraint {
 
   chooseMethod(mark) {
     if (this.v1.mark === mark) {
-      if (this.v2.mark !== mark && this.strength.stronger(this.v2.walkStrength)) {
+      if (
+        this.v2.mark !== mark &&
+        this.strength.stronger(this.v2.walkStrength)
+      ) {
         this.direction = 'forward';
         return this.direction;
       }
@@ -190,7 +197,10 @@ class BinaryConstraint extends AbstractConstraint {
     }
 
     if (this.v2.mark === mark) {
-      if (this.v1.mark !== mark && this.strength.stronger(this.v1.walkStrength)) {
+      if (
+        this.v1.mark !== mark &&
+        this.strength.stronger(this.v1.walkStrength)
+      ) {
         this.direction = 'backward';
         return this.direction;
       }
@@ -243,9 +253,11 @@ class BinaryConstraint extends AbstractConstraint {
     let out;
 
     if (this.direction === 'forward') {
-      ihn = this.v1; out = this.v2;
+      ihn = this.v1;
+      out = this.v2;
     } else {
-      ihn = this.v2; out = this.v1;
+      ihn = this.v2;
+      out = this.v1;
     }
 
     out.walkStrength = this.strength.weakest(ihn.walkStrength);
@@ -282,8 +294,9 @@ class UnaryConstraint extends AbstractConstraint {
   }
 
   chooseMethod(mark) {
-    this.satisfied = this.output.mark !== mark
-      && this.strength.stronger(this.output.walkStrength);
+    this.satisfied =
+      this.output.mark !== mark &&
+      this.strength.stronger(this.output.walkStrength);
     return null;
   }
 
@@ -355,10 +368,18 @@ class ScaleConstraint extends BinaryConstraint {
   }
 
   removeFromGraph() {
-    if (this.v1 !== null) { this.v1.removeConstraint(this); }
-    if (this.v2 !== null) { this.v2.removeConstraint(this); }
-    if (this.scale !== null) { this.scale.removeConstraint(this); }
-    if (this.offset !== null) { this.offset.removeConstraint(this); }
+    if (this.v1 !== null) {
+      this.v1.removeConstraint(this);
+    }
+    if (this.v2 !== null) {
+      this.v2.removeConstraint(this);
+    }
+    if (this.scale !== null) {
+      this.scale.removeConstraint(this);
+    }
+    if (this.offset !== null) {
+      this.offset.removeConstraint(this);
+    }
     this.direction = null;
   }
 
@@ -387,9 +408,11 @@ class ScaleConstraint extends BinaryConstraint {
     let out;
 
     if (this.direction === 'forward') {
-      ihn = this.v1; out = this.v2;
+      ihn = this.v1;
+      out = this.v2;
     } else {
-      out = this.v1; ihn = this.v2;
+      out = this.v1;
+      ihn = this.v2;
     }
 
     out.walkStrength = this.strength.weakest(ihn.walkStrength);
@@ -561,7 +584,9 @@ class Planner {
       const v = todo.removeFirst();
 
       v.constraints.forEach((c) => {
-        if (!c.isSatisfied()) { unsatisfied.append(c); }
+        if (!c.isSatisfied()) {
+          unsatisfied.append(c);
+        }
       });
 
       this.constraintsConsuming(v, (c) => {

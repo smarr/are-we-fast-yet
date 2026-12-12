@@ -50,17 +50,29 @@ class TaskState extends RBObject {
     this.taskHolding_ = false;
   }
 
-  isPacketPending() { return this.packetPending_; }
+  isPacketPending() {
+    return this.packetPending_;
+  }
 
-  isTaskHolding() { return this.taskHolding_; }
+  isTaskHolding() {
+    return this.taskHolding_;
+  }
 
-  isTaskWaiting() { return this.taskWaiting_; }
+  isTaskWaiting() {
+    return this.taskWaiting_;
+  }
 
-  setTaskHolding(b) { this.taskHolding_ = b; }
+  setTaskHolding(b) {
+    this.taskHolding_ = b;
+  }
 
-  setTaskWaiting(b) { this.taskWaiting_ = b; }
+  setTaskWaiting(b) {
+    this.taskWaiting_ = b;
+  }
 
-  setPacketPending(b) { this.packetPending_ = b; }
+  setPacketPending(b) {
+    this.packetPending_ = b;
+  }
 
   packetPending() {
     this.packetPending_ = true;
@@ -156,7 +168,15 @@ class Packet extends RBObject {
 }
 
 class TaskControlBlock extends TaskState {
-  constructor(link, identity, priority, initialWorkQueue, initialState, privateData, fn) {
+  constructor(
+    link,
+    identity,
+    priority,
+    initialWorkQueue,
+    initialState,
+    privateData,
+    fn
+  ) {
     super();
     this.link = link;
     this.identity = identity;
@@ -173,7 +193,9 @@ class TaskControlBlock extends TaskState {
     if (NO_WORK === this.input) {
       this.input = packet;
       this.setPacketPending(true);
-      if (this.priority > oldTask.priority) { return this; }
+      if (this.priority > oldTask.priority) {
+        return this;
+      }
     } else {
       this.input = this.append(packet, this.input);
     }
@@ -225,71 +247,92 @@ class Scheduler extends RBObject {
   createDevice(identity, priority, workPacket, state) {
     const data = new DeviceTaskDataRecord();
 
-    this.createTask(identity, priority, workPacket, state, data, (workArg, wordArg) => {
-      const dataRecord = wordArg;
-      let functionWork = workArg;
-      if (NO_WORK === functionWork) {
-        if (NO_WORK === (functionWork = dataRecord.pending)) {
-          return this.markWaiting();
+    this.createTask(
+      identity,
+      priority,
+      workPacket,
+      state,
+      data,
+      (workArg, wordArg) => {
+        const dataRecord = wordArg;
+        let functionWork = workArg;
+        if (NO_WORK === functionWork) {
+          if (NO_WORK === (functionWork = dataRecord.pending)) {
+            return this.markWaiting();
+          }
+          dataRecord.pending = NO_WORK;
+          return this.queuePacket(functionWork);
         }
-        dataRecord.pending = NO_WORK;
-        return this.queuePacket(functionWork);
+        dataRecord.pending = functionWork;
+        if (TRACING) {
+          this.trace(functionWork.datum);
+        }
+        return this.holdSelf();
       }
-      dataRecord.pending = functionWork;
-      if (TRACING) {
-        this.trace(functionWork.datum);
-      }
-      return this.holdSelf();
-    });
+    );
   }
 
   createHandler(identity, priority, workPacket, state) {
     const data = new HandlerTaskDataRecord();
-    this.createTask(identity, priority, workPacket, state, data, (work, word) => {
-      const dataRecord = word;
-      if (NO_WORK !== work) {
-        if (WORK_PACKET_KIND === work.kind) {
-          dataRecord.workInAdd(work);
-        } else {
-          dataRecord.deviceInAdd(work);
+    this.createTask(
+      identity,
+      priority,
+      workPacket,
+      state,
+      data,
+      (work, word) => {
+        const dataRecord = word;
+        if (NO_WORK !== work) {
+          if (WORK_PACKET_KIND === work.kind) {
+            dataRecord.workInAdd(work);
+          } else {
+            dataRecord.deviceInAdd(work);
+          }
         }
-      }
 
-      let workPacket_;
-      if (NO_WORK === (workPacket_ = dataRecord.workIn)) {
-        return this.markWaiting();
+        let workPacket_;
+        if (NO_WORK === (workPacket_ = dataRecord.workIn)) {
+          return this.markWaiting();
+        }
+        const count = workPacket_.datum;
+        if (count >= DATA_SIZE) {
+          dataRecord.workIn = workPacket_.link;
+          return this.queuePacket(workPacket_);
+        }
+        let devicePacket;
+        if (NO_WORK === (devicePacket = dataRecord.deviceIn)) {
+          return this.markWaiting();
+        }
+        dataRecord.deviceIn = devicePacket.link;
+        devicePacket.datum = workPacket_.data[count];
+        workPacket_.datum = count + 1;
+        return this.queuePacket(devicePacket);
       }
-      const count = workPacket_.datum;
-      if (count >= DATA_SIZE) {
-        dataRecord.workIn = workPacket_.link;
-        return this.queuePacket(workPacket_);
-      }
-      let devicePacket;
-      if (NO_WORK === (devicePacket = dataRecord.deviceIn)) {
-        return this.markWaiting();
-      }
-      dataRecord.deviceIn = devicePacket.link;
-      devicePacket.datum = workPacket_.data[count];
-      workPacket_.datum = count + 1;
-      return this.queuePacket(devicePacket);
-    });
+    );
   }
 
   createIdler(identity, priority, work, state) {
     const data = new IdleTaskDataRecord();
-    this.createTask(identity, priority, work, state, data, (workArg, wordArg) => {
-      const dataRecord = wordArg;
-      dataRecord.count -= 1;
-      if (0 === dataRecord.count) {
-        return this.holdSelf();
+    this.createTask(
+      identity,
+      priority,
+      work,
+      state,
+      data,
+      (workArg, wordArg) => {
+        const dataRecord = wordArg;
+        dataRecord.count -= 1;
+        if (0 === dataRecord.count) {
+          return this.holdSelf();
+        }
+        if (0 === (dataRecord.control & 1)) {
+          dataRecord.control /= 2;
+          return this.release(DEVICE_A);
+        }
+        dataRecord.control = (dataRecord.control / 2) ^ 53256;
+        return this.release(DEVICE_B);
       }
-      if (0 === (dataRecord.control & 1)) {
-        dataRecord.control /= 2;
-        return this.release(DEVICE_A);
-      }
-      dataRecord.control = (dataRecord.control / 2) ^ 53256;
-      return this.release(DEVICE_B);
-    });
+    );
   }
 
   createPacket(link, identity, kind) {
@@ -325,12 +368,15 @@ class Scheduler extends RBObject {
           return this.markWaiting();
         }
 
-        data.destination = (HANDLER_A === data.destination) ? HANDLER_B : HANDLER_A;
+        data.destination =
+          HANDLER_A === data.destination ? HANDLER_B : HANDLER_A;
         work.identity = data.destination;
         work.datum = 0;
         for (let i = 0; i < DATA_SIZE; i += 1) {
           data.count += 1;
-          if (data.count > 26) { data.count = 1; }
+          if (data.count > 26) {
+            data.count = 1;
+          }
           work.data[i] = 65 + data.count - 1;
         }
         return this.queuePacket(work);
@@ -350,12 +396,22 @@ class Scheduler extends RBObject {
     workQ = this.createPacket(workQ, DEVICE_A, DEVICE_PACKET_KIND);
     workQ = this.createPacket(workQ, DEVICE_A, DEVICE_PACKET_KIND);
 
-    this.createHandler(HANDLER_A, 2000, workQ, TaskState.createWaitingWithPacket());
+    this.createHandler(
+      HANDLER_A,
+      2000,
+      workQ,
+      TaskState.createWaitingWithPacket()
+    );
     workQ = this.createPacket(NO_WORK, DEVICE_B, DEVICE_PACKET_KIND);
     workQ = this.createPacket(workQ, DEVICE_B, DEVICE_PACKET_KIND);
     workQ = this.createPacket(workQ, DEVICE_B, DEVICE_PACKET_KIND);
 
-    this.createHandler(HANDLER_B, 3000, workQ, TaskState.createWaitingWithPacket());
+    this.createHandler(
+      HANDLER_B,
+      3000,
+      workQ,
+      TaskState.createWaitingWithPacket()
+    );
     this.createDevice(DEVICE_A, 4000, NO_WORK, TaskState.createWaiting());
     this.createDevice(DEVICE_B, 5000, NO_WORK, TaskState.createWaiting());
 
@@ -366,7 +422,9 @@ class Scheduler extends RBObject {
 
   findTask(identity) {
     const t = this.taskTable[identity];
-    if (NO_TASK === t) { throw new Error('findTask failed'); }
+    if (NO_TASK === t) {
+      throw new Error('findTask failed');
+    }
     return t;
   }
 
@@ -378,7 +436,9 @@ class Scheduler extends RBObject {
 
   queuePacket(packet) {
     const t = this.findTask(packet.identity);
-    if (NO_TASK === t) { return NO_TASK; }
+    if (NO_TASK === t) {
+      return NO_TASK;
+    }
 
     this.queuePacketCount += 1;
 
@@ -389,7 +449,9 @@ class Scheduler extends RBObject {
 
   release(identity) {
     const t = this.findTask(identity);
-    if (NO_TASK === t) { return NO_TASK; }
+    if (NO_TASK === t) {
+      return NO_TASK;
+    }
     t.setTaskHolding(false);
     if (t.priority > this.currentTask.priority) {
       return t;
@@ -418,7 +480,9 @@ class Scheduler extends RBObject {
         this.currentTask = this.currentTask.link;
       } else {
         this.currentTaskIdentity = this.currentTask.identity;
-        if (TRACING) { this.trace(this.currentTaskIdentity); }
+        if (TRACING) {
+          this.trace(this.currentTaskIdentity);
+        }
         this.currentTask = this.currentTask.runTask();
       }
     }
@@ -427,7 +491,7 @@ class Scheduler extends RBObject {
 
 class Richards extends Benchmark {
   benchmark() {
-    return (new Scheduler()).start();
+    return new Scheduler().start();
   }
 
   verifyResult(result) {

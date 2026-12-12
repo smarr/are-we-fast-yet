@@ -85,7 +85,7 @@ class Towers extends Benchmark {
     if (disks === 1) {
       this.moveTopDisk(fromPile, toPile);
     } else {
-      const otherPile = (3 - fromPile) - toPile;
+      const otherPile = 3 - fromPile - toPile;
       this.moveDisks(disks - 1, fromPile, otherPile);
       this.moveTopDisk(fromPile, toPile);
       this.moveDisks(disks - 1, otherPile, toPile);

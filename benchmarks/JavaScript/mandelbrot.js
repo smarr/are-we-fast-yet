@@ -46,21 +46,49 @@ const { Benchmark } = require('./benchmark');
 
 class Mandelbrot extends Benchmark {
   verifyResult(result, innerIterations) {
-    if (innerIterations === 1) { return result === 128; }
-    if (innerIterations === 30) { return result === 13243; }
-    if (innerIterations === 50) { return result === 37233; }
-    if (innerIterations === 80) { return result === 84972; }
-    if (innerIterations === 130) { return result === 232154; }
-    if (innerIterations === 220) { return result === 639352; }
-    if (innerIterations === 370) { return result === 1785368; }
-    if (innerIterations === 500) { return result === 3233055; }
-    if (innerIterations === 600) { return result === 4605659; }
-    if (innerIterations === 750) { return result === 7201862; }
-    if (innerIterations === 1000) { return result === 12761391; }
-    if (innerIterations === 1700) { return result === 36933170; }
-    if (innerIterations === 2800) { return result === 99817673; }
+    if (innerIterations === 1) {
+      return result === 128;
+    }
+    if (innerIterations === 30) {
+      return result === 13243;
+    }
+    if (innerIterations === 50) {
+      return result === 37233;
+    }
+    if (innerIterations === 80) {
+      return result === 84972;
+    }
+    if (innerIterations === 130) {
+      return result === 232154;
+    }
+    if (innerIterations === 220) {
+      return result === 639352;
+    }
+    if (innerIterations === 370) {
+      return result === 1785368;
+    }
+    if (innerIterations === 500) {
+      return result === 3233055;
+    }
+    if (innerIterations === 600) {
+      return result === 4605659;
+    }
+    if (innerIterations === 750) {
+      return result === 7201862;
+    }
+    if (innerIterations === 1000) {
+      return result === 12761391;
+    }
+    if (innerIterations === 1700) {
+      return result === 36933170;
+    }
+    if (innerIterations === 2800) {
+      return result === 99817673;
+    }
 
-    process.stdout.write(`No verification result for ${innerIterations} found\n`);
+    process.stdout.write(
+      `No verification result for ${innerIterations} found\n`
+    );
     process.stdout.write(`Result is: ${result}\n`);
     return false;
   }
@@ -73,14 +101,14 @@ class Mandelbrot extends Benchmark {
     let y = 0;
 
     while (y < size) {
-      const ci = ((2.0 * y) / size) - 1.0;
+      const ci = (2.0 * y) / size - 1.0;
       let x = 0;
 
       while (x < size) {
         let zrzr = 0.0;
         let zi = 0.0;
         let zizi = 0.0;
-        const cr = ((2.0 * x) / size) - 1.5;
+        const cr = (2.0 * x) / size - 1.5;
 
         let z = 0;
         let notDone = true;
@@ -110,7 +138,7 @@ class Mandelbrot extends Benchmark {
           byteAcc = 0;
           bitNum = 0;
         } else if (x === size - 1) {
-          byteAcc <<= (8 - bitNum);
+          byteAcc <<= 8 - bitNum;
           sum += byteAcc;
           byteAcc = 0;
           bitNum = 0;

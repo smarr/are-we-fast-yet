@@ -15,9 +15,7 @@
 //          limitations under the License.
 
 const { Benchmark } = require('./benchmark');
-const {
-  Vector, Set, IdentitySet, IdentityDictionary
-} = require('./som');
+const { Vector, Set, IdentitySet, IdentityDictionary } = require('./som');
 
 class BasicBlock {
   constructor(name) {
@@ -205,10 +203,7 @@ class LoopStructureGraph {
       this.calculateNestingLevelRec(liter, depth + 1);
 
       loop.setNestingLevel(
-        Math.max(
-          loop.getNestingLevel(),
-          1 + liter.getNestingLevel()
-        )
+        Math.max(loop.getNestingLevel(), 1 + liter.getNestingLevel())
       );
     });
   }
@@ -278,7 +273,7 @@ class UnionFindNode {
 }
 
 const UNVISITED = 2147483647; // Marker for uninitialized nodes.
-const MAXNONBACKPREDS = (32 * 1024); // Safeguard against pathological algorithm behavior.
+const MAXNONBACKPREDS = 32 * 1024; // Safeguard against pathological algorithm behavior.
 
 class HavlakLoopFinder {
   constructor(cfg, lsg) {
@@ -333,9 +328,9 @@ class HavlakLoopFinder {
     //   - initialize all nodes as unvisited.
     //   - depth-first traversal and numbering.
     //   - unreached BB's are marked as dead.
-    this.cfg.getBasicBlocks().forEach(
-      (bb) => { this.number.atPut(bb, UNVISITED); }
-    );
+    this.cfg.getBasicBlocks().forEach((bb) => {
+      this.number.atPut(bb, UNVISITED);
+    });
 
     this.doDFS(this.cfg.getStartBasicBlock(), 0);
   }
@@ -464,8 +459,11 @@ class HavlakLoopFinder {
         // Collapse/Unionize nodes in a SCC to a single node
         // For every SCC found, create a loop descriptor and link it in.
         //
-        if ((nodePool.size() > 0) || (this.type[w] === 'BB_SELF')) {
-          const loop = this.lsg.createNewLoop(nodeW, this.type[w] !== 'BB_IRREDUCIBLE');
+        if (nodePool.size() > 0 || this.type[w] === 'BB_SELF') {
+          const loop = this.lsg.createNewLoop(
+            nodeW,
+            this.type[w] !== 'BB_IRREDUCIBLE'
+          );
           this.setLoopAttributes(w, nodePool, loop);
         }
       }
@@ -636,23 +634,27 @@ class LoopTesterApp {
 class Havlak extends Benchmark {
   innerBenchmarkLoop(innerIterations) {
     return this.verifyResult(
-      (new LoopTesterApp()).main(
-        innerIterations,
-        50,
-        10 /* was 100 */,
-        10,
-        5
-      ),
+      new LoopTesterApp().main(innerIterations, 50, 10 /* was 100 */, 10, 5),
       innerIterations
     );
   }
 
   verifyResult(result, innerIterations) {
-    if (innerIterations === 15000) { return result[0] === 46602 && result[1] === 5213; }
-    if (innerIterations === 1500) { return result[0] === 6102 && result[1] === 5213; }
-    if (innerIterations === 150) { return result[0] === 2052 && result[1] === 5213; }
-    if (innerIterations === 15) { return result[0] === 1647 && result[1] === 5213; }
-    if (innerIterations === 1) { return result[0] === 1605 && result[1] === 5213; }
+    if (innerIterations === 15000) {
+      return result[0] === 46602 && result[1] === 5213;
+    }
+    if (innerIterations === 1500) {
+      return result[0] === 6102 && result[1] === 5213;
+    }
+    if (innerIterations === 150) {
+      return result[0] === 2052 && result[1] === 5213;
+    }
+    if (innerIterations === 15) {
+      return result[0] === 1647 && result[1] === 5213;
+    }
+    if (innerIterations === 1) {
+      return result[0] === 1605 && result[1] === 5213;
+    }
 
     process.stdout.write(`No verification result for ${innerIterations} found`);
     process.stdout.write(`Result is: ${result[0]}, ${result[1]}`);
