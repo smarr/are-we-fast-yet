@@ -52,11 +52,15 @@ class Run {
   }
 
   reportBenchmark() {
-    process.stdout.write(`${this.name}: iterations=${this.numIterations} average: ${Math.round(this.total / this.numIterations)}us total: ${Math.round(this.total)}us\n\n`);
+    process.stdout.write(
+      `${this.name}: iterations=${this.numIterations} average: ${Math.round(this.total / this.numIterations)}us total: ${Math.round(this.total)}us\n\n`
+    );
   }
 
   printResult(runTime) {
-    process.stdout.write(`${this.name}: iterations=1 runtime: ${Math.round(runTime)}us\n`);
+    process.stdout.write(
+      `${this.name}: iterations=1 runtime: ${Math.round(runTime)}us\n`
+    );
   }
 
   measure(bench) {
