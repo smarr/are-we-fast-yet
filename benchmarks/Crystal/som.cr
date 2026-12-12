@@ -95,7 +95,7 @@ class Vector(T)
     @last_idx == @first_idx
   end
 
-  def each(&) # &block
+  def each(&)
     (@first_idx..(@last_idx - 1)).each { |i|
       yield @storage.not_nil![i].not_nil!
     }
@@ -183,15 +183,15 @@ class Vector(T)
     end
   end
 
-  def sort_range_no_block(i, j) # &block
+  def sort_range_no_block(i, j)
     default_sort(i, j)
   end
 
-  def sort_range(i, j, &block) # &block
+  def sort_range(i, j, &block)
     sort_range_inner(i, j, block)
   end
 
-  def sort_range_inner(i, j, block) # &block
+  def sort_range_inner(i, j, block)
     # Sort elements i through j of self to be non-descending according to sortBlock.
     # unless block_given?
     #  default_sort(i, j)
@@ -294,7 +294,7 @@ class SomSet(T)
     end
   end
 
-  def collect(&block : T -> U) # &block
+  def collect(&block : T -> U)
     coll = Vector(U?).new
     each { |e| coll.append(yield e) }
     coll
@@ -512,13 +512,13 @@ end
 
 class IdEntry(K, V) < Entry(K, V)
   def match(hash, key)
-    @hash == hash && (@key == key) # # was @key.equal? key in Ruby
+    @hash == hash && (@key == key)
   end
 end
 
 class IdentityDictionary(K, V) < Dictionary(K, V)
-  # # This does not seem to work with the Crystal type system, but it is not
-  # # strictly necessary, because it isn't used (see IdEntry issue, too)
+  # This does not seem to work with the Crystal type system, but it is not
+  # strictly necessary, because it isn't used (see IdEntry issue, too)
   # def new_entry(key : K, value : V, hash : Int32) : Entry(K, V)
   #   IdEntry.new(hash, key, value, nil)
   # end

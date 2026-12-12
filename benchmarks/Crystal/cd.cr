@@ -27,9 +27,6 @@
 require "./benchmark"
 require "./som"
 
-# # PREFER == nil over .nil?
-# # PREFER or just if x (wihtout the !=nil)
-
 MIN_X            =    0.0
 MIN_Y            =    0.0
 MAX_X            = 1000.0
@@ -329,7 +326,7 @@ class RedBlackTree(K, V)
     node.value
   end
 
-  def for_each(&) # # &block
+  def for_each(&)
     unless @root
       return
     end

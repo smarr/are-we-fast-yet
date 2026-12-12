@@ -90,7 +90,7 @@ class RichardsScheduler < RBObject
         hold_self
       else
         function_work = data_record.pending
-        if function_work # # NO_WORK ==
+        if function_work # NO_WORK ==
           data_record.pending = NO_WORK
           queue_packet(function_work)
         else

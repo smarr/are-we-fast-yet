@@ -214,7 +214,7 @@ class Planner
     edit_constraint.destroy_constraint(self)
   end
 
-  def constraints_consuming(v : Variable, &) # &block
+  def constraints_consuming(v : Variable, &)
     determining_c = v.determined_by
     v.constraints.each { |c|
       if c != determining_c && c.is_satisfied
