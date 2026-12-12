@@ -53,7 +53,7 @@ class Vector2D {
     }
 
     // We say that NaN is smaller than non-NaN.
-    if (a === a) { // eslint-disable-line no-self-compare
+    if (a === a) {
       return 1;
     }
     return -1;
@@ -160,7 +160,7 @@ class RedBlackTree {
     }
 
     let x = insertionResult.newNode;
-    let y = null;
+    let y = null; // eslint-disable-line no-useless-assignment
 
     while (x !== this.root && x.parent.color === 'red') {
       if (x.parent === x.parent.parent.left) {
@@ -395,7 +395,7 @@ class RedBlackTree {
   }
 
   removeFixup(x, xParent) {
-    let w = null;
+    let w = null; // eslint-disable-line no-useless-assignment
     while (x !== this.root && (!x || x.color === 'black')) {
       if (x === xParent.left) {
         // Note: the text points out that w cannot be null. The reason is not obvious from
@@ -409,8 +409,10 @@ class RedBlackTree {
           this.leftRotate(xParent);
           w = xParent.right;
         }
-        if ((!w.left || w.left.color === 'black')
-          && (!w.right || w.right.color === 'black')) {
+        if (
+          (!w.left || w.left.color === 'black') &&
+          (!w.right || w.right.color === 'black')
+        ) {
           // Case 2
           w.color = 'red';
           x = xParent;
@@ -443,8 +445,10 @@ class RedBlackTree {
           this.rightRotate(xParent);
           w = xParent.left;
         }
-        if ((!w.right || w.right.color === 'black')
-          && (!w.left || w.left.color === 'black')) {
+        if (
+          (!w.right || w.right.color === 'black') &&
+          (!w.left || w.left.color === 'black')
+        ) {
           // Case 2
           w.color = 'red';
           x = xParent;
@@ -503,10 +507,12 @@ const PROXIMITY_RADIUS = 1;
 const GOOD_VOXEL_SIZE = PROXIMITY_RADIUS * 2;
 
 function isInVoxel(voxel, motion) {
-  if (voxel.x > MAX_X
-    || voxel.x < MIN_X
-    || voxel.y > MAX_Y
-    || voxel.y < MIN_Y) {
+  if (
+    voxel.x > MAX_X ||
+    voxel.x < MIN_X ||
+    voxel.y > MAX_Y ||
+    voxel.y < MIN_Y
+  ) {
     return false;
   }
 
@@ -542,16 +548,21 @@ function isInVoxel(voxel, motion) {
     highY = tmp;
   }
 
-  return (((xv === 0 && vX <= x0 + r && x0 - r <= vX + vS) /* no motion in x */
-    || ((lowX <= 1 && 1 <= highX) || (lowX <= 0 && 0 <= highX)
-    || (0 <= lowX && highX <= 1)))
-    && ((yv === 0 && vY <= y0 + r && y0 - r <= vY + vS)
-           || /* no motion in y */ ((lowY <= 1 && 1 <= highY) || (lowY <= 0 && 0 <= highY)
-            || (0 <= lowY && highY <= 1)))
-          && (xv === 0 || yv === 0 /* no motion in x or y or both */
-           || (lowY <= highX && highX <= highY)
-           || (lowY <= lowX && lowX <= highY)
-           || (lowX <= lowY && highY <= highX)));
+  return (
+    ((xv === 0 && vX <= x0 + r && x0 - r <= vX + vS) /* no motion in x */ ||
+      (lowX <= 1 && 1 <= highX) ||
+      (lowX <= 0 && 0 <= highX) ||
+      (0 <= lowX && highX <= 1)) &&
+    ((yv === 0 && vY <= y0 + r && y0 - r <= vY + vS) ||
+      /* no motion in y */ (lowY <= 1 && 1 <= highY) ||
+      (lowY <= 0 && 0 <= highY) ||
+      (0 <= lowY && highY <= 1)) &&
+    (xv === 0 ||
+      yv === 0 /* no motion in x or y or both */ ||
+      (lowY <= highX && highX <= highY) ||
+      (lowY <= lowX && lowX <= highY) ||
+      (lowX <= lowY && highY <= highX))
+  );
 }
 
 function putIntoMap(voxelMap, voxel, motion) {
@@ -587,9 +598,7 @@ function recurse(voxelMap, seen, nextVoxel, motion) {
 }
 
 function voxelHash(position) {
-  // eslint-disable-next-line no-bitwise
   const xDiv = (position.x / GOOD_VOXEL_SIZE) | 0;
-  // eslint-disable-next-line no-bitwise
   const yDiv = (position.y / GOOD_VOXEL_SIZE) | 0;
 
   const result = new Vector2D();
@@ -693,9 +702,10 @@ class Motion {
       const v1 = (-b - Math.sqrt(discr)) / (2 * a);
       const v2 = (-b + Math.sqrt(discr)) / (2 * a);
 
-      if (v1 <= v2 && ((v1 <= 1 && 1 <= v2)
-                      || (v1 <= 0 && 0 <= v2)
-                      || (0 <= v1 && v2 <= 1))) {
+      if (
+        v1 <= v2 &&
+        ((v1 <= 1 && 1 <= v2) || (v1 <= 0 && 0 <= v2) || (0 <= v1 && v2 <= 1))
+      ) {
         // Pick a good "time" at which to report the collision.
         let v;
         if (v1 <= 0) {
@@ -710,12 +720,14 @@ class Motion {
         const result2 = init2.plus(vec2.times(v));
 
         const result = result1.plus(result2).times(0.5);
-        if (result.x >= MIN_X
-          && result.x <= MAX_X
-          && result.y >= MIN_Y
-          && result.y <= MAX_Y
-          && result.z >= MIN_Z
-          && result.z <= MAX_Z) {
+        if (
+          result.x >= MIN_X &&
+          result.x <= MAX_X &&
+          result.y >= MIN_Y &&
+          result.y <= MAX_Y &&
+          result.z >= MIN_Z &&
+          result.z <= MAX_Z
+        ) {
           return result;
         }
       }
@@ -777,7 +789,9 @@ class CollisionDetector {
           const motion2 = reduced.at(j);
           const collision = motion1.findIntersection(motion2);
           if (collision) {
-            collisions.append(new Collision(motion1.callsign, motion2.callsign, collision));
+            collisions.append(
+              new Collision(motion1.callsign, motion2.callsign, collision)
+            );
           }
         }
       }
@@ -804,14 +818,18 @@ class Simulator {
   simulate(time) {
     const frame = new som.Vector();
     for (let i = 0; i < this.aircraft.size(); i += 2) {
-      frame.append(new Aircraft(
-        this.aircraft.at(i),
-        new Vector3D(time, Math.cos(time) * 2 + i * 3, 10)
-      ));
-      frame.append(new Aircraft(
-        this.aircraft.at(i + 1),
-        new Vector3D(time, Math.sin(time) * 2 + i * 3, 10)
-      ));
+      frame.append(
+        new Aircraft(
+          this.aircraft.at(i),
+          new Vector3D(time, Math.cos(time) * 2 + i * 3, 10)
+        )
+      );
+      frame.append(
+        new Aircraft(
+          this.aircraft.at(i + 1),
+          new Vector3D(time, Math.sin(time) * 2 + i * 3, 10)
+        )
+      );
     }
     return frame;
   }
@@ -833,13 +851,27 @@ class CD extends Benchmark {
   }
 
   verifyResult(actualCollisions, numAircrafts) {
-    if (numAircrafts === 1000) { return actualCollisions === 14484; }
-    if (numAircrafts === 500) { return actualCollisions === 14484; }
-    if (numAircrafts === 250) { return actualCollisions === 10830; }
-    if (numAircrafts === 200) { return actualCollisions === 8655; }
-    if (numAircrafts === 100) { return actualCollisions === 4305; }
-    if (numAircrafts === 10) { return actualCollisions === 390; }
-    if (numAircrafts === 2) { return actualCollisions === 42; }
+    if (numAircrafts === 1000) {
+      return actualCollisions === 14484;
+    }
+    if (numAircrafts === 500) {
+      return actualCollisions === 14484;
+    }
+    if (numAircrafts === 250) {
+      return actualCollisions === 10830;
+    }
+    if (numAircrafts === 200) {
+      return actualCollisions === 8655;
+    }
+    if (numAircrafts === 100) {
+      return actualCollisions === 4305;
+    }
+    if (numAircrafts === 10) {
+      return actualCollisions === 390;
+    }
+    if (numAircrafts === 2) {
+      return actualCollisions === 42;
+    }
 
     process.stdout.write(`No verification result for ${numAircrafts} found`);
     process.stdout.write(`Result is: ${actualCollisions}`);

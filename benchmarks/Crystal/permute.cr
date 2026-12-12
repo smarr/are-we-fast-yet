@@ -25,7 +25,7 @@ require "./benchmark"
 class Permute < Benchmark
   def initialize
     @count = 0
-    @v     = nil
+    @v = nil
   end
 
   def benchmark
@@ -41,7 +41,7 @@ class Permute < Benchmark
       n1 = n - 1
       permute(n1)
 
-      n1.downto(0) { | i |
+      n1.downto(0) { |i|
         swap(n1, i)
         permute(n1)
         swap(n1, i)

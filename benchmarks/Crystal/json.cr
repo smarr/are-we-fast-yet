@@ -48,15 +48,14 @@ class Json < Benchmark
 end
 
 class Parser
-  
   @current : String?
 
   def initialize(string : String)
-    @input   = string
-    @index   = -1
-    @line    = 1
+    @input = string
+    @index = -1
+    @line = 1
     @capture_start = -1
-    @column  = 0
+    @column = 0
     @current = nil
     @capture_buffer = ""
   end
@@ -104,13 +103,13 @@ class Parser
     skip_white_space
     array.add(read_value)
     skip_white_space
-    
-    while read_char(",")        
+
+    while read_char(",")
       skip_white_space
       array.add(read_value)
       skip_white_space
     end
-    
+
     unless read_char("]")
       raise expected("',' or ']'")
     end
@@ -124,7 +123,7 @@ class Parser
     if read_char("}")
       return object
     end
-  
+
     skip_white_space
     name = read_name
     skip_white_space
@@ -306,7 +305,7 @@ class Parser
 
   def read
     if "\n" == @current
-      @line  += 1
+      @line += 1
       @column = 0
     end
 
@@ -361,8 +360,8 @@ class Parser
 
   def is_digit
     "0" == @current || "1" == @current || "2" == @current || "3" == @current ||
-        "4" == @current || "5" == @current || "6" == @current || "7" == @current ||
-        "8" == @current || "9" == @current
+      "4" == @current || "5" == @current || "6" == @current || "7" == @current ||
+      "8" == @current || "9" == @current
   end
 
   def is_end_of_text
@@ -371,7 +370,6 @@ class Parser
 end
 
 class HashIndexTable
-  
   @hash_table : Array(Int32)
 
   def initialize
@@ -411,14 +409,13 @@ class ParseException < Exception # < StandardError
   def initialize(message : String, offset : Int32, line : Int32, column : Int32)
     super(message, nil)
     @message = message
-    @offset  = offset
-    @line    = line
-    @column  = column
+    @offset = offset
+    @line = line
+    @column = column
   end
 end
 
 class JsonValue
-
   def is_object
     false
   end
@@ -452,20 +449,19 @@ class JsonValue
   end
 
   def as_object
-    raise ("Unsupported operation, not an object: " + as_string)
+    raise("Unsupported operation, not an object: " + as_string)
   end
 
   def as_array
-    raise ("Unsupported operation, not an array: " + as_string)
+    raise("Unsupported operation, not an array: " + as_string)
   end
-  
+
   def as_string
     raise "abstract"
   end
 end
 
 class JsonArray < JsonValue
-
   def initialize
     @values = Vector(JsonValue?).new
   end
@@ -493,15 +489,14 @@ class JsonArray < JsonValue
 end
 
 class JsonLiteral < JsonValue
-  
-  @is_null  : Bool
-  @is_true  : Bool
+  @is_null : Bool
+  @is_true : Bool
   @is_false : Bool
 
   def initialize(value : String)
     @value = value
-    @is_null  = "null"  == value
-    @is_true  = "true"  == value
+    @is_null = "null" == value
+    @is_true = "true" == value
     @is_false = "false" == value
   end
 
@@ -531,7 +526,6 @@ class JsonLiteral < JsonValue
 end
 
 class JsonNumber < JsonValue
-
   def initialize(string : String)
     @string = string
     unless string
@@ -549,11 +543,10 @@ class JsonNumber < JsonValue
 end
 
 class JsonObject < JsonValue
-
   def initialize
-    @names  = Vector(String?).new
+    @names = Vector(String?).new
     @values = Vector(JsonValue?).new
-    @table  = HashIndexTable.new
+    @table = HashIndexTable.new
   end
 
   def add(name : String?, value : JsonValue?)

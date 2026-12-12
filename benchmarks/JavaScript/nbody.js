@@ -32,49 +32,49 @@ class Body {
 
   static jupiter() {
     return new Body(
-      4.84143144246472090e+00,
-      -1.16032004402742839e+00,
-      -1.03622044471123109e-01,
-      1.66007664274403694e-03,
-      7.69901118419740425e-03,
-      -6.90460016972063023e-05,
-      9.54791938424326609e-04
+      4.8414314424647209,
+      -1.16032004402742839,
+      -1.03622044471123109e-1,
+      1.66007664274403694e-3,
+      7.69901118419740425e-3,
+      -6.90460016972063023e-5,
+      9.54791938424326609e-4
     );
   }
 
   static saturn() {
     return new Body(
-      8.34336671824457987e+00,
-      4.12479856412430479e+00,
-      -4.03523417114321381e-01,
-      -2.76742510726862411e-03,
-      4.99852801234917238e-03,
-      2.30417297573763929e-05,
-      2.85885980666130812e-04
+      8.34336671824457987,
+      4.12479856412430479,
+      -4.03523417114321381e-1,
+      -2.76742510726862411e-3,
+      4.99852801234917238e-3,
+      2.30417297573763929e-5,
+      2.85885980666130812e-4
     );
   }
 
   static uranus() {
     return new Body(
-      1.28943695621391310e+01,
-      -1.51111514016986312e+01,
-      -2.23307578892655734e-01,
-      2.96460137564761618e-03,
-      2.37847173959480950e-03,
-      -2.96589568540237556e-05,
-      4.36624404335156298e-05
+      1.2894369562139131e1,
+      -1.51111514016986312e1,
+      -2.23307578892655734e-1,
+      2.96460137564761618e-3,
+      2.3784717395948095e-3,
+      -2.96589568540237556e-5,
+      4.36624404335156298e-5
     );
   }
 
   static neptune() {
     return new Body(
-      1.53796971148509165e+01,
-      -2.59193146099879641e+01,
-      1.79258772950371181e-01,
-      2.68067772490389322e-03,
-      1.62824170038242295e-03,
-      -9.51592254519715870e-05,
-      5.15138902046611451e-05
+      1.53796971148509165e1,
+      -2.59193146099879641e1,
+      1.79258772950371181e-1,
+      2.68067772490389322e-3,
+      1.62824170038242295e-3,
+      -9.5159225451971587e-5,
+      5.15138902046611451e-5
     );
   }
 
@@ -147,9 +147,10 @@ class NBodySystem {
 
     for (let i = 0; i < this.bodies.length; i += 1) {
       const iBody = this.bodies[i];
-      e += 0.5 * iBody.mass * (iBody.vx * iBody.vx
-        + iBody.vy * iBody.vy
-        + iBody.vz * iBody.vz);
+      e +=
+        0.5 *
+        iBody.mass *
+        (iBody.vx * iBody.vx + iBody.vy * iBody.vy + iBody.vz * iBody.vz);
 
       for (let j = i + 1; j < this.bodies.length; j += 1) {
         const jBody = this.bodies[j];
@@ -167,21 +168,49 @@ class NBodySystem {
 
 class NBody extends Benchmark {
   verifyResult(result, innerIterations) {
-    if (innerIterations === 1) { return result === -0.16907495402506745; }
-    if (innerIterations === 1000) { return result === -0.169087605234606; }
-    if (innerIterations === 2500) { return result === -0.16904494640912998; }
-    if (innerIterations === 6000) { return result === -0.16906451438666262; }
-    if (innerIterations === 15000) { return result === -0.169057006678299; }
-    if (innerIterations === 40000) { return result === -0.16905240492390325; }
-    if (innerIterations === 100000) { return result === -0.16907985939165887; }
-    if (innerIterations === 250000) { return result === -0.1690859889909308; }
-    if (innerIterations === 600000) { return result === -0.16909732952327347; }
-    if (innerIterations === 1500000) { return result === -0.1690571525383204; }
-    if (innerIterations === 4000000) { return result === -0.1690492626284344; }
-    if (innerIterations === 10000000) { return result === -0.1690778416543499; }
-    if (innerIterations === 16000000) { return result === -0.1690175726653723; }
+    if (innerIterations === 1) {
+      return result === -0.16907495402506745;
+    }
+    if (innerIterations === 1000) {
+      return result === -0.169087605234606;
+    }
+    if (innerIterations === 2500) {
+      return result === -0.16904494640912998;
+    }
+    if (innerIterations === 6000) {
+      return result === -0.16906451438666262;
+    }
+    if (innerIterations === 15000) {
+      return result === -0.169057006678299;
+    }
+    if (innerIterations === 40000) {
+      return result === -0.16905240492390325;
+    }
+    if (innerIterations === 100000) {
+      return result === -0.16907985939165887;
+    }
+    if (innerIterations === 250000) {
+      return result === -0.1690859889909308;
+    }
+    if (innerIterations === 600000) {
+      return result === -0.16909732952327347;
+    }
+    if (innerIterations === 1500000) {
+      return result === -0.1690571525383204;
+    }
+    if (innerIterations === 4000000) {
+      return result === -0.1690492626284344;
+    }
+    if (innerIterations === 10000000) {
+      return result === -0.1690778416543499;
+    }
+    if (innerIterations === 16000000) {
+      return result === -0.1690175726653723;
+    }
 
-    process.stdout.write(`No verification result for ${innerIterations} found\n`);
+    process.stdout.write(
+      `No verification result for ${innerIterations} found\n`
+    );
     process.stdout.write(`Result is: ${result}\n`);
     return false;
   }

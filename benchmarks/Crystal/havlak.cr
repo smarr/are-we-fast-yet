@@ -18,15 +18,25 @@ require "./som"
 class Havlak < Benchmark
   def inner_benchmark_loop(inner_iterations)
     verify_result(LoopTesterApp.new.main(
-        inner_iterations, 50, 10, 10, 5), inner_iterations)
+      inner_iterations, 50, 10, 10, 5), inner_iterations)
   end
 
   def verify_result(result, inner_iterations)
-    if inner_iterations == 15000; return result[0] == 46602 && result[1] == 5213 end
-    if inner_iterations ==  1500; return result[0] ==  6102 && result[1] == 5213 end
-    if inner_iterations ==   150; return result[0] ==  2052 && result[1] == 5213 end
-    if inner_iterations ==    15; return result[0] ==  1647 && result[1] == 5213 end
-    if inner_iterations ==     1; return result[0] ==  1605 && result[1] == 5213 end
+    if inner_iterations == 15000
+      return result[0] == 46602 && result[1] == 5213
+    end
+    if inner_iterations == 1500
+      return result[0] == 6102 && result[1] == 5213
+    end
+    if inner_iterations == 150
+      return result[0] == 2052 && result[1] == 5213
+    end
+    if inner_iterations == 15
+      return result[0] == 1647 && result[1] == 5213
+    end
+    if inner_iterations == 1
+      return result[0] == 1605 && result[1] == 5213
+    end
 
     puts("No verification result for " + inner_iterations.to_s + " found")
     puts("Result is: " + result[0].to_s + ", " + result[1].to_s)
@@ -39,7 +49,7 @@ class BasicBlock
 
   def initialize(name : Int32)
     @name = name
-    @in_edges  = Vector(BasicBlock?).new(2)
+    @in_edges = Vector(BasicBlock?).new(2)
     @out_edges = Vector(BasicBlock?).new(2)
   end
 
@@ -62,11 +72,11 @@ end
 
 class BasicBlockEdge
   @from : BasicBlock
-  @to   : BasicBlock
-  
+  @to : BasicBlock
+
   def initialize(cfg, from_name, to_name)
     @from = cfg.create_node(from_name)
-    @to   = cfg.create_node(to_name)
+    @to = cfg.create_node(to_name)
 
     @from.add_out_edge(@to)
     @to.add_in_edge(@from)
@@ -76,9 +86,8 @@ class BasicBlockEdge
 end
 
 class ControlFlowGraph
-  
   @start_node : BasicBlock?
-  
+
   def initialize
     @start_node = nil
     @basic_block_map = Vector(BasicBlock?).new
@@ -167,7 +176,7 @@ end
 class SimpleLoop
   getter :children, :parent, :nesting_level, :is_root
   setter :counter, :depth_level
-  
+
   @parent : SimpleLoop?
 
   def initialize(bb : BasicBlock?, is_reducible : Bool)
@@ -175,10 +184,10 @@ class SimpleLoop
     @parent = nil
     @is_root = false
     @nesting_level = 0
-    @depth_level   = 0
-    @counter       = 0
-    @basic_blocks  = IdentitySomSet(BasicBlock?).new
-    @children      = IdentitySomSet(SimpleLoop?).new
+    @depth_level = 0
+    @counter = 0
+    @basic_blocks = IdentitySomSet(BasicBlock?).new
+    @children = IdentitySomSet(SimpleLoop?).new
 
     if bb
       @basic_blocks.add(bb)
@@ -215,23 +224,23 @@ end
 class UnionFindNode
   getter :bb, :dfs_number, :parent
   property :loop
-  
+
   @parent : UnionFindNode?
-  @bb     : BasicBlock?
-  @loop   : SimpleLoop?
+  @bb : BasicBlock?
+  @loop : SimpleLoop?
 
   def initialize
     @parent = nil
-    @bb     = nil
+    @bb = nil
     @dfs_number = 0
-    @loop   = nil
+    @loop = nil
   end
 
   def init_node(bb : BasicBlock, dfs_number : Int32)
     @parent = self
-    @bb     = bb
+    @bb = bb
     @dfs_number = dfs_number
-    @loop   = nil
+    @loop = nil
   end
 
   def find_set : UnionFindNode
@@ -282,11 +291,11 @@ class LoopTesterApp
   end
 
   def build_base_loop(from)
-    header   = build_straight(from, 1)
+    header = build_straight(from, 1)
     diamond1 = build_diamond(header)
-    d11      = build_straight(diamond1, 1)
+    d11 = build_straight(diamond1, 1)
     diamond2 = build_diamond(d11)
-    footer   = build_straight(diamond2, 1)
+    footer = build_straight(diamond2, 1)
     build_connect(diamond2, d11)
     build_connect(diamond1, header)
 
@@ -347,27 +356,26 @@ class LoopTesterApp
   end
 end
 
-UNVISITED = 2147483647
+UNVISITED       = 2147483647
 MAXNONBACKPREDS = 32 * 1024
 
 class HavlakLoopFinder
-  
   @header : Array(Int32)?
-  @type   : Array(Symbol)?
-  @last   : Array(Int32)?
-  @nodes  : Array(UnionFindNode?)?
+  @type : Array(Symbol)?
+  @last : Array(Int32)?
+  @nodes : Array(UnionFindNode?)?
 
   def initialize(cfg : ControlFlowGraph, lsg : LoopStructureGraph)
     @cfg = cfg
     @lsg = lsg
     @non_back_preds = Vector(SomSet(Int32?)?).new
-    @back_preds     = Vector(Vector(Int32?)?).new
-    @number         = IdentityDictionary(BasicBlock, Int32).new
+    @back_preds = Vector(Vector(Int32?)?).new
+    @number = IdentityDictionary(BasicBlock, Int32).new
     @max_size = 0
     @header = nil
-    @type   = nil
-    @last   = nil
-    @nodes  = nil
+    @type = nil
+    @last = nil
+    @nodes = nil
   end
 
   def is_ancestor(w : Int32, v : Int32)
@@ -429,7 +437,9 @@ class HavlakLoopFinder
   end
 
   def find_loops
-    unless @cfg.get_start_basic_block; return end
+    unless @cfg.get_start_basic_block
+      return
+    end
 
     size = @cfg.num_nodes
     @non_back_preds.remove_all
@@ -437,10 +447,10 @@ class HavlakLoopFinder
     @number.remove_all
 
     if size > @max_size
-      @header   = Array(Int32).new(size, 0)
-      @type     = Array(Symbol).new(size, :BB_TOP)
-      @last     = Array(Int32).new(size, 0)
-      @nodes    = Array(UnionFindNode?).new(size, nil)
+      @header = Array(Int32).new(size, 0)
+      @type = Array(Symbol).new(size, :BB_TOP)
+      @last = Array(Int32).new(size, 0)
+      @nodes = Array(UnionFindNode?).new(size, nil)
       @max_size = size
     end
 
@@ -471,7 +481,9 @@ class HavlakLoopFinder
         until work_list.empty?
           x = work_list.remove_first.not_nil!
           non_back_size = @non_back_preds.at(x.dfs_number).not_nil!.size
-          if non_back_size > MAXNONBACKPREDS; return end
+          if non_back_size > MAXNONBACKPREDS
+            return
+          end
           step_e_process_non_back_preds(w, node_pool, work_list, x)
         end
       end

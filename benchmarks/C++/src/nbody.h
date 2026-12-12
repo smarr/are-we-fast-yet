@@ -93,12 +93,14 @@ class Body final {
 
 class NBodySystem final {
  private:
-  int32_t _bodiesSize{5};
-  std::array<Body, 5> _bodies;
+  static constexpr int32_t _bodiesSize = 5;
+  std::array<Body, _bodiesSize> _bodies;
 
-  [[nodiscard]] std::array<Body, 5> createBodies() const {
-    std::array<Body, 5> bodies = {Body::sun(), Body::jupiter(), Body::saturn(),
-                                  Body::uranus(), Body::neptune()};
+  [[nodiscard]] std::array<Body, _bodiesSize> createBodies() const {
+    std::array<Body, _bodiesSize> bodies = {
+        Body::sun(),    Body::jupiter(), Body::saturn(),
+        Body::uranus(), Body::neptune(),
+    };
 
     double px = 0.0;
     double py = 0.0;
@@ -128,7 +130,7 @@ class NBodySystem final {
         const double dy = iBody.getY() - jBody.getY();
         const double dz = iBody.getZ() - jBody.getZ();
 
-        const double dSquared = dx * dx + dy * dy + dz * dz;
+        const double dSquared = (dx * dx) + (dy * dy) + (dz * dz);
         const double distance = sqrt(dSquared);
         const double mag = dt / (dSquared * distance);
 
@@ -143,9 +145,9 @@ class NBodySystem final {
     }
 
     for (int32_t i = 0; i < _bodiesSize; i += 1) {
-      _bodies.at(i).setX(_bodies.at(i).getX() + dt * _bodies.at(i).getVX());
-      _bodies.at(i).setY(_bodies.at(i).getY() + dt * _bodies.at(i).getVY());
-      _bodies.at(i).setZ(_bodies.at(i).getZ() + dt * _bodies.at(i).getVZ());
+      _bodies.at(i).setX(_bodies.at(i).getX() + (dt * _bodies.at(i).getVX()));
+      _bodies.at(i).setY(_bodies.at(i).getY() + (dt * _bodies.at(i).getVY()));
+      _bodies.at(i).setZ(_bodies.at(i).getZ() + (dt * _bodies.at(i).getVZ()));
     }
   }
 
@@ -155,8 +157,8 @@ class NBodySystem final {
     for (int32_t i = 0; i < _bodiesSize; i += 1) {
       const Body& iBody = _bodies.at(i);
       e += 0.5 * iBody.getMass() *
-           (iBody.getVX() * iBody.getVX() + iBody.getVY() * iBody.getVY() +
-            iBody.getVZ() * iBody.getVZ());
+           ((iBody.getVX() * iBody.getVX()) + (iBody.getVY() * iBody.getVY()) +
+            (iBody.getVZ() * iBody.getVZ()));
 
       for (int32_t j = i + 1; j < _bodiesSize; j += 1) {
         const Body& jBody = _bodies.at(j);
@@ -164,7 +166,7 @@ class NBodySystem final {
         const double dy = iBody.getY() - jBody.getY();
         const double dz = iBody.getZ() - jBody.getZ();
 
-        const double distance = sqrt(dx * dx + dy * dy + dz * dz);
+        const double distance = sqrt((dx * dx) + (dy * dy) + (dz * dz));
         e -= (iBody.getMass() * jBody.getMass()) / distance;
       }
     }
