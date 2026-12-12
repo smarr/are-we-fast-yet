@@ -31,8 +31,7 @@ Permute = Benchmark (
   benchmark = (
     count    := 0.
     checksum := 0.
-    v        := Array new: 7.
-    1 to: 7 do: [ :i | v at: i put: i - 1 ].
+    v        := #(0 1 2 3 4 5 6).
     self permute: 7.
     ^ checksum
   )
