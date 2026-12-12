@@ -93,11 +93,11 @@ class Body final {
 
 class NBodySystem final {
  private:
-  int32_t _bodiesSize{5};
-  std::array<Body, 5> _bodies;
+  static constexpr int32_t _bodiesSize = 5;
+  std::array<Body, _bodiesSize> _bodies;
 
-  [[nodiscard]] std::array<Body, 5> createBodies() const {
-    std::array<Body, 5> bodies = {
+  [[nodiscard]] std::array<Body, _bodiesSize> createBodies() const {
+    std::array<Body, _bodiesSize> bodies = {
         Body::sun(),    Body::jupiter(), Body::saturn(),
         Body::uranus(), Body::neptune(),
     };
