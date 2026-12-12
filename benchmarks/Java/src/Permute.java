@@ -20,7 +20,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-public final class Permute extends Benchmark {
+final class Permute extends Benchmark {
   private int count;
   private int[] v;
 
