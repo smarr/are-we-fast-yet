@@ -38,15 +38,15 @@ class Run
   property :benchmark
   property :num_iterations
   property :inner_iterations
-  
+
   @benchmark : Benchmark
 
   def initialize(name : String)
-    @total            = 0
-    @num_iterations   = 1
+    @total = 0
+    @num_iterations = 1
     @inner_iterations = 1
-    @benchmark        = select_benchmark(name)
-    @name             = name
+    @benchmark = select_benchmark(name)
+    @name = name
   end
 
   def select_benchmark(benchmark_name)

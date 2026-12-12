@@ -26,7 +26,6 @@ require "./som"
 alias StorageArray = Array(Nil) | Array(StorageArray)
 
 class Storage < Benchmark
-
   def initialize
     @count = 0
   end

@@ -21,8 +21,7 @@
 # THE SOFTWARE.
 require "math"
 
-
-INITIAL_SIZE = 10
+INITIAL_SIZE     = 10
 INITIAL_CAPACITY = 16
 
 class Pair(K, V)
@@ -30,13 +29,12 @@ class Pair(K, V)
   property :value
 
   def initialize(key : K, value : V)
-    @key   = key
+    @key = key
     @value = value
   end
 end
 
 class Vector(T)
-
   def self.with(elem)
     new_vector = self.new(1)
     new_vector.append(elem)
@@ -46,7 +44,7 @@ class Vector(T)
   def initialize(size = 0)
     @storage = size == 0 ? nil : Array(T).new(size, nil)
     @first_idx = 0
-    @last_idx  = 0
+    @last_idx = 0
   end
 
   def at(idx)
@@ -65,7 +63,7 @@ class Vector(T)
         new_length *= 2
       end
       new_storage = Array(T).new(new_length, nil)
-      @storage.not_nil!.each_index { | i |
+      @storage.not_nil!.each_index { |i|
         new_storage[i] = @storage.not_nil![i]
       }
       @storage = new_storage
@@ -82,7 +80,7 @@ class Vector(T)
     elsif @last_idx >= @storage.not_nil!.size
       # Need to expand capacity first
       new_storage = Array(T).new(2 * @storage.not_nil!.size, nil)
-      @storage.not_nil!.each_index { | i |
+      @storage.not_nil!.each_index { |i|
         new_storage[i] = @storage.not_nil![i]
       }
       @storage = new_storage
@@ -97,14 +95,14 @@ class Vector(T)
     @last_idx == @first_idx
   end
 
-  def each # &block
-    (@first_idx..(@last_idx - 1)).each { | i |
+  def each(&) # &block
+    (@first_idx..(@last_idx - 1)).each { |i|
       yield @storage.not_nil![i].not_nil!
     }
   end
 
-  def has_some
-    (@first_idx..(@last_idx - 1)).each { | i |
+  def has_some(&)
+    (@first_idx..(@last_idx - 1)).each { |i|
       if yield @storage.not_nil![i]
         return true
       end
@@ -112,8 +110,8 @@ class Vector(T)
     false
   end
 
-  def get_one
-    (@first_idx..(@last_idx - 1)).each { | i |
+  def get_one(&)
+    (@first_idx..(@last_idx - 1)).each { |i|
       e = @storage[i].not_nil!
       if yield e
         return e
@@ -140,7 +138,7 @@ class Vector(T)
     new_last = 0
     found = false
 
-    each { | it |
+    each { |it|
       if it == obj # Ruby uses .equal?
         found = true
       else
@@ -149,7 +147,7 @@ class Vector(T)
       end
     }
 
-    @storage  = new_array
+    @storage = new_array
     @last_idx = new_last
     @first_idx = 0
     found
@@ -157,7 +155,7 @@ class Vector(T)
 
   def remove_all
     @first_idx = 0
-    @last_idx  = 0
+    @last_idx = 0
 
     if @storage
       @storage = Array(T).new(@storage.not_nil!.size, nil)
@@ -184,26 +182,26 @@ class Vector(T)
       sort_range_inner(@first_idx, @last_idx - 1, block)
     end
   end
-  
-  def sort_range_no_block(i, j)  # &block
+
+  def sort_range_no_block(i, j) # &block
     default_sort(i, j)
   end
 
-  def sort_range(i, j, &block)  # &block
+  def sort_range(i, j, &block) # &block
     sort_range_inner(i, j, block)
   end
 
-  def sort_range_inner(i, j, block)  # &block
+  def sort_range_inner(i, j, block) # &block
     # Sort elements i through j of self to be non-descending according to sortBlock.
-    #unless block_given?
+    # unless block_given?
     #  default_sort(i, j)
-    #end
+    # end
 
     # The prefix d means the data at that index.
 
     n = j + 1 - i
     if n <= 1
-      return self  # Nothing to sort
+      return self # Nothing to sort
     end
 
     # Sort di, dj
@@ -219,36 +217,37 @@ class Vector(T)
     end
 
     # NOTE: For DeltaBlue, this is never reached.
-    if n > 2  # More than two elements.
-      ij  = ((i + j) / 2).floor.to_i32 # ij is the midpoint of i and j.
-      dij = @storage.not_nil![ij]               # Sort di,dij,dj.  Make dij be their median.
+    if n > 2                          # More than two elements.
+      ij = ((i + j) / 2).floor.to_i32 # ij is the midpoint of i and j.
+      dij = @storage.not_nil![ij]     # Sort di,dij,dj.  Make dij be their median.
 
-      if block.call(di, dij)           # i.e. should di precede dij?
-        unless block.call(dij, dj)     # i.e., should dij precede dj?
+      if block.call(di, dij)       # i.e. should di precede dij?
+        unless block.call(dij, dj) # i.e., should dij precede dj?
           @storage.not_nil!.swap(j, ij)
           dij = dj
         end
-      else                       # i.e. di should come after dij
+      else # i.e. di should come after dij
         @storage.not_nil!.swap(i, ij)
         dij = di
       end
 
-      if n > 3  # More than three elements.
+      if n > 3 # More than three elements.
         # Find k>i and l<j such that dk,dij,dl are in reverse order.
         # Swap k and l.  Repeat this procedure until k and l pass each other.
         k = i
         l = j - 1
 
         while (
-          while k <= l && block.call(dij, @storage.not_nil![l])  # i.e. while dl succeeds dij
-            l -= 1
-          end
+                while k <= l && block.call(dij, @storage.not_nil![l]) # i.e. while dl succeeds dij
+                  l -= 1
+                end
 
-          k += 1
-          while k <= l && block.call(@storage.not_nil![k], dij)  # i.e. while dij succeeds dk
-            k += 1
-          end
-          k <= l)
+                k += 1
+                while k <= l && block.call(@storage.not_nil![k], dij) # i.e. while dij succeeds dk
+                  k += 1
+                end
+                k <= l
+              )
           @storage.not_nil!.swap(k, l)
         end
 
@@ -266,24 +265,24 @@ class SomSet(T)
   def initialize(size = INITIAL_SIZE)
     @items = Vector(T).new(size)
   end
-  
+
   def size
     @items.size
   end
 
-  def each
+  def each(&)
     @items.each do |v|
       yield v
     end
   end
 
-  def has_some
+  def has_some(&)
     @items.has_some do |v|
       yield v
     end
   end
 
-  def get_one
+  def get_one(&)
     @items.get_one do |v|
       yield v
     end
@@ -297,12 +296,12 @@ class SomSet(T)
 
   def collect(&block : T -> U) # &block
     coll = Vector(U?).new
-    each { | e | coll.append(yield e) }
+    each { |e| coll.append(yield e) }
     coll
   end
 
   def contains(obj : T)
-    has_some { | it | it == obj }
+    has_some { |it| it == obj }
   end
 end
 
@@ -312,7 +311,7 @@ class IdentitySomSet(T) < SomSet(T)
   end
 
   def contains(obj)
-    has_some { | it | it == obj } # in Ruby we use .equal? - is == always identity?
+    has_some { |it| it == obj } # in Ruby we use .equal? - is == always identity?
   end
 end
 
@@ -321,10 +320,10 @@ class Entry(K, V)
   property :value, :next
 
   def initialize(hash : Int32, key : K, value : V, next_ : Entry(K, V)?)
-    @hash  = hash
-    @key   = key
+    @hash = hash
+    @key = key
     @value = value
-    @next  = next_
+    @next = next_
   end
 
   def match(hash, key)
@@ -337,7 +336,7 @@ class Dictionary(K, V)
 
   def initialize(size = INITIAL_CAPACITY)
     @buckets = Array(Entry(K, V)?).new(size, nil)
-    @size    = 0
+    @size = 0
   end
 
   def hash(key)
@@ -513,13 +512,13 @@ end
 
 class IdEntry(K, V) < Entry(K, V)
   def match(hash, key)
-    @hash == hash && (@key == key)  ## was @key.equal? key in Ruby
+    @hash == hash && (@key == key) # # was @key.equal? key in Ruby
   end
 end
 
 class IdentityDictionary(K, V) < Dictionary(K, V)
-  ## This does not seem to work with the Crystal type system, but it is not
-  ## strictly necessary, because it isn't used (see IdEntry issue, too)
+  # # This does not seem to work with the Crystal type system, but it is not
+  # # strictly necessary, because it isn't used (see IdEntry issue, too)
   # def new_entry(key : K, value : V, hash : Int32) : Entry(K, V)
   #   IdEntry.new(hash, key, value, nil)
   # end

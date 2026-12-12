@@ -59,8 +59,7 @@ class RBObject
 end
 
 class RichardsScheduler < RBObject
-
-  @task_list    : TaskControlBlock?
+  @task_list : TaskControlBlock?
   @current_task : TaskControlBlock?
 
   def initialize
@@ -68,19 +67,19 @@ class RichardsScheduler < RBObject
     @layout = 0
 
     # init scheduler
-    @task_list    = NO_TASK
+    @task_list = NO_TASK
     @current_task = NO_TASK
     @current_task_identity = 0
 
     @task_table = Array(TaskControlBlock?).new(NUM_TYPES, NO_TASK)
 
     @queue_count = 0
-    @hold_count  = 0
+    @hold_count = 0
   end
 
   def create_device(identity, priority, work, state)
     data = DeviceTaskDataRecord.new
-    create_task(identity, priority, work, state, data) { | work, word |
+    create_task(identity, priority, work, state, data) { |work, word|
       data_record = word.as(DeviceTaskDataRecord)
       function_work = work
       if function_work # NO_WORK ==
@@ -91,7 +90,7 @@ class RichardsScheduler < RBObject
         hold_self
       else
         function_work = data_record.pending
-        if function_work ## NO_WORK ==
+        if function_work # # NO_WORK ==
           data_record.pending = NO_WORK
           queue_packet(function_work)
         else
@@ -103,7 +102,7 @@ class RichardsScheduler < RBObject
 
   def create_handler(identity, priority, work, state)
     data = HandlerTaskDataRecord.new
-    create_task(identity, priority, work, state, data) { | work, word |
+    create_task(identity, priority, work, state, data) { |work, word|
       data_record = word.as(HandlerTaskDataRecord)
       unless NO_WORK == work
         w = work.not_nil!
@@ -140,7 +139,7 @@ class RichardsScheduler < RBObject
 
   def create_idler(identity, priority, work, state)
     data = IdleTaskDataRecord.new
-    create_task(identity, priority, work, state, data) { | work, word |
+    create_task(identity, priority, work, state, data) { |work, word|
       data_record = word.as(IdleTaskDataRecord)
       data_record.count -= 1
       if 0 == data_record.count
@@ -170,13 +169,13 @@ class RichardsScheduler < RBObject
 
   def create_worker(identity, priority, work, state)
     data_record = WorkerTaskDataRecord.new
-    create_task(identity, priority, work, state, data_record) { | work, word |
+    create_task(identity, priority, work, state, data_record) { |work, word|
       data = word.as(WorkerTaskDataRecord)
       if work
         data.destination = HANDLER_A == data.destination ? HANDLER_B : HANDLER_A
         work.identity = data.destination
         work.datum = 0
-        DATA_SIZE.times { | i |
+        DATA_SIZE.times { |i|
           data.count += 1
           if data.count > 26
             data.count = 1
@@ -193,17 +192,17 @@ class RichardsScheduler < RBObject
   def start
     create_idler(IDLER, 0, NO_WORK, TaskState.running)
     wkq = create_packet(NO_WORK, WORKER, WORK_PACKET_KIND)
-    wkq = create_packet(wkq,     WORKER, WORK_PACKET_KIND)
+    wkq = create_packet(wkq, WORKER, WORK_PACKET_KIND)
 
     create_worker(WORKER, 1000, wkq, TaskState.waiting_with_packet)
     wkq = create_packet(NO_WORK, DEVICE_A, DEVICE_PACKET_KIND)
-    wkq = create_packet(wkq,     DEVICE_A, DEVICE_PACKET_KIND)
-    wkq = create_packet(wkq,     DEVICE_A, DEVICE_PACKET_KIND)
+    wkq = create_packet(wkq, DEVICE_A, DEVICE_PACKET_KIND)
+    wkq = create_packet(wkq, DEVICE_A, DEVICE_PACKET_KIND)
 
     create_handler(HANDLER_A, 2000, wkq, TaskState.waiting_with_packet)
     wkq = create_packet(NO_WORK, DEVICE_B, DEVICE_PACKET_KIND)
-    wkq = create_packet(wkq,     DEVICE_B, DEVICE_PACKET_KIND)
-    wkq = create_packet(wkq,     DEVICE_B, DEVICE_PACKET_KIND)
+    wkq = create_packet(wkq, DEVICE_B, DEVICE_PACKET_KIND)
+    wkq = create_packet(wkq, DEVICE_B, DEVICE_PACKET_KIND)
 
     create_handler(HANDLER_B, 3000, wkq, TaskState.waiting_with_packet)
     create_device(DEVICE_A, 4000, NO_WORK, TaskState.waiting)
@@ -239,7 +238,7 @@ class RichardsScheduler < RBObject
 
     @queue_count += 1
 
-    packet.link     = NO_WORK
+    packet.link = NO_WORK
     packet.identity = @current_task_identity
     task.add_input_and_check_priority(packet, @current_task.not_nil!)
   end
@@ -295,25 +294,25 @@ class RichardsScheduler < RBObject
 end
 
 class DeviceTaskDataRecord < RBObject
-
   @pending : Packet?
 
   property :pending
-   def initialize
+
+  def initialize
     @pending = NO_WORK
-   end
+  end
 end
 
 class HandlerTaskDataRecord < RBObject
   property :work_in, :device_in
 
-  @work_in   : Packet?
+  @work_in : Packet?
   @device_in : Packet?
 
   def initialize
-    @work_in   = NO_WORK
+    @work_in = NO_WORK
     @device_in = NO_WORK
-   end
+  end
 
   def device_in_add(packet)
     @device_in = append(packet, @device_in)
@@ -330,7 +329,7 @@ class IdleTaskDataRecord < RBObject
 
   def initialize
     @control = 1
-    @count   = 10000
+    @count = 10000
   end
 end
 
@@ -340,11 +339,11 @@ class Packet < RBObject
   @data : Array(Int32)
 
   def initialize(link : Packet?, identity : Int32, kind : Int32)
-    @link     = link
-    @kind     = kind
+    @link = link
+    @kind = kind
     @identity = identity
-    @datum    = 0
-    @data     = Array.new(4, 0)
+    @datum = 0
+    @data = Array.new(4, 0)
   end
 end
 
@@ -371,8 +370,8 @@ class TaskState < RBObject
 
   def packet_pending
     @packet_pending = true
-    @task_waiting   = false
-    @task_holding   = false
+    @task_waiting = false
+    @task_holding = false
     self
   end
 
@@ -429,8 +428,8 @@ class TaskControlBlock < TaskState
     @handle = private_data
 
     self.packet_pending = initial_state.is_packet_pending
-    self.task_waiting   = initial_state.is_task_waiting
-    self.task_holding   = initial_state.is_task_holding
+    self.task_waiting = initial_state.is_task_waiting
+    self.task_holding = initial_state.is_task_holding
   end
 
   def add_input_and_check_priority(packet, old_task : TaskControlBlock)
@@ -452,7 +451,7 @@ class TaskControlBlock < TaskState
       @input = message.link
       if @input
         packet_pending
-      else  # NO_WORK
+      else # NO_WORK
         running
       end
     else

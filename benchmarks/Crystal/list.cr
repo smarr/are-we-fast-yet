@@ -23,7 +23,6 @@
 require "./benchmark"
 
 class List < Benchmark
-
   def initialize
     @tak_count = 0
   end
@@ -31,8 +30,8 @@ class List < Benchmark
   def benchmark
     @tak_count = 0
     result = tak(make_list(15),
-                 make_list(10),
-                 make_list(6))
+      make_list(10),
+      make_list(6))
     result.length + result.sum
   end
 
@@ -43,7 +42,7 @@ class List < Benchmark
       Element.new(length, make_list(length - 1))
     end
   end
-  
+
   def is_shorter_than(x, y)
     x_tail = x
     y_tail = y
@@ -62,8 +61,8 @@ class List < Benchmark
     @tak_count += 1
     if is_shorter_than(y, x)
       tak(tak(x.not_nil!.next, y, z),
-          tak(y.not_nil!.next, z, x),
-          tak(z.not_nil!.next, x, y))
+        tak(y.not_nil!.next, z, x),
+        tak(z.not_nil!.next, x, y))
     else
       z.not_nil!
     end
@@ -76,12 +75,12 @@ end
 
 class Element
   getter :next
-  
-  @val  : Int32
+
+  @val : Int32
   @next : Element?
 
   def initialize(v : Int32, n : Element?)
-    @val  = v
+    @val = v
     @next = n
   end
 
