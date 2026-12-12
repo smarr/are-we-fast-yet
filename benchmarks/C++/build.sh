@@ -73,7 +73,7 @@ then
     INFO Run Lint
     ./build.sh lint
     LNT_EXIT=$?
-    exit $((FMT_EXIT + LNT_EXIT))
+    exit $((FMT_EXIT != 0 || LNT_EXIT != 0))
 fi
 
 if [ "$1" = "format" ]
