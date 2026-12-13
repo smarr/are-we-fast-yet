@@ -20,32 +20,29 @@
 -- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 -- THE SOFTWARE.
 
-local permute = {} do
+local _permute_fn
+if _VERSION < 'Lua 5.3' then
+    _permute_fn = require 'permute-fn'
+else
+    _permute_fn = require 'permute-fn-53'
+end
+
+local permute = {count = 0, checksum = 0, v = nil} do
 setmetatable(permute, {__index = require'benchmark'})
 
 function permute:benchmark ()
     self.count = 0
-    self.v = {0, 0, 0, 0, 0, 0}
-    self:permute(6)
-    return self.count
+    self.checksum = 0
+    self.v = {0, 1, 2, 3, 4, 5, 6}
+    self:permute(7)
+    return self.checksum
 end
 
 function permute:verify_result (result)
-    return 8660 == result
+    return 720 == result and 8660 == self.count
 end
 
-function permute:permute (n)
-    self.count = self.count + 1
-    if n ~= 0 then
-        local n1 = n - 1
-        self:permute(n1)
-        for i = n, 1, -1 do
-            self:swap(n, i)
-            self:permute(n1)
-            self:swap(n, i)
-        end
-    end
-end
+permute.permute = _permute_fn
 
 function permute:swap (i, j)
     local tmp = self.v[i]

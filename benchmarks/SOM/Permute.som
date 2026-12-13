@@ -21,28 +21,36 @@ THE SOFTWARE.
 "
 Permute = Benchmark (
 
-  | count v |
+  | count checksum v |
+
+  initialize = (
+    count    := 0.
+    checksum := 0.
+  )
   
   benchmark = (
-    count := 0.
-    v     := Array new: 6 withAll: 0.
-    self permute: 6.
-    ^ count
+    count    := 0.
+    checksum := 0.
+    v        := #(0 1 2 3 4 5 6).
+    self permute: 7.
+    ^ checksum
   )
   
   verifyResult: result = (
-    ^ 8660 = result
+    ^ 720 = result and: [ 8660 = count ]
   )
   
   permute: n = (
     count := count + 1.
-    (n <> 0)
+    (n <> 1)
       ifTrue: [
         self permute: n - 1.
-        n downTo: 1 do: [ :i |
+        n - 1 downTo: 1 do: [ :i |
           self swap: n with: i.
           self permute: n - 1.
           self swap: n with: i ] ]
+      ifFalse: [
+        checksum := ((checksum * 31) + (v at: 1)) & 65535 ]
   )
   
   swap: i with: j = (

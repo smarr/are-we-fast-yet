@@ -20,28 +20,31 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-public final class Permute extends Benchmark {
+final class Permute extends Benchmark {
   private int count;
+  private int checksum;
   private int[] v;
 
   @Override
   public Object benchmark() {
     count = 0;
-    v = new int[6];
-    permute(6);
-    return count;
+    checksum = 0;
+    v = new int[] {0, 1, 2, 3, 4, 5, 6};
+    permute(7);
+    return checksum;
   }
 
   void permute(final int n) {
     count++;
-    if (n != 0) {
-      int n1 = n - 1;
-      permute(n1);
-      for (int i = n1; i >= 0; i--) {
-        swap(n1, i);
-        permute(n1);
-        swap(n1, i);
+    if (n != 1) {
+      permute(n - 1);
+      for (int i = n - 2; i >= 0; i--) {
+        swap(n - 1, i);
+        permute(n - 1);
+        swap(n - 1, i);
       }
+    } else {
+      checksum = ((checksum * 31) + v[0]) & 65535;
     }
   }
 
@@ -53,6 +56,6 @@ public final class Permute extends Benchmark {
 
   @Override
   public boolean verifyResult(final Object result) {
-    return (int) result == 8660;
+    return (int) result == 720 && count == 8660;
   }
 }
