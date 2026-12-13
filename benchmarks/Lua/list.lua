@@ -46,11 +46,11 @@ end
 
 end -- class Element
 
-local list = {takCount = 0} do
+local list = {tak_count = 0} do
 setmetatable(list, {__index = require'benchmark'})
 
 function list:benchmark ()
-    self.takCount = 0
+    self.tak_count = 0
     local result = self:tak(self:make_list(15),
                              self:make_list(10),
                              self:make_list(6))
@@ -78,7 +78,7 @@ function list:is_shorter_than (x, y)
 end
 
 function list:tak (x, y, z)
-    self.takCount = self.takCount + 1
+    self.tak_count = self.tak_count + 1
     if self:is_shorter_than(y, x) then
         return self:tak(self:tak(x.next, y, z),
                          self:tak(y.next, z, x),
@@ -89,7 +89,7 @@ function list:tak (x, y, z)
 end
 
 function list:verify_result (result)
-    return 65 == result and 2809 == self.takCount
+    return 65 == result and 2809 == self.tak_count
 end
 
 end -- object list
