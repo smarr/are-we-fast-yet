@@ -30,16 +30,20 @@ class Queens < Benchmark
     @free_rows  = nil
     @free_mins  = nil
     @queen_rows = nil
+    @count      = 0
+    @checksum   = 0
   end
 
   def benchmark
+    @count = 0
+    @checksum = 0
     result = true
     10.times { result &&= queens }
     result
   end
 
   def verify_result(result)
-    result
+    result && @count == 1130 && @checksum == 20_884
   end
 
   def queens
@@ -48,10 +52,13 @@ class Queens < Benchmark
     @free_mins  = Array.new(16, true)
     @queen_rows = Array.new( 8, -1)
 
-    place_queen(0)
+    result = place_queen(0)
+    @checksum = ((((@checksum * 31) + @queen_rows[0]) * 31) + @queen_rows[7]) & 65_535
+    result
   end
 
   def place_queen(c)
+    @count += 1
     8.times do |r|
       if get_row_column(r, c)
         @queen_rows[r] = c

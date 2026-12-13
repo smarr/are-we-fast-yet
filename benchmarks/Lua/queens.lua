@@ -20,10 +20,21 @@
 -- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 -- THE SOFTWARE.
 
-local queens = {free_maxs = nil, free_rows = nil, free_mins = nil, queen_rows = nil} do
+local band
+if _VERSION < 'Lua 5.3' then
+    local bit = bit32 or require'bit'
+    band = bit.band
+else
+    band = assert(load'--[[band]] return function (a, b) return a & b end')()
+end
+
+local queens = {count = 0, checksum = 0,
+                free_maxs = nil, free_rows = nil, free_mins = nil, queen_rows = nil} do
 setmetatable(queens, {__index = require'benchmark'})
 
 function queens:benchmark ()
+    self.count = 0
+    self.checksum = 0
     local result = true
     for _ = 1, 10 do
         result = result and self:queens()
@@ -32,7 +43,7 @@ function queens:benchmark ()
 end
 
 function queens:verify_result (result)
-    return result
+    return result and 1130 == self.count and 20884 == self.checksum
 end
 
 function queens:queens ()
@@ -42,10 +53,14 @@ function queens:queens ()
     self.free_mins  = {true, true, true, true, true, true, true, true,
                        true, true, true, true, true, true, true, true}
     self.queen_rows = {-1,   -1,   -1,   -1,   -1,   -1,   -1,   -1}
-    return self:place_queen(1)
+    local result = self:place_queen(1)
+    self.checksum = band((((self.checksum * 31) + (self.queen_rows[1] - 1)) * 31)
+                         + (self.queen_rows[8] - 1), 65535)
+    return result
 end
 
 function queens:place_queen (c)
+    self.count = self.count + 1
     for r = 1, 8 do
         if self:get_row_column(r, c) then
             self.queen_rows[r] = c

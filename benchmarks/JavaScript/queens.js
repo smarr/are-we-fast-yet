@@ -31,9 +31,13 @@ class Queens extends Benchmark {
     this.freeRows = null;
     this.freeMins = null;
     this.queenRows = null;
+    this.count = 0;
+    this.checksum = 0;
   }
 
   benchmark() {
+    this.count = 0;
+    this.checksum = 0;
     let result = true;
     for (let i = 0; i < 10; i += 1) {
       result = result && this.queens();
@@ -42,7 +46,7 @@ class Queens extends Benchmark {
   }
 
   verifyResult(result) {
-    return result;
+    return result && this.count === 1130 && this.checksum === 20884;
   }
 
   queens() {
@@ -51,10 +55,15 @@ class Queens extends Benchmark {
     this.freeMins = new Array(16).fill(true);
     this.queenRows = new Array(8).fill(-1);
 
-    return this.placeQueen(0);
+    const result = this.placeQueen(0);
+    this.checksum =
+      ((this.checksum * 31 + this.queenRows[0]) * 31 + this.queenRows[7]) &
+      65535;
+    return result;
   }
 
   placeQueen(c) {
+    this.count += 1;
     for (let r = 0; r < 8; r += 1) {
       if (this.getRowColumn(r, c)) {
         this.queenRows[r] = c;

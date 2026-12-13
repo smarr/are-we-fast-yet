@@ -11,6 +11,8 @@ class Queens final : public Benchmark {
   bool* free_rows{nullptr};
   bool* free_mins{nullptr};
   int32_t* queen_rows{nullptr};
+  int32_t count{0};
+  int32_t checksum{0};
 
   bool queens() {
     free_rows = new bool[8];
@@ -23,6 +25,7 @@ class Queens final : public Benchmark {
     std::fill_n(queen_rows, 8, -1);
 
     const bool result = place_queen(0);
+    checksum = ((((checksum * 31) + queen_rows[0]) * 31) + queen_rows[7]) & 65535;
 
     delete[] free_rows;
     delete[] free_maxs;
@@ -33,6 +36,7 @@ class Queens final : public Benchmark {
   }
 
   bool place_queen(int32_t c) {
+    count += 1;
     for (int32_t r = 0; r < 8; r += 1) {
       if (get_row_column(r, c)) {
         queen_rows[r] = c;
@@ -63,6 +67,8 @@ class Queens final : public Benchmark {
 
  public:
   std::any benchmark() override {
+    count = 0;
+    checksum = 0;
     bool result = true;
     for (int32_t i = 0; i < 10; i += 1) {
       result = result && queens();
@@ -71,6 +77,6 @@ class Queens final : public Benchmark {
   }
 
   bool verify_result(std::any result) override {
-    return std::any_cast<bool>(result);
+    return std::any_cast<bool>(result) && 1130 == count && 20884 == checksum;
   }
 };
