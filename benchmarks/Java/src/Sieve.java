@@ -22,7 +22,7 @@
  */
 import java.util.Arrays;
 
-public class Sieve extends Benchmark {
+final class Sieve extends Benchmark {
 
   @Override
   public Object benchmark() {
