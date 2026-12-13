@@ -53,7 +53,7 @@ class MandelbrotSuite usingPlatform: platform andHarness: harness = (
       ^ self verify: (self mandelbrot: innerIterations) inner: innerIterations
     )
 
-    verify: result inner: innerIterations = (
+    private verify: result inner: innerIterations = (
       innerIterations = 1    ifTrue: [ ^ result = 128      ].
       innerIterations = 30   ifTrue: [ ^ result = 13243    ].
       innerIterations = 50   ifTrue: [ ^ result = 37233    ].
@@ -73,7 +73,7 @@ class MandelbrotSuite usingPlatform: platform andHarness: harness = (
       ^ false
     )
 
-    mandelbrot: size = (
+    private mandelbrot: size = (
       | sum byteAcc bitNum y |
       sum::     0.
       byteAcc:: 0.

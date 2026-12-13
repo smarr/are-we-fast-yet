@@ -31,7 +31,7 @@ final class Sieve extends Benchmark {
     return sieve(flags, 5000);
   }
 
-  int sieve(final boolean[] flags, final int size) {
+  private int sieve(final boolean[] flags, final int size) {
     int primeCount = 0;
 
     for (int i = 2; i <= size; i++) {
