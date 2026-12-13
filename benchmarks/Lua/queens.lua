@@ -20,7 +20,7 @@
 -- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 -- THE SOFTWARE.
 
-local queens = {} do
+local queens = {free_maxs = nil, free_rows = nil, free_mins = nil, queen_rows = nil} do
 setmetatable(queens, {__index = require'benchmark'})
 
 function queens:benchmark ()

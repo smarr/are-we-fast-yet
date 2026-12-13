@@ -5,7 +5,7 @@
 
 #include "benchmark.h"
 
-class Queens : public Benchmark {
+class Queens final : public Benchmark {
  private:
   bool* free_maxs{nullptr};
   bool* free_rows{nullptr};

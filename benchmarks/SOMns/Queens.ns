@@ -31,7 +31,7 @@ class QueensSuite usingPlatform: platform andHarness: harness = (
     public benchmark = (
       | result |
       result:: true.
-      1 to: 10 do: [ :i | result:: result and: self queens ].
+      1 to: 10 do: [ :i | result:: result and: [ self queens ] ].
       ^ result
     )
 
@@ -60,7 +60,7 @@ class QueensSuite usingPlatform: platform andHarness: harness = (
     )
 
     private row: r column: c = (
-      ^(freeRows at: r) && (freeMaxs at: c + r) && (freeMins at: c - r + 8)
+      ^ (freeRows at: r) and: [ (freeMaxs at: c + r) and: [ freeMins at: c - r + 8 ] ]
     )
 
     private row: r column: c put: v = (

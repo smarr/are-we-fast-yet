@@ -22,7 +22,7 @@
  */
 import java.util.Arrays;
 
-public class Queens extends Benchmark {
+final class Queens extends Benchmark {
 
   private boolean[] freeMaxs;
   private boolean[] freeRows;
