@@ -20,12 +20,11 @@
 -- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 -- THE SOFTWARE.
 
-local band
+local _queens_fn
 if _VERSION < 'Lua 5.3' then
-    local bit = bit32 or require'bit'
-    band = bit.band
+    _queens_fn = require 'queens-fn'
 else
-    band = assert(load'--[[band]] return function (a, b) return a & b end')()
+    _queens_fn = require 'queens-fn-53'
 end
 
 local queens = {count = 0, checksum = 0,
@@ -46,18 +45,7 @@ function queens:verify_result (result)
     return result and 1130 == self.count and 20884 == self.checksum
 end
 
-function queens:queens ()
-    self.free_rows  = {true, true, true, true, true, true, true, true}
-    self.free_maxs  = {true, true, true, true, true, true, true, true,
-                       true, true, true, true, true, true, true, true}
-    self.free_mins  = {true, true, true, true, true, true, true, true,
-                       true, true, true, true, true, true, true, true}
-    self.queen_rows = {-1,   -1,   -1,   -1,   -1,   -1,   -1,   -1}
-    local result = self:place_queen(1)
-    self.checksum = band((((self.checksum * 31) + (self.queen_rows[1] - 1)) * 31)
-                         + (self.queen_rows[8] - 1), 65535)
-    return result
-end
+queens.queens = _queens_fn
 
 function queens:place_queen (c)
     self.count = self.count + 1
