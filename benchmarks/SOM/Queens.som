@@ -21,28 +21,40 @@ THE SOFTWARE.
 "
 Queens = Benchmark (
 
-  | freeMaxs freeRows freeMins queenRows |
+  | freeMaxs freeRows freeMins queenRows count checksum |
+
+  initialize = (
+    count    := 0.
+    checksum := 0.
+  )
   
   benchmark = (
     | result |
-    result := true.
-    1 to: 10 do: [ :i | result := result and: self queens ].
+    count    := 0.
+    checksum := 0.
+    result   := true.
+    1 to: 10 do: [ :i | result := result and: [ self queens ] ].
     ^ result
   )
   
   verifyResult: result = (
-    ^ result
+    ^ result and: [ 1130 = count and: [ 20884 = checksum ] ]
   )
   
   queens = (
+    | result |
     freeRows  := Array new:  8 withAll: true.
     freeMaxs  := Array new: 16 withAll: true.
     freeMins  := Array new: 16 withAll: true.
     queenRows := Array new:  8 withAll: -1.
-    ^ self placeQueen: 1
+    result := self placeQueen: 1.
+    checksum := ((((checksum * 31) + ((queenRows at: 1) - 1)) * 31)
+                 + ((queenRows at: 8) - 1)) & 65535.
+    ^ result
   )
   
   placeQueen: c = (
+    count := count + 1.
     1 to: 8 do: [ :r | 
       (self row: r column: c)
         ifTrue: [
@@ -55,7 +67,7 @@ Queens = Benchmark (
   )
   
   row: r column: c = (
-    ^ (freeRows at: r) && (freeMaxs at: c + r) && (freeMins at: c - r + 8)
+    ^ (freeRows at: r) and: [ (freeMaxs at: c + r) and: [ freeMins at: c - r + 8 ] ]
   )
   
   row: r column: c put: v = (

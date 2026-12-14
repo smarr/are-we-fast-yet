@@ -22,15 +22,19 @@
  */
 import java.util.Arrays;
 
-public class Queens extends Benchmark {
+final class Queens extends Benchmark {
 
   private boolean[] freeMaxs;
   private boolean[] freeRows;
   private boolean[] freeMins;
   private int[] queenRows;
+  private int count;
+  private int checksum;
 
   @Override
   public Object benchmark() {
+    count = 0;
+    checksum = 0;
     boolean result = true;
     for (int i = 0; i < 10; i++) {
       result = result && queens();
@@ -48,10 +52,13 @@ public class Queens extends Benchmark {
     queenRows = new int[8];
     Arrays.fill(queenRows, -1);
 
-    return placeQueen(0);
+    final boolean result = placeQueen(0);
+    checksum = ((((checksum * 31) + queenRows[0]) * 31) + queenRows[7]) & 65535;
+    return result;
   }
 
   private boolean placeQueen(final int c) {
+    count++;
     for (int r = 0; r < 8; r++) {
       if (getRowColumn(r, c)) {
         queenRows[r] = c;
@@ -82,6 +89,6 @@ public class Queens extends Benchmark {
 
   @Override
   public boolean verifyResult(final Object result) {
-    return (boolean) result;
+    return (boolean) result && 1130 == count && 20884 == checksum;
   }
 }

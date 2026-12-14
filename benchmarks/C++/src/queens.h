@@ -1,41 +1,47 @@
 #pragma once
 
-#include <algorithm>
 #include <any>
+#include <array>
 
 #include "benchmark.h"
 
-class Queens : public Benchmark {
+class Queens final : public Benchmark {
  private:
-  bool* free_maxs{nullptr};
-  bool* free_rows{nullptr};
-  bool* free_mins{nullptr};
-  int32_t* queen_rows{nullptr};
+  std::array<bool, 16>* free_maxs{nullptr};
+  std::array<bool, 8>* free_rows{nullptr};
+  std::array<bool, 16>* free_mins{nullptr};
+  std::array<int32_t, 8>* queen_rows{nullptr};
+  int32_t count{0};
+  int32_t checksum{0};
 
   bool queens() {
-    free_rows = new bool[8];
-    std::fill_n(free_rows, 8, true);
-    free_maxs = new bool[16];
-    std::fill_n(free_maxs, 16, true);
-    free_mins = new bool[16];
-    std::fill_n(free_mins, 16, true);
-    queen_rows = new int32_t[8];
-    std::fill_n(queen_rows, 8, -1);
+    free_rows = new std::array<bool, 8>;
+    free_rows->fill(true);
+    free_maxs = new std::array<bool, 16>;
+    free_maxs->fill(true);
+    free_mins = new std::array<bool, 16>;
+    free_mins->fill(true);
+    queen_rows = new std::array<int32_t, 8>;
+    queen_rows->fill(-1);
 
     const bool result = place_queen(0);
+    checksum =
+        ((((checksum * 31) + queen_rows->at(0)) * 31) + queen_rows->at(7)) &
+        65535;
 
-    delete[] free_rows;
-    delete[] free_maxs;
-    delete[] free_mins;
-    delete[] queen_rows;
+    delete free_rows;
+    delete free_maxs;
+    delete free_mins;
+    delete queen_rows;
 
     return result;
   }
 
   bool place_queen(int32_t c) {
+    count += 1;
     for (int32_t r = 0; r < 8; r += 1) {
       if (get_row_column(r, c)) {
-        queen_rows[r] = c;
+        queen_rows->at(r) = c;
         set_row_column(r, c, false);
 
         if (c == 7) {
@@ -52,17 +58,19 @@ class Queens : public Benchmark {
   }
 
   bool get_row_column(int32_t r, int32_t c) {
-    return free_rows[r] && free_maxs[c + r] && free_mins[c - r + 7];
+    return free_rows->at(r) && free_maxs->at(c + r) && free_mins->at(c - r + 7);
   }
 
   void set_row_column(int32_t r, int32_t c, bool v) {
-    free_rows[r] = v;
-    free_maxs[c + r] = v;
-    free_mins[c - r + 7] = v;
+    free_rows->at(r) = v;
+    free_maxs->at(c + r) = v;
+    free_mins->at(c - r + 7) = v;
   }
 
  public:
   std::any benchmark() override {
+    count = 0;
+    checksum = 0;
     bool result = true;
     for (int32_t i = 0; i < 10; i += 1) {
       result = result && queens();
@@ -71,6 +79,6 @@ class Queens : public Benchmark {
   }
 
   bool verify_result(std::any result) override {
-    return std::any_cast<bool>(result);
+    return std::any_cast<bool>(result) && 1130 == count && 20884 == checksum;
   }
 };

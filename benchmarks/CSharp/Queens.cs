@@ -6,9 +6,13 @@ internal sealed class Queens : Benchmark
   private bool[] _freeRows = null!;
   private bool[] _freeMins = null!;
   private int[] _queenRows = null!;
+  private int _count;
+  private int _checksum;
 
   public override object Execute()
   {
+    _count = 0;
+    _checksum = 0;
     bool result = true;
     for (int i = 0; i < 10; i++)
     {
@@ -29,11 +33,15 @@ internal sealed class Queens : Benchmark
     _queenRows = new int[8];
     Array.Fill(_queenRows, -1);
 
-    return PlaceQueen(0);
+    bool result = PlaceQueen(0);
+    _checksum = ((((_checksum * 31) + _queenRows[0]) * 31) + _queenRows[7]) & 65535;
+
+    return result;
   }
 
   private bool PlaceQueen(int c)
   {
+    _count++;
     for (int r = 0; r < 8; r++)
     {
       if (GetRowColumn(r, c))
@@ -67,5 +75,5 @@ internal sealed class Queens : Benchmark
     _freeMins[c - r + 7] = v;
   }
 
-  public override bool VerifyResult(object result) => (bool)result;
+  public override bool VerifyResult(object result) => (bool)result && _count == 1130 && _checksum == 20884;
 }

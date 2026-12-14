@@ -28,15 +28,19 @@ class Queens(Benchmark):
         self._free_rows = None
         self._free_mins = None
         self._queen_rows = None
+        self._count = 0
+        self._checksum = 0
 
     def benchmark(self):
+        self._count = 0
+        self._checksum = 0
         result = True
         for _ in range(10):
             result = result and self.queens()
         return result
 
     def verify_result(self, result):
-        return result
+        return result and self._count == 1130 and self._checksum == 20884
 
     def queens(self):
         self._free_rows = [True] * 8
@@ -44,9 +48,14 @@ class Queens(Benchmark):
         self._free_mins = [True] * 16
         self._queen_rows = [-1] * 8
 
-        return self.place_queen(0)
+        result = self.place_queen(0)
+        self._checksum = (
+            (((self._checksum * 31) + self._queen_rows[0]) * 31) + self._queen_rows[7]
+        ) & 65535
+        return result
 
     def place_queen(self, c):
+        self._count += 1
         for r in range(8):
             if self.get_row_column(r, c):
                 self._queen_rows[r] = c

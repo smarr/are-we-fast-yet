@@ -27,27 +27,36 @@ class QueensSuite usingPlatform: platform andHarness: harness = (
     private freeRows ::= nil.
     private freeMins ::= nil.
     private queenRows ::= nil.
+    private count     ::= 0.
+    private checksum  ::= 0.
   |)(
     public benchmark = (
       | result |
-      result:: true.
-      1 to: 10 do: [ :i | result:: result and: self queens ].
+      count::    0.
+      checksum:: 0.
+      result::   true.
+      1 to: 10 do: [ :i | result:: result and: [ self queens ] ].
       ^ result
     )
 
     public verifyResult: result = (
-      ^ result
+      ^ result and: [ 1130 = count and: [ 20884 = checksum ] ]
     )
 
     private queens = (
+      | result |
       freeRows::  Array new:  8 withAll: true.
       freeMaxs::  Array new: 16 withAll: true.
       freeMins::  Array new: 16 withAll: true.
       queenRows:: Array new:  8 withAll: -1.
-      ^ self placeQueen: 1
+      result:: self placeQueen: 1.
+      checksum:: ((((checksum * 31) + ((queenRows at: 1) - 1)) * 31)
+                  + ((queenRows at: 8) - 1)) & 65535.
+      ^ result
     )
 
     private placeQueen: c = (
+      count:: count + 1.
       1 to: 8 do: [ :r |
         (self row: r column: c)
           ifTrue: [
@@ -60,7 +69,7 @@ class QueensSuite usingPlatform: platform andHarness: harness = (
     )
 
     private row: r column: c = (
-      ^(freeRows at: r) && (freeMaxs at: c + r) && (freeMins at: c - r + 8)
+      ^ (freeRows at: r) and: [ (freeMaxs at: c + r) and: [ freeMins at: c - r + 8 ] ]
     )
 
     private row: r column: c put: v = (

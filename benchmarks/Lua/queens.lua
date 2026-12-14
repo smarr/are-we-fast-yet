@@ -20,10 +20,20 @@
 -- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 -- THE SOFTWARE.
 
-local queens = {} do
+local _queens_fn
+if _VERSION < 'Lua 5.3' then
+    _queens_fn = require 'queens-fn'
+else
+    _queens_fn = require 'queens-fn-53'
+end
+
+local queens = {count = 0, checksum = 0,
+                free_maxs = nil, free_rows = nil, free_mins = nil, queen_rows = nil} do
 setmetatable(queens, {__index = require'benchmark'})
 
 function queens:benchmark ()
+    self.count = 0
+    self.checksum = 0
     local result = true
     for _ = 1, 10 do
         result = result and self:queens()
@@ -32,20 +42,13 @@ function queens:benchmark ()
 end
 
 function queens:verify_result (result)
-    return result
+    return result and 1130 == self.count and 20884 == self.checksum
 end
 
-function queens:queens ()
-    self.free_rows  = {true, true, true, true, true, true, true, true}
-    self.free_maxs  = {true, true, true, true, true, true, true, true,
-                       true, true, true, true, true, true, true, true}
-    self.free_mins  = {true, true, true, true, true, true, true, true,
-                       true, true, true, true, true, true, true, true}
-    self.queen_rows = {-1,   -1,   -1,   -1,   -1,   -1,   -1,   -1}
-    return self:place_queen(1)
-end
+queens.queens = _queens_fn
 
 function queens:place_queen (c)
+    self.count = self.count + 1
     for r = 1, 8 do
         if self:get_row_column(r, c) then
             self.queen_rows[r] = c
