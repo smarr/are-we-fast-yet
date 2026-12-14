@@ -22,7 +22,7 @@
 
 local Random = require'som'.Random
 
-local storage = {} do
+local storage = {count = 0} do
 setmetatable(storage, {__index = require'benchmark'})
 
 function storage:benchmark ()

@@ -7,7 +7,7 @@
 #include "benchmark.h"
 #include "som/random.h"
 
-class ArrayTree {
+class ArrayTree final {
  public:
   ArrayTree* children{nullptr};
 
@@ -15,7 +15,7 @@ class ArrayTree {
   ~ArrayTree() { delete[] children; }
 };
 
-class Storage : public Benchmark {
+class Storage final : public Benchmark {
  private:
   int32_t count{0};
 

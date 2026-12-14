@@ -23,7 +23,7 @@
 import java.util.Arrays;
 import som.Random;
 
-public final class Storage extends Benchmark {
+final class Storage extends Benchmark {
 
   private int count;
 
