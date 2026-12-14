@@ -1,7 +1,12 @@
 #pragma once
 
 #include <any>
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <exception>
 #include <string>
+#include <utility>
 
 #include "benchmark.h"
 #include "som/error.h"

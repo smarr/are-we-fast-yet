@@ -1,6 +1,7 @@
 #pragma once
 
-#include <memory>
+#include <cstdint>
+
 #include "vector.h"
 
 template <typename K, typename V>

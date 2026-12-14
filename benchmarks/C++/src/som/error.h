@@ -1,6 +1,7 @@
 
 #pragma once
 
+#include <exception>
 #include <string>
 
 class Error : virtual public std::exception {

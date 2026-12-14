@@ -1,8 +1,12 @@
 #pragma once
 
 #include <chrono>
-#include <cstdio>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <string>
 
+#include "benchmark.h"
 #include "bounce.h"
 #include "cd.h"
 #include "deltablue.h"

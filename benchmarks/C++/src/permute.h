@@ -2,6 +2,7 @@
 
 #include <any>
 #include <array>
+#include <cstdint>
 
 #include "benchmark.h"
 

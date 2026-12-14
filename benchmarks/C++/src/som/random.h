@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 class Random {
  private:
   int32_t seed{74755};

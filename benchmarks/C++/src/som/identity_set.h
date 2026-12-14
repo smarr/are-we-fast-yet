@@ -2,7 +2,7 @@
 
 #include "set.h"
 
-#include <cstdint>
+#include <cstddef>
 
 template <typename E>
 class IdentitySet : public Set<E> {

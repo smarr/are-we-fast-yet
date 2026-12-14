@@ -1,11 +1,18 @@
 #pragma once
 
+#include <algorithm>
 #include <any>
+#include <array>
 #include <cstdint>
+#include <iostream>
 #include <limits>
 
+#include "benchmark.h"
 #include "som/error.h"
+#include "som/identity_dictionary.h"
 #include "som/identity_set.h"
+#include "som/set.h"
+#include "som/vector.h"
 
 using std::cout;
 

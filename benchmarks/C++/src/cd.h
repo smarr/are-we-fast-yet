@@ -2,6 +2,9 @@
 
 #include <any>
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <functional>
 #include <iostream>
 #include <optional>
 

@@ -11,7 +11,7 @@ Checks:          '*,
                   -cppcoreguidelines-avoid-const-or-ref-data-members,
                   -cppcoreguidelines-avoid-do-while,
                   -cppcoreguidelines-avoid-magic-numbers,
-                  -cppcoreguidelines-avoid-non-const-global-variables
+                  -cppcoreguidelines-avoid-non-const-global-variables,
                   -cppcoreguidelines-non-private-member-variables-in-classes,
                   -cppcoreguidelines-pro-bounds-constant-array-index,
                   -cppcoreguidelines-non-private-member-variables-in-classes,

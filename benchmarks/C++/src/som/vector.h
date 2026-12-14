@@ -1,10 +1,10 @@
 #pragma once
 
 #include <algorithm>
+#include <cstddef>
+#include <cstdlib>
 #include <functional>
 #include <iostream>
-#include <memory>
-#include <stdexcept>
 #include <utility>
 
 constexpr const size_t INITIAL_SIZE = 10;
