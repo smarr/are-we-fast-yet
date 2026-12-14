@@ -1,6 +1,10 @@
 #pragma once
 
 #include <any>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
 
 #include "benchmark.h"
 #include "som/error.h"

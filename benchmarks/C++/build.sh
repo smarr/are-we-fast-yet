@@ -94,7 +94,8 @@ if [ "$1" = "lint" ]
 then
   CMD=clang-tidy$CMD_VERSION
   type -P "$CMD" || CMD=clang-tidy
-  exec $CMD --config-file=.clang-tidy --warnings-as-errors='*' -header-filter=.* src/*.cpp
+  exec $CMD --config-file=.clang-tidy --warnings-as-errors='*' \
+    $(find src -name '*.cpp' -o -name '*.h' | sort) -- -x c++-header $COMP_OPT
 fi
 
 if [ "$1" = "leak-san" ]

@@ -5,6 +5,8 @@
 
 #include <any>
 #include <array>
+#include <cstdint>
+#include <cstdlib>
 
 class Ball final {
  private:

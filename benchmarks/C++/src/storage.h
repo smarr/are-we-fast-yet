@@ -1,7 +1,8 @@
 #pragma once
 
 #include <any>
-#include <vector>
+#include <cstddef>
+#include <cstdint>
 
 #include "benchmark.h"
 #include "som/random.h"

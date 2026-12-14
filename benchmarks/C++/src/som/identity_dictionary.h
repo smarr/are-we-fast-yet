@@ -1,6 +1,6 @@
 #pragma once
 
-#include <memory>
+#include <cstdint>
 #include "dictionary.h"
 
 template <typename K, typename V>

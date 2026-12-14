@@ -1,6 +1,8 @@
 #pragma once
 
 #include <any>
+#include <cstdint>
+#include <functional>
 
 #include "benchmark.h"
 #include "memory/object_tracker.h"
@@ -637,7 +639,7 @@ class Planner {
     Strength::initializeConstants();
     Planner planner = Planner();
     auto* vars = new Variable*[n + 1];
-    for (int32_t i = 0; i < n + 1; i += 1) {
+    for (int32_t i = 0; i <= n; i += 1) {
       vars[i] = new Variable();
     }
     for (int32_t i = 0; i < n; i += 1) {
@@ -645,6 +647,8 @@ class Planner {
       Variable* v2 = vars[i + 1];
       new EqualityConstraint(v1, v2, &Strength::REQUIRED, &planner);
     }
+    // n is the number of inner iterations, at least 1
+    // NOLINTNEXTLINE(clang-analyzer-security.ArrayBound)
     new StayConstraint(vars[n], &Strength::STRONG_DEFAULT, &planner);
 
     auto* editC = new EditConstraint(vars[0], &Strength::PREFERRED, &planner);

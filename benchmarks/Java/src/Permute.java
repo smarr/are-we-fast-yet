@@ -34,7 +34,7 @@ final class Permute extends Benchmark {
     return checksum;
   }
 
-  void permute(final int n) {
+  private void permute(final int n) {
     count++;
     if (n != 1) {
       permute(n - 1);
