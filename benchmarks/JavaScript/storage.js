@@ -28,23 +28,27 @@ class Storage extends Benchmark {
   constructor() {
     super();
     this.count = 0;
+    this.leafSum = 0;
   }
 
   benchmark() {
     const random = new Random();
     this.count = 0;
+    this.leafSum = 0;
     this.buildTreeDepth(7, random);
-    return this.count;
+    return this.leafSum;
   }
 
   verifyResult(result) {
-    return 5461 === result;
+    return result === 22420 && this.count === 5461;
   }
 
   buildTreeDepth(depth, random) {
     this.count += 1;
     if (depth === 1) {
-      return new Array((random.next() % 10) + 1);
+      const leaf = new Array((random.next() % 10) + 1);
+      this.leafSum += leaf.length;
+      return leaf;
     }
     const arr = new Array(4);
     for (let i = 0; i < 4; i += 1) {

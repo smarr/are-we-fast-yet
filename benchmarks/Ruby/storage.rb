@@ -28,24 +28,28 @@ require_relative 'som'
 class Storage < Benchmark
   def initialize
     @count = 0
+    @leaf_sum = 0
   end
 
   def benchmark
     random = Random.new
     @count = 0
+    @leaf_sum = 0
     build_tree_depth(7, random)
-    @count
+    @leaf_sum
   end
 
   def verify_result(result)
-    5461 == result
+    result == 22_420 && @count == 5461
   end
 
   def build_tree_depth(depth, random)
     @count += 1
 
     if depth == 1
-      Array.new(random.next % 10 + 1)
+      leaf = Array.new(random.next % 10 + 1)
+      @leaf_sum += leaf.size
+      leaf
     else
       Array.new(4) { build_tree_depth(depth - 1, random) }
     end

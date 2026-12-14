@@ -3,13 +3,15 @@ namespace Benchmarks;
 internal sealed class Storage : Benchmark
 {
   private int _count;
+  private int _leafSum;
 
   public override object Execute()
   {
     Random random = new();
     _count = 0;
+    _leafSum = 0;
     BuildTreeDepth(7, random);
-    return _count;
+    return _leafSum;
   }
 
   private object BuildTreeDepth(int depth, Random random)
@@ -17,7 +19,9 @@ internal sealed class Storage : Benchmark
     _count++;
     if (depth == 1)
     {
-      return new object[random.Next() % 10 + 1];
+      object[] leaf = new object[random.Next() % 10 + 1];
+      _leafSum += leaf.Length;
+      return leaf;
     }
 
     object[] arr = new object[4];
@@ -29,5 +33,5 @@ internal sealed class Storage : Benchmark
     return arr;
   }
 
-  public override bool VerifyResult(object result) => 5461 == (int)result;
+  public override bool VerifyResult(object result) => (int)result == 22420 && _count == 5461;
 }
