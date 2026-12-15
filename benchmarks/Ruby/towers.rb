@@ -32,6 +32,14 @@ class TowersDisk
     @size = size
     @next = nil
   end
+
+  def pile_size
+    unless @next
+      1
+    else
+      1 + @next.pile_size
+    end
+  end
 end
 
 class Towers < Benchmark
@@ -49,7 +57,11 @@ class Towers < Benchmark
   end
 
   def verify_result(result)
-    8191 == result
+    result == 8191 &&
+      @piles[0].nil? &&
+      !@piles[1].nil? &&
+      @piles[1].pile_size == 13 &&
+      @piles[2].nil?
   end
 
   def push_disk(disk, pile)
@@ -77,7 +89,7 @@ class Towers < Benchmark
   end
 
   def build_tower_at(pile, disks)
-    disks.downto(0) do |i|
+    disks.downto(1) do |i|
       push_disk(TowersDisk.new(i), pile)
     end
   end

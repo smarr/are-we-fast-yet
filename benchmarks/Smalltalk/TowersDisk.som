@@ -31,6 +31,8 @@ TowersDisk = (
   next        = ( ^ next        )
   next: value = ( next := value )
 
+  pileSize = ( next ifNil: [ ^ 1 ] ifNotNil: [ ^ 1 + next pileSize ] )
+
   -----------------------------------
 
   new: size  = ( ^ super new initialize: size )  

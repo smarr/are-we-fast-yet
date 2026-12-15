@@ -27,6 +27,11 @@ class _TowersDisk:
         self.size = size
         self.next = None
 
+    def pile_size(self):
+        if self.next is None:
+            return 1
+        return 1 + self.next.pile_size()
+
 
 class Towers(Benchmark):
     def __init__(self):
@@ -56,7 +61,7 @@ class Towers(Benchmark):
         self._moves_done += 1
 
     def _build_tower_at(self, pile, disks):
-        for i in range(disks, -1, -1):
+        for i in range(disks, 0, -1):
             self._push_disk(_TowersDisk(i), pile)
 
     def _move_disks(self, disks, from_pile, to_pile):
@@ -76,4 +81,10 @@ class Towers(Benchmark):
         return self._moves_done
 
     def verify_result(self, result):
-        return result == 8191
+        return (
+            result == 8191
+            and self._piles[0] is None
+            and self._piles[1] is not None
+            and self._piles[1].pile_size() == 13
+            and self._piles[2] is None
+        )
