@@ -20,7 +20,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-public final class Towers extends Benchmark {
+final class Towers extends Benchmark {
 
   private static final class TowersDisk {
     private final int size;

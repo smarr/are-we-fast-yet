@@ -8,7 +8,7 @@
 
 #include "benchmark.h"
 
-class TowersDisk {
+class TowersDisk final {
  private:
   const int32_t size;
   TowersDisk* next{nullptr};
@@ -25,7 +25,7 @@ class TowersDisk {
   void set_next(TowersDisk* disk) { next = disk; }
 };
 
-class Towers : public Benchmark {
+class Towers final : public Benchmark {
  private:
   std::array<TowersDisk*, 3> piles{};
   int32_t moves_done{0};
