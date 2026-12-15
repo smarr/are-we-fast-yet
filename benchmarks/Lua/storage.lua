@@ -22,18 +22,19 @@
 
 local Random = require'som'.Random
 
-local storage = {} do
+local storage = {count = 0, leaf_sum = 0} do
 setmetatable(storage, {__index = require'benchmark'})
 
 function storage:benchmark ()
     local random = Random.new()
     self.count = 0
+    self.leaf_sum = 0
     self:build_tree_depth(7, random)
-    return self.count
+    return self.leaf_sum
 end
 
 function storage:verify_result (result)
-    return 5461 == result
+    return 22420 == result and 5461 == self.count
 end
 
 function storage:build_tree_depth (depth, random)
@@ -41,7 +42,9 @@ function storage:build_tree_depth (depth, random)
     if depth == 1 then
         -- With Lua, an array cannot be pre-allocated.
         -- We just compute the size like in others languages.
-        return {n = random:next() % 10 + 1}
+        local leaf = {n = random:next() % 10 + 1}
+        self.leaf_sum = self.leaf_sum + leaf.n
+        return leaf
     else
         local arr = {n = 4}
         for i = 1, 4 do

@@ -25,24 +25,30 @@ class StorageSuite usingPlatform: platform andHarness: harness = (
 |
 ) (
   class Storage = Benchmark (
-  | private count ::= 0. |
+  | private count   ::= 0.
+    private leafSum ::= 0. |
   ) (
     public benchmark = (
       | random |
       random:: Random new.
       count:: 0.
+      leafSum:: 0.
       self buildTreeDepth: 7 with: random.
-      ^ count
+      ^ leafSum
     )
 
     public verifyResult: result = (
-      ^ 5461 = result
+      ^ 22420 = result and: [ 5461 = count ]
     )
 
     private buildTreeDepth: depth with: random = (
       count:: count + 1.
-      ^(depth = 1)
-          ifTrue:  [ Array new: random next % 10 + 1 ]
+      ^ depth = 1
+          ifTrue:  [
+              | leaf |
+              leaf:: Array new: random next % 10 + 1.
+              leafSum:: leafSum + leaf size.
+              leaf ]
           ifFalse: [
               Array new: 4 withAll: [ self buildTreeDepth: depth - 1 with: random ] ]
     )

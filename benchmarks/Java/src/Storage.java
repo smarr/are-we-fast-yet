@@ -23,22 +23,26 @@
 import java.util.Arrays;
 import som.Random;
 
-public final class Storage extends Benchmark {
+final class Storage extends Benchmark {
 
   private int count;
+  private int leafSum;
 
   @Override
   public Object benchmark() {
     Random random = new Random();
     count = 0;
+    leafSum = 0;
     buildTreeDepth(7, random);
-    return count;
+    return leafSum;
   }
 
   private Object buildTreeDepth(final int depth, final Random random) {
     count++;
     if (depth == 1) {
-      return new Object[random.next() % 10 + 1];
+      Object[] leaf = new Object[random.next() % 10 + 1];
+      leafSum += leaf.length;
+      return leaf;
     } else {
       Object[] arr = new Object[4];
       Arrays.setAll(arr, v -> buildTreeDepth(depth - 1, random));
@@ -48,6 +52,6 @@ public final class Storage extends Benchmark {
 
   @Override
   public boolean verifyResult(final Object result) {
-    return 5461 == (int) result;
+    return (int) result == 22420 && count == 5461;
   }
 }

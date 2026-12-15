@@ -21,28 +21,34 @@ THE SOFTWARE.
 "
 Storage = Benchmark (
 
-  | count |
+  | count leafSum |
   
   initialize = (
-    count := 0.
+    count   := 0.
+    leafSum := 0.
   )
   
   benchmark = (
     | random |
     random := SomRandom new.
-    count := 0.
+    count   := 0.
+    leafSum := 0.
     self buildTreeDepth: 7 with: random.
-    ^ count
+    ^ leafSum
   )
   
   verifyResult: result = (
-    ^ 5461 = result
+    ^ 22420 = result and: [ 5461 = count ]
   )
   
   buildTreeDepth: depth with: random = (
     count := count + 1.
-    ^ (depth = 1) 
-        ifTrue:  [ Array new: random next % 10 + 1 ]
+    ^ depth = 1
+        ifTrue:  [
+          | leaf |
+          leaf := Array new: random next % 10 + 1.
+          leafSum := leafSum + leaf size.
+          leaf ]
         ifFalse: [
           | arr |
           arr := Array new: 4.
