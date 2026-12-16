@@ -3,10 +3,9 @@
 #include <any>
 #include <array>
 #include <cstdint>
-#include <cstdlib>
-#include <iostream>
 
 #include "benchmark.h"
+#include "som/error.h"
 
 class TowersDisk final {
  private:
@@ -58,8 +57,7 @@ class Towers final : public Benchmark {
   void push_disk(TowersDisk* disk, int32_t pile) {
     TowersDisk* top = piles.at(pile);
     if (!(top == nullptr) && (disk->get_size() >= top->get_size())) {
-      std::cerr << "Cannot put a big disk on a smaller one";
-      exit(1);
+      throw Error("Cannot put a big disk on a smaller one");
     }
 
     disk->set_next(top);
@@ -69,8 +67,7 @@ class Towers final : public Benchmark {
   TowersDisk* pop_disk_from(int32_t pile) {
     TowersDisk* top = piles.at(pile);
     if (top == nullptr) {
-      std::cerr << "Attempting to remove a disk from an empty pile";
-      exit(1);
+      throw Error("Attempting to remove a disk from an empty pile");
     }
 
     piles.at(pile) = top->get_next();

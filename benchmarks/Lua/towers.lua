@@ -60,7 +60,7 @@ end
 function towers:push_disk (disk, pile)
     local top = self.piles[pile]
     if top and disk.size >= top.size then
-      error 'Cannot put a big disk on a smaller one'
+        error 'Cannot put a big disk on a smaller one'
     end
     disk.next = top
     self.piles[pile] = disk
@@ -68,7 +68,9 @@ end
 
 function towers:pop_disk_from (pile)
     local top = self.piles[pile]
-    assert(top, 'Attempting to remove a disk from an empty pile')
+    if not top then
+        error 'Attempting to remove a disk from an empty pile'
+    end
     self.piles[pile] = top.next
     top.next = nil
     return top
