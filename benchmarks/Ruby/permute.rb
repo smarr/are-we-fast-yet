@@ -39,7 +39,7 @@ class Permute < Benchmark
     @checksum
   end
 
-  def permute(n)
+  private def permute(n)
     @count += 1
     if n != 1
       permute(n - 1)
@@ -53,7 +53,7 @@ class Permute < Benchmark
     end
   end
 
-  def swap(i, j)
+  private def swap(i, j)
     tmp = @v[i]
     @v[i] = @v[j]
     @v[j] = tmp

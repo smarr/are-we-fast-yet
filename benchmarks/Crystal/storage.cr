@@ -43,7 +43,7 @@ class Storage < Benchmark
     result == 22420 && @count == 5461
   end
 
-  def build_tree_depth(depth, random)
+  private def build_tree_depth(depth, random)
     @count += 1
 
     if depth == 1

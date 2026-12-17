@@ -35,7 +35,7 @@ class List < Benchmark
     result.length + result.sum
   end
 
-  def make_list(length)
+  private def make_list(length)
     if length == 0
       nil
     else
@@ -43,7 +43,7 @@ class List < Benchmark
     end
   end
 
-  def is_shorter_than(x, y)
+  private def is_shorter_than(x, y)
     x_tail = x
     y_tail = y
 
@@ -57,7 +57,7 @@ class List < Benchmark
     false
   end
 
-  def tak(x, y, z)
+  private def tak(x, y, z)
     @tak_count += 1
     if is_shorter_than(y, x)
       tak(tak(x.not_nil!.next, y, z),
