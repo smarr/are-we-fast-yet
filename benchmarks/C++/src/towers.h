@@ -33,7 +33,7 @@ class TowersDisk final {
 
 class Towers final : public Benchmark {
  private:
-  std::array<TowersDisk*, 3> piles{};
+  std::array<TowersDisk*, 3>* piles{nullptr};
   int32_t moves_done{0};
 
  public:
@@ -41,6 +41,7 @@ class Towers final : public Benchmark {
 
   std::any benchmark() override {
     delete_disks();
+    piles = new std::array<TowersDisk*, 3>{nullptr, nullptr, nullptr};
     build_tower_at(0, 13);
     moves_done = 0;
     move_disks(13, 0, 1);
@@ -48,29 +49,29 @@ class Towers final : public Benchmark {
   }
 
   bool verify_result(std::any result) override {
-    return 8191 == std::any_cast<int32_t>(result) && piles.at(0) == nullptr &&
-           piles.at(1) != nullptr && piles.at(1)->pile_size() == 13 &&
-           piles.at(2) == nullptr;
+    return 8191 == std::any_cast<int32_t>(result) && piles->at(0) == nullptr &&
+           piles->at(1) != nullptr && piles->at(1)->pile_size() == 13 &&
+           piles->at(2) == nullptr;
   }
 
  private:
   void push_disk(TowersDisk* disk, int32_t pile) {
-    TowersDisk* top = piles.at(pile);
+    TowersDisk* top = piles->at(pile);
     if (!(top == nullptr) && (disk->get_size() >= top->get_size())) {
       throw Error("Cannot put a big disk on a smaller one");
     }
 
     disk->set_next(top);
-    piles.at(pile) = disk;
+    piles->at(pile) = disk;
   }
 
   TowersDisk* pop_disk_from(int32_t pile) {
-    TowersDisk* top = piles.at(pile);
+    TowersDisk* top = piles->at(pile);
     if (top == nullptr) {
       throw Error("Attempting to remove a disk from an empty pile");
     }
 
-    piles.at(pile) = top->get_next();
+    piles->at(pile) = top->get_next();
     top->set_next(nullptr);
     return top;
   }
@@ -83,10 +84,14 @@ class Towers final : public Benchmark {
   // The disks of the previous iteration are kept until here, so that
   // verify_result() can check the piles.
   void delete_disks() {
-    for (TowersDisk const* disk : piles) {
+    if (piles == nullptr) {
+      return;
+    }
+    for (TowersDisk const* disk : *piles) {
       delete disk;
     }
-    piles = std::array<TowersDisk*, 3>{};
+    delete piles;
+    piles = nullptr;
   }
 
   void build_tower_at(int32_t pile, int32_t disks) {
