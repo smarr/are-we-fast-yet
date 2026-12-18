@@ -11,7 +11,16 @@ module.exports = [
       globals: { ...globals.browser, ...globals.node }
     },
     rules: {
-      'no-cond-assign': 'off'
+      'no-cond-assign': 'off',
+      'no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          destructuredArrayIgnorePattern: '^_'
+        }
+      ]
     }
   },
   prettier

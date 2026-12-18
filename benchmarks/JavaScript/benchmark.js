@@ -35,7 +35,7 @@ class Benchmark {
     throw new Error('subclass responsibility');
   }
 
-  verifyResult() {
+  verifyResult(_result) {
     throw new Error('subclass responsibility');
   }
 }
