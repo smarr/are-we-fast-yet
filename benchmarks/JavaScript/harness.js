@@ -21,7 +21,107 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-const { Run } = require('./run');
+const Bounce = require('./bounce');
+const CD = require('./cd');
+const DeltaBlue = require('./deltablue');
+const Havlak = require('./havlak');
+const Json = require('./json');
+const List = require('./list');
+const Mandelbrot = require('./mandelbrot');
+const NBody = require('./nbody');
+const Permute = require('./permute');
+const Queens = require('./queens');
+const Richards = require('./richards');
+const Sieve = require('./sieve');
+const Storage = require('./storage');
+const Towers = require('./towers');
+
+function _getSuiteFromName(name) {
+  switch (name) {
+    case 'Bounce':
+      return Bounce;
+    case 'CD':
+      return CD;
+    case 'DeltaBlue':
+      return DeltaBlue;
+    case 'Havlak':
+      return Havlak;
+    case 'Json':
+      return Json;
+    case 'List':
+      return List;
+    case 'Mandelbrot':
+      return Mandelbrot;
+    case 'NBody':
+      return NBody;
+    case 'Permute':
+      return Permute;
+    case 'Queens':
+      return Queens;
+    case 'Richards':
+      return Richards;
+    case 'Sieve':
+      return Sieve;
+    case 'Storage':
+      return Storage;
+    case 'Towers':
+      return Towers;
+  }
+  throw new Error('No benchmark found with name: ' + name);
+}
+
+class Run {
+  constructor(name) {
+    this.name = name;
+    this.benchmarkSuite = _getSuiteFromName(this.name);
+    this.numIterations = 1;
+    this.innerIterations = 1;
+    this.total = 0;
+  }
+
+  reportBenchmark() {
+    process.stdout.write(
+      `${this.name}: iterations=${this.numIterations} average: ${Math.round(this.total / this.numIterations)}us total: ${Math.round(this.total)}us\n\n`
+    );
+  }
+
+  printResult(runTime) {
+    process.stdout.write(
+      `${this.name}: iterations=1 runtime: ${Math.round(runTime)}us\n`
+    );
+  }
+
+  measure(bench) {
+    const startTime = process.hrtime();
+    if (!bench.innerBenchmarkLoop(this.innerIterations)) {
+      throw Error('Benchmark failed with incorrect result');
+    }
+    const diff = process.hrtime(startTime);
+    const runTime = ((diff[0] * 1e9 + diff[1]) / 1000) | 0; // truncate to integer
+
+    this.printResult(runTime);
+    this.total += runTime;
+  }
+
+  doRuns(bench) {
+    for (let i = 0; i < this.numIterations; i += 1) {
+      this.measure(bench);
+    }
+  }
+
+  printTotal() {
+    process.stdout.write(`Total Runtime: ${this.total}us\n`);
+  }
+
+  runBenchmark() {
+    process.stdout.write(`Starting ${this.name} benchmark ...\n`);
+
+    this.doRuns(this.benchmarkSuite.newInstance());
+
+    this.reportBenchmark();
+    process.stdout.write('\n');
+  }
+}
 
 function processArguments(args) {
   const run = new Run(args[2]);
@@ -52,11 +152,13 @@ function printUsage() {
   );
 }
 
-if (process.argv.length < 3) {
-  printUsage();
-  process.exit(1);
-}
+if (require.main === module) {
+  if (process.argv.length < 3) {
+    printUsage();
+    process.exit(1);
+  }
 
-const run = processArguments(process.argv);
-run.runBenchmark();
-run.printTotal();
+  const run = processArguments(process.argv);
+  run.runBenchmark();
+  run.printTotal();
+}
