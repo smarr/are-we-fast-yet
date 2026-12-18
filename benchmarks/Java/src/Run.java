@@ -67,7 +67,7 @@ public final class Run {
       case "Towers":
         return () -> new Towers();
       default:
-        throw new RuntimeException("No benchmark found with the name: " + name);
+        throw new RuntimeException("No benchmark found with name: " + name);
     }
   }
 
