@@ -28,15 +28,62 @@
 local ok, socket = pcall(require, 'socket')
 local gettime = ok and socket.gettime or os.clock
 
-local run = {} do
+local bounce = require'bounce'
+local cd = require'cd'
+local deltablue = require'deltablue'
+local havlak = require'havlak'
+local json = require'json'
+local list = require'list'
+local mandelbrot = require'mandelbrot'
+local nbody = require'nbody'
+local permute = require'permute'
+local queens = require'queens'
+local richards = require'richards'
+local sieve = require'sieve'
+local storage = require'storage'
+local towers = require'towers'
 
-function run:init (name, num_iterations, inner_iterations)
-    self.name             = name
-    self.benchmark        = require(name:lower())
-    self.total            = 0
-    self.num_iterations   = tonumber(num_iterations)
-    self.inner_iterations = tonumber(inner_iterations)
+local function get_suite_from_name(name)
+    if name == 'Bounce' then
+        return bounce
+    elseif name == 'CD' then
+        return cd
+    elseif name == 'DeltaBlue' then
+        return deltablue
+    elseif name == 'Havlak' then
+        return havlak
+    elseif name == 'Json' then
+        return json
+    elseif name == 'List' then
+        return list
+    elseif name == 'Mandelbrot' then
+        return mandelbrot
+    elseif name == 'NBody' then
+        return nbody
+    elseif name == 'Permute' then
+        return permute
+    elseif name == 'Queens' then
+        return queens
+    elseif name == 'Richards' then
+        return richards
+    elseif name == 'Sieve' then
+        return sieve
+    elseif name == 'Storage' then
+        return storage
+    elseif name == 'Towers' then
+        return towers
+    else
+        error("No benchmark found with name: " .. name)
+    end
 end
+
+local run = {
+    name = nil,
+    benchmark = nil,
+    num_iterations = 0,
+    inner_iterations = 0,
+    total = 0
+} do
 
 function run:run_benchmark ()
     print(("Starting %s benchmark ..."):format(self.name))
@@ -88,11 +135,18 @@ local function print_usage ()
 ]==]
 end
 
+local function process_arguments(arg)
+    run.name = arg[1]
+    run.benchmark = get_suite_from_name(run.name)
+    run.num_iterations = tonumber(arg[2]) or 1
+    run.inner_iterations = tonumber(arg[3]) or 1
+end
+
 if #arg < 1 then
     print_usage()
     os.exit(1)
 end
 
-run:init(arg[1], arg[2] or 1, arg[3] or 1)
+process_arguments(arg)
 run:run_benchmark()
 run:print_total()

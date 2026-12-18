@@ -35,7 +35,7 @@ function benchmark:benchmark ()
     error 'subclass_responsibility'
 end
 
-function benchmark:verify_result ()
+function benchmark:verify_result (_result)
     error 'subclass_responsibility'
 end
 
