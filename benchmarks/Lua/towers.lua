@@ -20,12 +20,26 @@
 -- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 -- THE SOFTWARE.
 
-local towers = {} do
+local towers = {piles = nil, moves_done = 0} do
 setmetatable(towers, {__index = require'benchmark'})
 
-local function create_disk (size)
-    return {size = size, next = nil}
+local TowersDisk = {_CLASS = 'TowersDisk'} do
+local TowersDisk_mt = {__index = TowersDisk}
+
+function TowersDisk.new (size)
+    local obj = {size = size, next = nil}
+    return setmetatable(obj, TowersDisk_mt)
 end
+
+function TowersDisk:pile_size ()
+    if not self.next then
+        return 1
+    else
+        return 1 + self.next:pile_size()
+    end
+end
+
+end -- class TowersDisk
 
 function towers:benchmark ()
     self.piles = {}
@@ -37,12 +51,16 @@ end
 
 function towers:verify_result (result)
     return 8191 == result
+       and self.piles[1] == nil
+       and self.piles[2] ~= nil
+       and self.piles[2]:pile_size() == 13
+       and self.piles[3] == nil
 end
 
 function towers:push_disk (disk, pile)
     local top = self.piles[pile]
     if top and disk.size >= top.size then
-      error 'Cannot put a big disk on a smaller one'
+        error 'Cannot put a big disk on a smaller one'
     end
     disk.next = top
     self.piles[pile] = disk
@@ -50,7 +68,9 @@ end
 
 function towers:pop_disk_from (pile)
     local top = self.piles[pile]
-    assert(top, 'Attempting to remove a disk from an empty pile')
+    if not top then
+        error 'Attempting to remove a disk from an empty pile'
+    end
     self.piles[pile] = top.next
     top.next = nil
     return top
@@ -63,7 +83,7 @@ end
 
 function towers:build_tower_at (pile, disks)
     for i = disks, 1, -1 do
-        self:push_disk(create_disk(i), pile)
+        self:push_disk(TowersDisk.new(i), pile)
     end
 end
 

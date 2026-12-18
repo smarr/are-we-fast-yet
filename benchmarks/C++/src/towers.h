@@ -3,12 +3,11 @@
 #include <any>
 #include <array>
 #include <cstdint>
-#include <cstdlib>
-#include <iostream>
 
 #include "benchmark.h"
+#include "som/error.h"
 
-class TowersDisk {
+class TowersDisk final {
  private:
   const int32_t size;
   TowersDisk* next{nullptr};
@@ -23,51 +22,56 @@ class TowersDisk {
   [[nodiscard]] TowersDisk* get_next() const { return next; }
 
   void set_next(TowersDisk* disk) { next = disk; }
+
+  [[nodiscard]] int32_t pile_size() const {
+    if (next == nullptr) {
+      return 1;
+    }
+    return 1 + next->pile_size();
+  }
 };
 
-class Towers : public Benchmark {
+class Towers final : public Benchmark {
  private:
-  std::array<TowersDisk*, 3> piles{};
+  std::array<TowersDisk*, 3>* piles{nullptr};
   int32_t moves_done{0};
 
  public:
+  ~Towers() override { delete_disks(); }
+
   std::any benchmark() override {
-    piles = std::array<TowersDisk*, 3>{};
+    delete_disks();
+    piles = new std::array<TowersDisk*, 3>{nullptr, nullptr, nullptr};
     build_tower_at(0, 13);
     moves_done = 0;
     move_disks(13, 0, 1);
-
-    for (TowersDisk const* disk : piles) {
-      delete disk;
-    }
-
     return moves_done;
   }
 
   bool verify_result(std::any result) override {
-    return 8191 == std::any_cast<int32_t>(result);
+    return 8191 == std::any_cast<int32_t>(result) && piles->at(0) == nullptr &&
+           piles->at(1) != nullptr && piles->at(1)->pile_size() == 13 &&
+           piles->at(2) == nullptr;
   }
 
  private:
   void push_disk(TowersDisk* disk, int32_t pile) {
-    TowersDisk* top = piles.at(pile);
+    TowersDisk* top = piles->at(pile);
     if (!(top == nullptr) && (disk->get_size() >= top->get_size())) {
-      std::cerr << "Cannot put a big disk on a smaller one";
-      exit(1);
+      throw Error("Cannot put a big disk on a smaller one");
     }
 
     disk->set_next(top);
-    piles.at(pile) = disk;
+    piles->at(pile) = disk;
   }
 
   TowersDisk* pop_disk_from(int32_t pile) {
-    TowersDisk* top = piles.at(pile);
+    TowersDisk* top = piles->at(pile);
     if (top == nullptr) {
-      std::cerr << "Attempting to remove a disk from an empty pile";
-      exit(1);
+      throw Error("Attempting to remove a disk from an empty pile");
     }
 
-    piles.at(pile) = top->get_next();
+    piles->at(pile) = top->get_next();
     top->set_next(nullptr);
     return top;
   }
@@ -77,8 +81,21 @@ class Towers : public Benchmark {
     moves_done += 1;
   }
 
+  // The disks of the previous iteration are kept until here, so that
+  // verify_result() can check the piles.
+  void delete_disks() {
+    if (piles == nullptr) {
+      return;
+    }
+    for (TowersDisk const* disk : *piles) {
+      delete disk;
+    }
+    delete piles;
+    piles = nullptr;
+  }
+
   void build_tower_at(int32_t pile, int32_t disks) {
-    for (int32_t i = disks; i >= 0; i -= 1) {
+    for (int32_t i = disks; i > 0; i -= 1) {
       push_disk(new TowersDisk(i), pile);
     }
   }

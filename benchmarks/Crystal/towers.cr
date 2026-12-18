@@ -25,13 +25,21 @@ require "./som"
 
 class TowersDisk
   property :next
-  property :size
+  getter :size
 
   @next : TowersDisk?
 
   def initialize(size : Int32)
     @size = size
     @next = nil
+  end
+
+  def pile_size
+    unless @next
+      1
+    else
+      1 + @next.not_nil!.pile_size
+    end
   end
 end
 
@@ -50,10 +58,15 @@ class Towers < Benchmark
   end
 
   def verify_result(result)
-    8191 == result
+    piles = @piles.not_nil!
+    result == 8191 &&
+      !piles[0] &&
+      piles[1] &&
+      piles[1].not_nil!.pile_size == 13 &&
+      !piles[2]
   end
 
-  def push_disk(disk, pile)
+  private def push_disk(disk, pile)
     top = @piles.not_nil![pile]
     if top && disk.size >= top.size
       raise "Cannot put a big disk on a smaller one"
@@ -63,7 +76,7 @@ class Towers < Benchmark
     @piles.not_nil![pile] = disk
   end
 
-  def pop_disk_from(pile)
+  private def pop_disk_from(pile)
     top = @piles.not_nil![pile]
     unless top
       raise "Attempting to remove a disk from an empty pile"
@@ -74,18 +87,18 @@ class Towers < Benchmark
     top
   end
 
-  def move_top_disk(from_pile, to_pile)
+  private def move_top_disk(from_pile, to_pile)
     push_disk(pop_disk_from(from_pile), to_pile)
     @moves_done += 1
   end
 
-  def build_tower_at(pile, disks)
-    disks.downto(0) { |i|
+  private def build_tower_at(pile, disks)
+    disks.downto(1) { |i|
       push_disk(TowersDisk.new(i), pile)
     }
   end
 
-  def move_disks(disks, from_pile, to_pile)
+  private def move_disks(disks, from_pile, to_pile)
     if disks == 1
       move_top_disk(from_pile, to_pile)
     else

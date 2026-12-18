@@ -48,7 +48,7 @@ Layout/LineLength:
 
 Metrics/CyclomaticComplexity:
   Enabled: false
-  
+
 Metrics/AbcSize:
   Enabled: false
 
@@ -107,7 +107,7 @@ Style/StringLiterals:
 Style/MutableConstant:
   Exclude:
     - 'json.rb'
-  
+
 Style/CommentAnnotation:
   Enabled: false
 
@@ -177,3 +177,6 @@ Style/RedundantCondition:
 Style/RedundantParentheses:
   Exclude:
     - 'cd.rb'
+
+Style/AccessModifierDeclarations:
+  EnforcedStyle: inline

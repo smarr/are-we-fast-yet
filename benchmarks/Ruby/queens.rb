@@ -46,7 +46,7 @@ class Queens < Benchmark
     result && @count == 1130 && @checksum == 20_884
   end
 
-  def queens
+  private def queens
     @free_rows  = Array.new( 8, true)
     @free_maxs  = Array.new(16, true)
     @free_mins  = Array.new(16, true)
@@ -57,7 +57,7 @@ class Queens < Benchmark
     result
   end
 
-  def place_queen(c)
+  private def place_queen(c)
     @count += 1
     8.times do |r|
       if get_row_column(r, c)
@@ -73,11 +73,11 @@ class Queens < Benchmark
     false
   end
 
-  def get_row_column(r, c)
+  private def get_row_column(r, c)
     @free_rows[r] && @free_maxs[c + r] && @free_mins[c - r + 7]
   end
 
-  def set_row_column(r, c, v)
+  private def set_row_column(r, c, v)
     @free_rows[r        ] = v
     @free_maxs[c + r    ] = v
     @free_mins[c - r + 7] = v

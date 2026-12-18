@@ -23,18 +23,18 @@ Mmm... Hanoi...
 "
 Towers = Benchmark (
 
-  | piles movesdone |
+  | piles movesDone |
   
   initialize = (
     piles     := nil.
-    movesdone := 0.
+    movesDone := 0.
   )
   
   pushDisk: disk onPile: pile = (
     | top |
     
     top := piles at: pile.
-    top notNil && [ disk size >= top size ]
+    (top notNil and: [ disk size >= top size ])
       ifTrue: [ self error: 'Cannot put a big disk on a smaller one' ].
     
     disk next: top.
@@ -55,11 +55,11 @@ Towers = Benchmark (
   
   moveTopDiskFrom: fromPile to: toPile = (
     self pushDisk: (self popDiskFrom: fromPile) onPile: toPile.
-    movesdone := movesdone + 1.
+    movesDone := movesDone + 1.
   )
   
   buildTowerAt: pile disks: disks = (
-    disks downTo: 0 do: [ :i |
+    disks downTo: 1 do: [ :i |
       self pushDisk: (TowersDisk new: i) onPile: pile ]
   )
   
@@ -76,13 +76,17 @@ Towers = Benchmark (
   benchmark = (
     piles := Array new: 3.
     self buildTowerAt: 1 disks: 13.
-    movesdone := 0.
+    movesDone := 0.
     self move: 13 disksFrom: 1 to: 2.
-    ^ movesdone
+    ^ movesDone
   )
   
   verifyResult: result = (
     ^ 8191 = result
+      and: [ (piles at: 1) isNil
+      and: [ (piles at: 2) notNil
+      and: [ 13 = (piles at: 2) pileSize
+      and: [ (piles at: 3) isNil ] ] ] ]
   )
   
   ----

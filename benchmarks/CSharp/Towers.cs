@@ -6,6 +6,16 @@ internal sealed class Towers : Benchmark
   {
     public int Size { get; } = size;
     public TowersDisk? Next { get; set; }
+
+    public int PileSize()
+    {
+      if (Next == null)
+      {
+        return 1;
+      }
+
+      return 1 + Next.PileSize();
+    }
   }
 
   private TowersDisk?[] _piles = null!;
@@ -44,7 +54,7 @@ internal sealed class Towers : Benchmark
 
   private void BuildTowerAt(int pile, int disks)
   {
-    for (int i = disks; i >= 0; i--)
+    for (int i = disks; i > 0; i--)
     {
       PushDisk(new TowersDisk(i), pile);
     }
@@ -74,5 +84,10 @@ internal sealed class Towers : Benchmark
     return _movesDone;
   }
 
-  public override bool VerifyResult(object result) => 8191 == (int)result;
+  public override bool VerifyResult(object result) =>
+    (int)result == 8191
+    && _piles[0] == null
+    && _piles[1] != null
+    && _piles[1]!.PileSize() == 13
+    && _piles[2] == null;
 }

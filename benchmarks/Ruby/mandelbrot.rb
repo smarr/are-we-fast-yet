@@ -50,7 +50,7 @@ class Mandelbrot < Benchmark
     verify_result(mandelbrot(inner_iterations), inner_iterations)
   end
 
-  def verify_result(result, inner_iterations)
+  private def verify_result(result, inner_iterations)
     return result ==        128 if inner_iterations ==    1
     return result ==     13_243 if inner_iterations ==   30
     return result ==     37_233 if inner_iterations ==   50
@@ -70,7 +70,7 @@ class Mandelbrot < Benchmark
     false
   end
 
-  def mandelbrot(size)
+  private def mandelbrot(size)
     sum      = 0
     byte_acc = 0
     bit_num  = 0

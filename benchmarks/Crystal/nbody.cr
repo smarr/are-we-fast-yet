@@ -23,7 +23,7 @@ class NBody < Benchmark
     verify_result(system.energy, inner_iterations)
   end
 
-  def verify_result(result, inner_iterations)
+  private def verify_result(result, inner_iterations)
     return result == -0.16907495402506745 if inner_iterations == 1
     return result == -0.169087605234606 if inner_iterations == 1000
     return result == -0.16904494640912998 if inner_iterations == 2500
@@ -51,7 +51,7 @@ class NBodySystem
     @bodies = create_bodies
   end
 
-  def create_bodies
+  private def create_bodies
     bodies = [Body.sun,
               Body.jupiter,
               Body.saturn,
@@ -139,9 +139,9 @@ class Body
   @vz : Float64
   @mass : Float64
 
-  def initialize(x : Float64, y : Float64, z : Float64,
-                 vx : Float64, vy : Float64, vz : Float64,
-                 mass : Float64)
+  private def initialize(x : Float64, y : Float64, z : Float64,
+                         vx : Float64, vy : Float64, vz : Float64,
+                         mass : Float64)
     @x = x
     @y = y
     @z = z

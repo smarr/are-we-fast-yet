@@ -34,7 +34,7 @@ class Sieve < Benchmark
     result == 669
   end
 
-  def sieve(flags, size)
+  private def sieve(flags, size)
     prime_count = 0
 
     (2..size).each do |i|

@@ -28,6 +28,13 @@ class TowersDisk {
     this.size = size;
     this.next = null;
   }
+
+  pileSize() {
+    if (this.next === null) {
+      return 1;
+    }
+    return 1 + this.next.pileSize();
+  }
 }
 
 class Towers extends Benchmark {
@@ -38,7 +45,7 @@ class Towers extends Benchmark {
   }
 
   benchmark() {
-    this.piles = new Array(3);
+    this.piles = [null, null, null];
     this.buildTowerAt(0, 13);
     this.movesDone = 0;
     this.moveDisks(13, 0, 1);
@@ -46,7 +53,13 @@ class Towers extends Benchmark {
   }
 
   verifyResult(result) {
-    return 8191 === result;
+    return (
+      result === 8191 &&
+      this.piles[0] === null &&
+      this.piles[1] !== null &&
+      this.piles[1].pileSize() === 13 &&
+      this.piles[2] === null
+    );
   }
 
   pushDisk(disk, pile) {
@@ -76,7 +89,7 @@ class Towers extends Benchmark {
   }
 
   buildTowerAt(pile, disks) {
-    for (let i = disks; i >= 0; i -= 1) {
+    for (let i = disks; i > 0; i -= 1) {
       this.pushDisk(new TowersDisk(i), pile);
     }
   }

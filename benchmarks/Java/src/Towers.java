@@ -20,7 +20,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-public final class Towers extends Benchmark {
+final class Towers extends Benchmark {
 
   private static final class TowersDisk {
     private final int size;
@@ -40,6 +40,14 @@ public final class Towers extends Benchmark {
 
     public void setNext(final TowersDisk value) {
       next = value;
+    }
+
+    public int pileSize() {
+      if (next == null) {
+        return 1;
+      } else {
+        return 1 + next.pileSize();
+      }
     }
   }
 
@@ -73,7 +81,7 @@ public final class Towers extends Benchmark {
   }
 
   private void buildTowerAt(final int pile, final int disks) {
-    for (int i = disks; i >= 0; i--) {
+    for (int i = disks; i > 0; i--) {
       pushDisk(new TowersDisk(i), pile);
     }
   }
@@ -100,6 +108,10 @@ public final class Towers extends Benchmark {
 
   @Override
   public boolean verifyResult(final Object result) {
-    return 8191 == (int) result;
+    return (int) result == 8191
+        && piles[0] == null
+        && piles[1] != null
+        && piles[1].pileSize() == 13
+        && piles[2] == null;
   }
 }
